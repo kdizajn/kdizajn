@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kdizajn",
+  "compatibility_date": "2026-11-18",
+  // Astro gradi statički sajt u dist/; Worker samo servira te fajlove.
+  "assets": {
+    "directory": "./dist"
+  }
+}
