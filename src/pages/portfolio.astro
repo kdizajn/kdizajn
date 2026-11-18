@@ -1,0 +1,115 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+
+// Placeholder — zamenjuje se stvarnim radovima kad budu spremni.
+const projects = [
+  { title: "Brending", category: "Vizuelni identitet", note: "U pripremi" },
+  { title: "Web sajt", category: "Korporativni sajt", note: "U pripremi" },
+  { title: "E-trgovina", category: "Online prodavnica", note: "U pripremi" },
+  { title: "Pakovanje", category: "Štampa i ambalaža", note: "U pripremi" },
+  { title: "Aplikacija", category: "Interfejs i prototip", note: "U pripremi" },
+  { title: "Kampanja", category: "Digitalni materijali", note: "U pripremi" },
+];
+---
+
+<BaseLayout
+  title="Portfolio"
+  description="Izabrani radovi studija Kdizajn — brending, sajtovi, e-trgovina i štampa."
+>
+  <PageHero
+    eyebrow="Portfolio"
+    title="Radovi koji"
+    accent="govore umesto nas"
+    lead="Ovde će stajati projekti sa kratkim opisom problema i rešenja — bez galerije lepih slika bez konteksta."
+  />
+
+  <section class="section" aria-label="Projekti">
+    <div class="container">
+      <div class="grid grid-3">
+        {
+          projects.map((project, index) => (
+            <article class="project" data-reveal data-reveal-delay={0.04 * index}>
+              <div class="thumb" aria-hidden="true">
+                <span class="thumb-glow"></span>
+              </div>
+              <div class="project-body">
+                <p class="category">{project.category}</p>
+                <h2>{project.title}</h2>
+                <p class="note">{project.note}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrow="Sledeći projekat"
+    title="Vaš rad može biti prvi ovde"
+    text="Portfolio se puni projektima u toku. Ako tražite studio za prvi ozbiljan projekat — javite se."
+  />
+</BaseLayout>
+
+<style>
+  .project {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    transition: border-color 0.35s var(--ease), transform 0.35s var(--ease),
+      box-shadow 0.35s var(--ease);
+  }
+
+  .project:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .thumb {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    background:
+      linear-gradient(140deg, var(--surface-sunken), transparent 60%),
+      radial-gradient(circle at 30% 20%, var(--glow-violet), transparent 60%),
+      radial-gradient(circle at 80% 80%, var(--glow-cyan), transparent 55%);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .thumb-glow {
+    width: 42%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    box-shadow: inset 0 0 40px -10px var(--glow-violet);
+  }
+
+  .project-body {
+    padding: 1.3rem 1.4rem 1.5rem;
+  }
+
+  .category {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .project h2 {
+    margin-top: 0.45rem;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+  }
+
+  .note {
+    margin-top: 0.35rem;
+    font-size: 0.84rem;
+    color: var(--text-dim);
+  }
+</style>

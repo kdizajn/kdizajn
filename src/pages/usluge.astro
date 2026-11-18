@@ -1,0 +1,59 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { services } from "../data/site";
+---
+
+<BaseLayout
+  title="Usluge"
+  description="Brending, web dizajn, izrada sajta, e-trgovina, štampa i održavanje — usluge studija Kdizajn."
+>
+  <PageHero
+    eyebrow="Usluge"
+    title="Od ideje do"
+    accent="objave"
+    lead="Svaki projekat počinje razumevanjem cilja, a ne izborom šablona. Zato radimo u fazama koje se vide i mogu da se zaustave u svakom trenutku."
+  />
+
+  <section class="section" aria-label="Spisak usluga">
+    <div class="container">
+      <div class="grid grid-2">
+        {
+          services.map((service, index) => (
+            <article class="card service" data-reveal data-reveal-delay={0.04 * index}>
+              <p class="card-tag">{service.tag}</p>
+              <h2>{service.title}</h2>
+              <p class="desc">{service.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Niste sigurni šta vam treba?"
+    text="Opišite situaciju — predložićemo najkraći put do cilja, čak i ako to nije ono što smo očekivali da ćete tražiti."
+  />
+</BaseLayout>
+
+<style>
+  .card-tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .service h2 {
+    font-size: clamp(1.3rem, 1.15rem + 0.6vw, 1.6rem);
+  }
+
+  .desc {
+    margin-top: 0.7rem;
+    color: var(--text-soft);
+    font-size: 0.95rem;
+  }
+</style>

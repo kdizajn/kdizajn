@@ -1,0 +1,113 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { site } from "../data/site";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Dok je sajt u izradi, stranice ostaju van pretraživača. */
+  noindex?: boolean;
+}
+
+const { title, description = site.description, noindex = true } = Astro.props;
+const pageTitle = title.includes(site.name) ? title : `${title} — ${site.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
+---
+
+<!doctype html>
+<html lang="sr" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical.href} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#030712" data-theme-color />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:locale" content="sr_RS" />
+
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("js");
+        try {
+          var saved = localStorage.getItem("kdizajn-theme");
+          if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+        } catch (err) {
+          /* localStorage ume da baci SecurityError — tema tada ostaje sistemska */
+        }
+        // Ako GSAP iz bilo kog razloga ne krene, sadržaj ne sme da ostane skriven.
+        window.setTimeout(function () {
+          if (!window.__kdReveal) root.classList.remove("js");
+        }, 2500);
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#sadrzaj">Preskoči na sadržaj</a>
+    <div class="mesh" aria-hidden="true"><span></span></div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+
+    <Header />
+
+    <main id="sadrzaj">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <script>
+      import { gsap } from "gsap";
+      import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+      const root = document.documentElement;
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const flag = window as Window & { __kdReveal?: boolean };
+
+      try {
+        if (reduced) {
+          root.classList.remove("js");
+        } else {
+          gsap.registerPlugin(ScrollTrigger);
+
+          document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((el) => {
+            gsap.to(el, {
+              opacity: 1,
+              y: 0,
+              duration: 0.9,
+              ease: "power3.out",
+              delay: Number(el.dataset.revealDelay ?? 0),
+              scrollTrigger: { trigger: el, start: "top 90%", once: true },
+            });
+          });
+
+          // blago pomeranje mesh svetla pri skrolu — dubina bez ometanja
+          const mesh = document.querySelector(".mesh");
+          if (mesh) {
+            gsap.to(mesh, {
+              yPercent: 9,
+              ease: "none",
+              scrollTrigger: {
+                trigger: document.body,
+                start: "top top",
+                end: "bottom bottom",
+                scrub: 0.7,
+              },
+            });
+          }
+        }
+      } finally {
+        flag.__kdReveal = true;
+      }
+    </script>
+  </body>
+</html>

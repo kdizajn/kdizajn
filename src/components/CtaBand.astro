@@ -1,0 +1,83 @@
+---
+import { site } from "../data/site";
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  text?: string;
+}
+
+const {
+  eyebrow = "Kontakt",
+  title = "Imate projekat u glavi? Hajde da ga napravimo.",
+  text = "Pošaljite par rečenica o ideji — javljamo se sa predlogom obima, roka i cene.",
+} = Astro.props;
+---
+
+<section class="section">
+  <div class="container">
+    <div class="cta glass" data-reveal>
+      <div class="cta-text">
+        <p class="eyebrow">{eyebrow}</p>
+        <h2>{title}</h2>
+        <p class="lead">{text}</p>
+      </div>
+      <a class="btn btn-primary" href="/kontakt">
+        Započni razgovor <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    overflow: hidden;
+    padding: clamp(2rem, 4vw, 3.25rem);
+  }
+
+  /* svetlosni odsjaj u uglu kartice */
+  .cta::after {
+    content: "";
+    position: absolute;
+    width: 26rem;
+    height: 26rem;
+    right: -8rem;
+    top: -14rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--glow-violet), transparent 70%);
+    filter: blur(40px);
+    pointer-events: none;
+  }
+
+  .cta-text {
+    position: relative;
+    z-index: 1;
+    max-width: 48ch;
+  }
+
+  .eyebrow {
+    margin-bottom: 0.9rem;
+  }
+
+  .lead {
+    margin-top: 0.9rem;
+  }
+
+  .btn {
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (max-width: 640px) {
+    .btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>

@@ -1,0 +1,40 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  /** Deo naslova koji nosi gradijent. */
+  accent?: string;
+  lead?: string;
+}
+
+const { eyebrow, title, accent, lead } = Astro.props;
+---
+
+<section class="page-hero">
+  <div class="container">
+    {eyebrow && <p class="eyebrow" data-reveal>{eyebrow}</p>}
+    <h1 data-reveal data-reveal-delay="0.05">
+      {title}{accent && <span class="gradient-text"> {accent}</span>}
+    </h1>
+    {lead && <p class="lead" data-reveal data-reveal-delay="0.1">{lead}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    padding-block: clamp(3rem, 7vw, 6rem) clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .eyebrow {
+    margin-bottom: 1.1rem;
+  }
+
+  h1 {
+    max-width: 20ch;
+  }
+
+  .lead {
+    margin-top: 1.25rem;
+  }
+</style>

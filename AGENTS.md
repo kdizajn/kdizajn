@@ -37,7 +37,8 @@ Sajt brenda **Kdizajn**, rađen u **Astro 7** (`output: 'static'`). Astro se izv
 
 - `src/pages/` — rute; `index.astro` je `/`, `o-nama.astro` je `/o-nama`.
 - `src/layouts/` — `BaseLayout.astro` i slični; `<head>`, meta, header/footer se pišu jednom.
-- `src/components/` — delovi interfejsa (`.astro`).
+- `src/components/` — `Header`, `Footer`, `ThemeToggle`, `PageHero`, `CtaBand`.
+- `src/data/site.ts` — jedno mesto za kontakt podatke, navigaciju i usluge; ne duplirati tekst po stranicama.
 - `src/styles/` — globalni CSS; scoped stilovi idu u `<style>` unutar komponente.
 - `src/assets/` — slike koje Astro optimizuje (`<Image />`).
 - `public/` — fajlovi koji se serviraju kakvi jesu (`robots.txt`, favicon, OG slike).
@@ -47,7 +48,8 @@ Sajt brenda **Kdizajn**, rađen u **Astro 7** (`output: 'static'`). Astro se izv
 
 - Sav vidljivi tekst je na srpskom (latinica). Nazivi fajlova i komponenti: `kebab-case`.
 - **Bez UI frameworka** (React/Vue/Svelte) i bez Tailwind-a dok se izričito ne dogovori. Interaktivnost = mali vanilla `<script>` ili islands, svesno i retko.
-- Boje, radijusi i širine samo kroz CSS varijable u `:root`; tema se bira atributom `data-theme` na `<html>` (`light` / `dark`), uz `@media (prefers-color-scheme: dark)`.
+- Boje, radijusi i širine samo kroz CSS varijable u `:root`; tema se bira atributom `data-theme` na `<html>`, a **tamna je default**. Izbor korisnika se pamti u `localStorage` i primenjuje skriptom u `<head>` pre prvog paint-a (bez treperenja).
+- Animacije: **GSAP + ScrollTrigger**, jedina klijentska biblioteka. Elementi koji se pojavljuju nose `data-reveal` (i opciono `data-reveal-delay`); logika je u `BaseLayout`. `prefers-reduced-motion` se poštuje, a ako GSAP ne učita, `html.js` se skida i sadržaj ostaje vidljiv.
 - `localStorage` pristup uvek kroz `try/catch`.
 - Progresivno unapređenje: elementi koji traže JS su u HTML-u `hidden` i otkrivaju se iz skripte. Stranica mora da bude čitljiva bez JS-a.
 - Pristupačnost nije opciona: semantički tagovi, `aria-*`, `:focus-visible`, `.visually-hidden`, `alt` na svakoj slici.
@@ -64,4 +66,4 @@ Sajt brenda **Kdizajn**, rađen u **Astro 7** (`output: 'static'`). Astro se izv
 
 - Ne commitovati `dist/`, `.astro/`, `node_modules/` (pokriveno `.gitignore`-om).
 - Ne dodavati `@astrojs/cloudflare` adapter dok sajt ostaje potpuno statički — adapter je za SSR i menja način deploya.
-- Ne uvoditi klijentske biblioteke za stvari koje rešava HTML/CSS.
+- Ne uvoditi klijentske biblioteke za stvari koje rešava HTML/CSS. GSAP je već u projektu i tu ostaje; nove biblioteke samo uz dogovor.

@@ -1,0 +1,192 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+
+// PLACEHOLDER cene — zameniti stvarnim paketima pre objave.
+const packages = [
+  {
+    name: "Starter",
+    price: "po dogovoru",
+    text: "Za nove firme kojima treba prvi ozbiljan nastup.",
+    items: [
+      "Logotip i osnovna pravila",
+      "Jednostavna stranica (1–3 sekcije)",
+      "Vizit karta",
+      "Osnovni SEO",
+    ],
+    featured: false,
+  },
+  {
+    name: "Studio",
+    price: "po dogovoru",
+    text: "Kompletan brend i sajt od nule, do objave.",
+    items: [
+      "Vizuelni identitet u celini",
+      "Dizajn više stranica",
+      "Izrada i postavljanje sajta",
+      "Obuka za samostalne izmene",
+    ],
+    featured: true,
+  },
+  {
+    name: "Signature",
+    price: "po dogovoru",
+    text: "Za projekte koji traže više od jednog sajta.",
+    items: [
+      "Sve iz paketa Studio",
+      "E-trgovina ili aplikacija",
+      "Štampa i ambalaža",
+      "Održavanje 3 meseca",
+    ],
+    featured: false,
+  },
+];
+---
+
+<BaseLayout
+  title="Cenovnik"
+  description="Paketi saradnje studija Kdizajn — od prvog vizuelnog identiteta do kompletnog sajta."
+>
+  <PageHero
+    eyebrow="Cenovnik"
+    title="Paketi koji imaju"
+    accent="smisla"
+    lead="Cene se formiraju prema obimu posla, pa su ovde navedeni okviri umesto fiksnih iznosa. Nakon razgovora dobijate ponudu sa tačnim brojevima."
+  />
+
+  <section class="section" aria-label="Paketi">
+    <div class="container">
+      <div class="grid grid-3">
+        {
+          packages.map((pkg, index) => (
+            <article
+              class:list={["pkg", { "pkg-featured": pkg.featured }]}
+              data-reveal
+              data-reveal-delay={0.05 * index}
+            >
+              {pkg.featured && <p class="badge">Najčešći izbor</p>}
+              <h2>{pkg.name}</h2>
+              <p class="price">{pkg.price}</p>
+              <p class="pkg-text">{pkg.text}</p>
+              <ul class="pkg-list">
+                {pkg.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+              <a class:list={["btn", pkg.featured ? "btn-primary" : "btn-ghost"]} href="/kontakt">
+                Pošalji upit
+              </a>
+            </article>
+          ))
+        }
+      </div>
+
+      <p class="disclaimer muted" data-reveal>
+        Cene su privremene i služe kao okvir. Konačna ponuda zavisi od obima,
+        rokova i materijala koje projekat zahteva.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrow="Ponuda"
+    title="Trebate tačnu cenu?"
+    text="Pošaljite kratak opis projekta i rok — ponuda stiže u roku od dva radna dana."
+  />
+</BaseLayout>
+
+<style>
+  .pkg {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: clamp(1.5rem, 2.6vw, 2rem);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    backdrop-filter: blur(calc(var(--glass-blur) * 0.7));
+    -webkit-backdrop-filter: blur(calc(var(--glass-blur) * 0.7));
+    transition: border-color 0.35s var(--ease), transform 0.35s var(--ease),
+      box-shadow 0.35s var(--ease);
+  }
+
+  .pkg:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-3px);
+  }
+
+  .pkg-featured {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .badge {
+    align-self: flex-start;
+    margin-bottom: 0.6rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: var(--r-pill);
+    background: var(--accent-soft);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .pkg h2 {
+    font-size: 1.35rem;
+  }
+
+  .price {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: var(--text-dim);
+  }
+
+  .pkg-text {
+    margin-top: 0.55rem;
+    font-size: 0.93rem;
+    color: var(--text-soft);
+  }
+
+  .pkg-list {
+    display: grid;
+    gap: 0.55rem;
+    margin-top: 1.3rem;
+    padding: 0;
+    list-style: none;
+    font-size: 0.92rem;
+    color: var(--text-soft);
+  }
+
+  .pkg-list li {
+    position: relative;
+    padding-left: 1.1rem;
+  }
+
+  .pkg-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .pkg .btn {
+    margin-top: auto;
+    padding-top: 0.8rem;
+    margin-top: 1.5rem;
+    justify-content: center;
+  }
+
+  .disclaimer {
+    margin-top: 2rem;
+    font-size: 0.85rem;
+    max-width: 60ch;
+  }
+</style>

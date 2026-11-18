@@ -1,0 +1,182 @@
+---
+import { nav, services, site } from "../data/site";
+
+const year = new Date().getFullYear();
+const tel = site.phone.replace(/\s+/g, "");
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label={`${site.name} — početna`}>
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">{site.name}</span>
+        </a>
+        <p class="blurb">{site.description}</p>
+        <p class="status">
+          <span class="dot" aria-hidden="true"></span>
+          {site.systemStatus}
+        </p>
+      </div>
+
+      <nav class="footer-col" aria-labelledby="footer-nav">
+        <h2 id="footer-nav">Navigacija</h2>
+        <ul>
+          {
+            nav.map((item) => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="footer-col" aria-labelledby="footer-services">
+        <h2 id="footer-services">Usluge</h2>
+        <ul>
+          {
+            services.map((service) => (
+              <li>
+                <a href="/usluge">{service.title}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="footer-col" aria-labelledby="footer-contact">
+        <h2 id="footer-contact">Kontakt</h2>
+        <ul>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><a href={`tel:${tel}`}>{site.phone}</a></li>
+          <li>{site.location}</li>
+          <li class="muted">{site.hours}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {year} {site.name}. Sva prava zadržana.</p>
+      <p class="muted">Sajt je u izradi — sadržaj je privremen.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    margin-top: var(--section-y);
+    border-top: 1px solid var(--border);
+    background: linear-gradient(180deg, transparent, var(--surface-sunken));
+  }
+
+  /* suptilna svetlosna linija na vrhu */
+  .site-footer::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: -1px;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--accent-violet),
+      var(--accent-cyan),
+      transparent
+    );
+    opacity: 0.55;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: clamp(2rem, 4vw, 3.5rem);
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .brand-mark {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: linear-gradient(140deg, var(--accent-cyan), var(--accent-violet));
+    box-shadow: 0 0 0 3px var(--accent-soft), 0 0 18px var(--glow-violet);
+  }
+
+  .blurb {
+    margin-top: 0.9rem;
+    max-width: 34ch;
+    font-size: 0.92rem;
+    color: var(--text-soft);
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 1.1rem;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--r-pill);
+    background: var(--surface-sunken);
+    font-size: 0.76rem;
+    color: var(--text-soft);
+  }
+
+  .dot {
+    width: 0.42rem;
+    height: 0.42rem;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 10px rgba(52, 211, 153, 0.7);
+  }
+
+  .footer-col h2 {
+    margin-bottom: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .footer-col ul {
+    display: grid;
+    gap: 0.6rem;
+    padding: 0;
+    list-style: none;
+    font-size: 0.92rem;
+    color: var(--text-soft);
+  }
+
+  .footer-col a {
+    transition: color 0.25s var(--ease);
+  }
+
+  .footer-col a:hover {
+    color: var(--accent);
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding-block: 1.4rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.82rem;
+    color: var(--text-dim);
+  }
+</style>

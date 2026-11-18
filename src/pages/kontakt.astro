@@ -1,0 +1,148 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import { site } from "../data/site";
+
+const tel = site.phone.replace(/\s+/g, "");
+
+const steps = [
+  "Pošaljete kratak opis projekta — cilj, publika, rok.",
+  "Javljamo se u roku od dva radna dana sa pitanjima ili predlogom.",
+  "Dogovaramo obim i cenu, pa krećemo sa radom.",
+];
+---
+
+<BaseLayout
+  title="Kontakt"
+  description="Kontaktirajte studio Kdizajn — javljamo se u roku od dva radna dana."
+>
+  <PageHero
+    eyebrow="Kontakt"
+    title="Recite nam šta"
+    accent="gradite"
+    lead="Najbolje je da odgovorite na tri pitanja: šta gradite, za koga i do kada. Sve ostalo možemo da popunimo zajedno."
+  />
+
+  <section class="section" aria-label="Kontakt podaci">
+    <div class="container contact">
+      <div class="glass contact-card" data-reveal>
+        <h2>Direktan kontakt</h2>
+        <ul>
+          <li>
+            <span class="label">Email</span>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </li>
+          <li>
+            <span class="label">Telefon</span>
+            <a href={`tel:${tel}`}>{site.phone}</a>
+          </li>
+          <li>
+            <span class="label">Lokacija</span>
+            <span>{site.location}</span>
+          </li>
+          <li>
+            <span class="label">Radno vreme</span>
+            <span>{site.hours}</span>
+          </li>
+        </ul>
+        <a class="btn btn-primary" href={`mailto:${site.email}`}>
+          Pošalji email <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="stack next" data-reveal data-reveal-delay="0.08">
+        <p class="eyebrow">Šta dalje</p>
+        <h2>Kako teče razgovor</h2>
+        <ol>
+          {steps.map((step) => <li>{step}</li>)}
+        </ol>
+        <p class="note muted">
+          Forma za upit je u pripremi. Do tada, email je najbrži put — čitamo ga
+          svakog radnog dana.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  .contact-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: clamp(1.6rem, 3vw, 2.25rem);
+  }
+
+  .contact-card h2 {
+    font-size: 1.25rem;
+  }
+
+  .contact-card ul {
+    display: grid;
+    gap: 1.25rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .contact-card li {
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .contact-card a {
+    font-size: 1.02rem;
+    transition: color 0.25s var(--ease);
+  }
+
+  .contact-card a:hover {
+    color: var(--accent);
+  }
+
+  .contact-card .btn {
+    align-self: flex-start;
+  }
+
+  .next h2 {
+    margin-top: 0.5rem;
+  }
+
+  .next ol {
+    display: grid;
+    gap: 0.9rem;
+    margin-top: 0.75rem;
+    padding-left: 1.15rem;
+    color: var(--text-soft);
+  }
+
+  .next li::marker {
+    font-family: var(--font-mono);
+    color: var(--accent);
+  }
+
+  .note {
+    margin-top: 0.5rem;
+    font-size: 0.87rem;
+  }
+
+  @media (max-width: 520px) {
+    .contact-card .btn {
+      align-self: stretch;
+      justify-content: center;
+    }
+  }
+</style>
