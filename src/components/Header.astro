@@ -9,7 +9,7 @@ const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWit
 <header class="site-header" data-header>
   <div class="container header-inner">
     <a class="brand" href="/" aria-label={`${site.name} — početna`}>
-      <span class="brand-mark" aria-hidden="true"></span>
+      <img src="/kdizajn-znak.png" alt={site.name} width={32} height={32} />
       <span class="brand-name">{site.name}</span>
     </a>
 
@@ -70,14 +70,6 @@ const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWit
     font-size: 1.12rem;
     font-weight: 700;
     letter-spacing: -0.03em;
-  }
-
-  .brand-mark {
-    width: 0.7rem;
-    height: 0.7rem;
-    border-radius: 50%;
-    background: linear-gradient(140deg, var(--accent-cyan), var(--accent-violet));
-    box-shadow: 0 0 0 3px var(--accent-soft), 0 0 18px var(--glow-violet);
   }
 
   .nav ul {

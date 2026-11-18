@@ -3,6 +3,8 @@ import brendingImage from "../assets/images/usluga-logo-dizajn.jpg";
 import webDizajnImage from "../assets/images/usluga-web-dizajn.jpg";
 import izradaImage from "../assets/images/usluga-web-izrada.jpg";
 import stampaImage from "../assets/images/usluga-logo-dizajn-2.jpg";
+import eTrgovinaImage from "../assets/images/usluga-e-trgovina.png";
+import odrzavanjeSeoImage from "../assets/images/usluga-odrzavanje-seo.png";
 
 export interface NavItem {
   label: string;
@@ -70,6 +72,8 @@ export const services: Service[] = [
     title: "E-trgovina",
     description:
       "Katalog, korpa i plaćanje, sa fokusom na to da kupac završi kupovinu bez razmišljanja.",
+    image: eTrgovinaImage,
+    imageAlt: "Modern glass-panel online store with product tiles, floating cart and credit card on wooden desk, soft teal and violet glow, shallow depth of field",
   },
   {
     tag: "05",
@@ -83,6 +87,8 @@ export const services: Service[] = [
     tag: "06",
     title: "Održavanje i SEO",
     description:
-      "Ažuriranja, sitne izmene, tehnički SEO i praćenje onoga što sajt zapravo donosi.",
+      "Ažuriranja, sitne izmene, tehnički SEO i praćenje onogo što sajt zapravo donosi.",
+    image: odrzavanjeSeoImage,
+    imageAlt: "Dashboard panel with rising chart, large magnifier, gear, glass cards and accent lighting, dark theme with cyan and violet highlights",
   },
 ];
