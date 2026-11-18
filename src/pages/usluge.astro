@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import CtaBand from "../components/CtaBand.astro";
@@ -21,7 +22,22 @@ import { services } from "../data/site";
       <div class="grid grid-2">
         {
           services.map((service, index) => (
-            <article class="card service" data-reveal data-reveal-delay={0.04 * index}>
+            <article class="card service" data-tilt data-reveal data-reveal-delay={0.04 * index}>
+              {service.image ? (
+                <div class="media">
+                  <Image
+                    src={service.image}
+                    alt={service.imageAlt ?? ""}
+                    widths={[360, 540, 760]}
+                    sizes="(max-width: 720px) 92vw, (max-width: 1100px) 45vw, 540px"
+                    loading="lazy"
+                  />
+                </div>
+              ) : (
+                <div class="media media-fallback" aria-hidden="true">
+                  <span>{service.tag}</span>
+                </div>
+              )}
               <p class="card-tag">{service.tag}</p>
               <h2>{service.title}</h2>
               <p class="desc">{service.description}</p>
@@ -55,5 +71,23 @@ import { services } from "../data/site";
     margin-top: 0.7rem;
     color: var(--text-soft);
     font-size: 0.95rem;
+  }
+
+  /* kartice bez fotografije dobijaju isti format, sa brojem usluge */
+  .media-fallback {
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(circle at 28% 18%, var(--glow-violet), transparent 58%),
+      radial-gradient(circle at 78% 84%, var(--glow-cyan), transparent 55%),
+      var(--surface-sunken);
+  }
+
+  .media-fallback span {
+    font-family: var(--font-mono);
+    font-size: clamp(2rem, 6vw, 3.25rem);
+    letter-spacing: 0.18em;
+    color: var(--text-dim);
+    opacity: 0.5;
   }
 </style>

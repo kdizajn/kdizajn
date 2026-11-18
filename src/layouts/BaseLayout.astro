@@ -56,6 +56,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
     <a class="skip-link" href="#sadrzaj">Preskoči na sadržaj</a>
     <div class="mesh" aria-hidden="true"><span></span></div>
     <div class="grid-overlay" aria-hidden="true"></div>
+    <div class="cursor-glow" aria-hidden="true"></div>
 
     <Header />
 
@@ -80,9 +81,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
           gsap.registerPlugin(ScrollTrigger);
 
           document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((el) => {
+            // kartice sa nagibom samo blede — njihov transform čuva CSS (--tilt-*)
+            const hasTilt = el.hasAttribute("data-tilt");
+
             gsap.to(el, {
               opacity: 1,
-              y: 0,
+              ...(hasTilt ? {} : { y: 0 }),
               duration: 0.9,
               ease: "power3.out",
               delay: Number(el.dataset.revealDelay ?? 0),
@@ -104,6 +108,79 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
               },
             });
           }
+        }
+
+        // ---- svetleći kursor: meko praćenje pokazivača preko CSS varijabli
+        const glow = document.querySelector<HTMLElement>(".cursor-glow");
+        const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+        if (glow && finePointer && !reduced) {
+          let targetX = window.innerWidth / 2;
+          let targetY = window.innerHeight * 0.35;
+          let x = targetX;
+          let y = targetY;
+          let raf = 0;
+
+          const paint = () => {
+            glow.style.setProperty("--glow-x", `${x.toFixed(1)}px`);
+            glow.style.setProperty("--glow-y", `${y.toFixed(1)}px`);
+          };
+
+          const tick = () => {
+            x += (targetX - x) * 0.14;
+            y += (targetY - y) * 0.14;
+            paint();
+
+            if (Math.abs(targetX - x) > 0.4 || Math.abs(targetY - y) > 0.4) {
+              raf = window.requestAnimationFrame(tick);
+            } else {
+              raf = 0;
+            }
+          };
+
+          window.addEventListener(
+            "pointermove",
+            (event) => {
+              targetX = event.clientX;
+              targetY = event.clientY;
+              glow.classList.add("is-active");
+
+              if (!raf) raf = window.requestAnimationFrame(tick);
+            },
+            { passive: true }
+          );
+
+          document.documentElement.addEventListener("pointerleave", () =>
+            glow.classList.remove("is-active")
+          );
+          window.addEventListener("blur", () => glow.classList.remove("is-active"));
+          paint();
+        }
+
+        // ---- nagib kartica + svetlosna mrlja koja prati kursor
+        if (finePointer && !reduced) {
+          const maxTilt = 6;
+
+          document.querySelectorAll<HTMLElement>("[data-tilt]").forEach((el) => {
+            const onMove = (event: PointerEvent) => {
+              const rect = el.getBoundingClientRect();
+              const px = (event.clientX - rect.left) / rect.width;
+              const py = (event.clientY - rect.top) / rect.height;
+
+              el.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
+              el.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
+              el.style.setProperty("--tilt-y", `${((px - 0.5) * maxTilt * 2).toFixed(2)}deg`);
+              el.style.setProperty("--tilt-x", `${((0.5 - py) * maxTilt * 2).toFixed(2)}deg`);
+            };
+
+            el.addEventListener("pointerenter", () => el.classList.add("is-tilting"));
+            el.addEventListener("pointermove", onMove);
+            el.addEventListener("pointerleave", () => {
+              el.classList.remove("is-tilting");
+              el.style.setProperty("--tilt-x", "0deg");
+              el.style.setProperty("--tilt-y", "0deg");
+            });
+          });
         }
       } finally {
         flag.__kdReveal = true;

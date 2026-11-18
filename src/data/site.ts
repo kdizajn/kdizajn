@@ -1,3 +1,9 @@
+import type { ImageMetadata } from "astro";
+import brendingImage from "../assets/images/usluga-logo-dizajn.jpg";
+import webDizajnImage from "../assets/images/usluga-web-dizajn.jpg";
+import izradaImage from "../assets/images/usluga-web-izrada.jpg";
+import stampaImage from "../assets/images/usluga-logo-dizajn-2.jpg";
+
 export interface NavItem {
   label: string;
   href: string;
@@ -7,6 +13,8 @@ export interface Service {
   title: string;
   description: string;
   tag: string;
+  image?: ImageMetadata;
+  imageAlt?: string;
 }
 
 export const site = {
@@ -38,18 +46,24 @@ export const services: Service[] = [
     title: "Brending",
     description:
       "Ime, logotip, paleta, tipografija i pravila koja drže brend prepoznatljivim na svakom formatu.",
+    image: brendingImage,
+    imageAlt: "Dizajner crta znak logotipa na papiru pored ekrana sa vektorskim crtežom",
   },
   {
     tag: "02",
     title: "Web dizajn",
     description:
       "Interfejs i prototip pre prvog reda koda — struktura, tok stranice i vizuelni sistem koji se lako gradi.",
+    image: webDizajnImage,
+    imageAlt: "Dizajnerka radi na rasporedu web stranice prikazanom na monitoru",
   },
   {
     tag: "03",
     title: "Izrada sajta",
     description:
       "Statički i brzi sajtovi u Astro-u, ili WordPress kada klijent treba sam da menja sadržaj.",
+    image: izradaImage,
+    imageAlt: "Programerka piše kod sajta za računarom",
   },
   {
     tag: "04",
@@ -62,6 +76,8 @@ export const services: Service[] = [
     title: "Štampa i ambalaža",
     description:
       "Vizit karte, brošure, etikete i pakovanja — pripremljeni za štampu bez iznenađenja.",
+    image: stampaImage,
+    imageAlt: "Radni sto sa pripremljenim materijalima za štampu i monitorom",
   },
   {
     tag: "06",

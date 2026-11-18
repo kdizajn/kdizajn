@@ -1,28 +1,47 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import CtaBand from "../components/CtaBand.astro";
 
-// Placeholder — zamenjuje se stvarnim radovima kad budu spremni.
+import logoBella from "../assets/images/portfolio-bella.png";
+import logoGeniusLoci from "../assets/images/portfolio-genius-loci.png";
+import logoGradiz from "../assets/images/portfolio-gradiz.png";
+import logoMegVaralice from "../assets/images/portfolio-meg-varalice.png";
+import logoMetaloproizvod from "../assets/images/portfolio-metaloproizvod.png";
+import logoKrtolica from "../assets/images/portfolio-krtolica.png";
+import logoOfbatoni from "../assets/images/portfolio-ofbatoni.png";
+import logoPcelica from "../assets/images/portfolio-pcelica-rosica.png";
+import logoGrafoTrade from "../assets/images/portfolio-grafo-trade.png";
+import logoMajkic from "../assets/images/portfolio-majkic.png";
+import logoSuncica from "../assets/images/portfolio-suncica.png";
+import logoVantehnic from "../assets/images/portfolio-vantehnic.png";
+
 const projects = [
-  { title: "Brending", category: "Vizuelni identitet", note: "U pripremi" },
-  { title: "Web sajt", category: "Korporativni sajt", note: "U pripremi" },
-  { title: "E-trgovina", category: "Online prodavnica", note: "U pripremi" },
-  { title: "Pakovanje", category: "Štampa i ambalaža", note: "U pripremi" },
-  { title: "Aplikacija", category: "Interfejs i prototip", note: "U pripremi" },
-  { title: "Kampanja", category: "Digitalni materijali", note: "U pripremi" },
+  { name: "Frizerski salon Bella", field: "Frizerski salon", logo: logoBella },
+  { name: "Genius Loci Inđija", field: "Turizam i kultura", logo: logoGeniusLoci },
+  { name: "Gradiz gradnja", field: "Građevina", logo: logoGradiz },
+  { name: "Meg varalice Banovci", field: "Ribolov i oprema", logo: logoMegVaralice },
+  { name: "Metaloproizvod", field: "Metalna industrija", logo: logoMetaloproizvod },
+  { name: "Neda Krtolica Stojančić", field: "Stomatologija", logo: logoKrtolica },
+  { name: "Ofbatoni", field: "Odgajivačnica rotvajlera", logo: logoOfbatoni },
+  { name: "Pčelica Rosica Jastrebac", field: "Pčelarstvo", logo: logoPcelica },
+  { name: "Štamparija Grafo Trade", field: "Štamparija", logo: logoGrafoTrade },
+  { name: "Štamparija Majkić", field: "Štamparija", logo: logoMajkic },
+  { name: "Sunčica ručno pleteno", field: "Ručni rad", logo: logoSuncica },
+  { name: "Vantehnic", field: "Vodoinstalaterske usluge", logo: logoVantehnic },
 ];
 ---
 
 <BaseLayout
   title="Portfolio"
-  description="Izabrani radovi studija Kdizajn — brending, sajtovi, e-trgovina i štampa."
+  description="Logotipi i vizuelni identiteti studija Kdizajn — izbor iz radova za male firme i zanatske brendove."
 >
   <PageHero
     eyebrow="Portfolio"
-    title="Radovi koji"
+    title="Znakovi koji"
     accent="govore umesto nas"
-    lead="Ovde će stajati projekti sa kratkim opisom problema i rešenja — bez galerije lepih slika bez konteksta."
+    lead="Logotipi rađeni za male firme, zanatlije i ordinacije — brendovi koji moraju da se prepoznaju na vizit karti, sajtu i radnoj odeći, a ne samo u prezentaciji."
   />
 
   <section class="section" aria-label="Projekti">
@@ -30,26 +49,37 @@ const projects = [
       <div class="grid grid-3">
         {
           projects.map((project, index) => (
-            <article class="project" data-reveal data-reveal-delay={0.04 * index}>
-              <div class="thumb" aria-hidden="true">
-                <span class="thumb-glow"></span>
+            <article class="project" data-tilt data-reveal data-reveal-delay={0.03 * index}>
+              <div class="thumb">
+                <Image
+                  class="logo"
+                  src={project.logo}
+                  alt={`Logotip — ${project.name}`}
+                  width={129}
+                  height={70}
+                  loading="lazy"
+                />
               </div>
               <div class="project-body">
-                <p class="category">{project.category}</p>
-                <h2>{project.title}</h2>
-                <p class="note">{project.note}</p>
+                <p class="category">{project.field}</p>
+                <h2>{project.name}</h2>
               </div>
             </article>
           ))
         }
       </div>
+
+      <p class="note muted" data-reveal>
+        Prikazani su logotipi iz arhive studija. Detaljnije studije slučaja
+        dodajemo kako budu spremne.
+      </p>
     </div>
   </section>
 
   <CtaBand
     eyebrow="Sledeći projekat"
-    title="Vaš rad može biti prvi ovde"
-    text="Portfolio se puni projektima u toku. Ako tražite studio za prvi ozbiljan projekat — javite se."
+    title="Vaš znak može biti sledeći ovde"
+    text="Pošaljite ime, delatnost i par primera koji vam se sviđaju — predlažemo pravac i obim pre nego što se krene u crtanje."
   />
 </BaseLayout>
 
@@ -59,34 +89,36 @@ const projects = [
     border: 1px solid var(--border);
     border-radius: var(--r-lg);
     background: var(--surface);
-    transition: border-color 0.35s var(--ease), transform 0.35s var(--ease),
-      box-shadow 0.35s var(--ease);
-  }
-
-  .project:hover {
-    border-color: var(--border-strong);
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-glow);
   }
 
   .thumb {
     position: relative;
     display: grid;
     place-items: center;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 2 / 1;
+    padding: 1.25rem;
     background:
-      linear-gradient(140deg, var(--surface-sunken), transparent 60%),
-      radial-gradient(circle at 30% 20%, var(--glow-violet), transparent 60%),
-      radial-gradient(circle at 80% 80%, var(--glow-cyan), transparent 55%);
+      radial-gradient(circle at 28% 15%, rgba(167, 139, 250, 0.18), transparent 58%),
+      radial-gradient(circle at 82% 85%, rgba(34, 211, 238, 0.14), transparent 55%),
+      linear-gradient(150deg, #0b1220, #05080f);
     border-bottom: 1px solid var(--border);
   }
 
-  .thumb-glow {
-    width: 42%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    border: 1px solid var(--border-strong);
-    box-shadow: inset 0 0 40px -10px var(--glow-violet);
+  /* logotipi su svetli na transparentnom — tamna ploča ih drži čitljivim u obe teme */
+  .thumb :global(img.logo) {
+    width: auto;
+    max-width: 9.5rem;
+    max-height: 4.25rem;
+    opacity: 0.85;
+    filter: grayscale(1);
+    transition: opacity 0.4s var(--ease), filter 0.4s var(--ease),
+      transform 0.5s var(--ease);
+  }
+
+  .project:hover .thumb :global(img.logo) {
+    opacity: 1;
+    filter: none;
+    transform: scale(1.06);
   }
 
   .project-body {
@@ -108,8 +140,8 @@ const projects = [
   }
 
   .note {
-    margin-top: 0.35rem;
-    font-size: 0.84rem;
-    color: var(--text-dim);
+    margin-top: 2rem;
+    font-size: 0.85rem;
+    max-width: 62ch;
   }
 </style>

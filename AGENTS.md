@@ -50,6 +50,8 @@ Sajt brenda **Kdizajn**, rađen u **Astro 7** (`output: 'static'`). Astro se izv
 - **Bez UI frameworka** (React/Vue/Svelte) i bez Tailwind-a dok se izričito ne dogovori. Interaktivnost = mali vanilla `<script>` ili islands, svesno i retko.
 - Boje, radijusi i širine samo kroz CSS varijable u `:root`; tema se bira atributom `data-theme` na `<html>`, a **tamna je default**. Izbor korisnika se pamti u `localStorage` i primenjuje skriptom u `<head>` pre prvog paint-a (bez treperenja).
 - Animacije: **GSAP + ScrollTrigger**, jedina klijentska biblioteka. Elementi koji se pojavljuju nose `data-reveal` (i opciono `data-reveal-delay`); logika je u `BaseLayout`. `prefers-reduced-motion` se poštuje, a ako GSAP ne učita, `html.js` se skida i sadržaj ostaje vidljiv.
+- Kartice koje se naginju na hover nose `data-tilt`; ponašanje je u `global.css` i `BaseLayout`. Ako element ima i `data-reveal`, reveal animira samo `opacity` — GSAP-ov inline `transform` bi pregazio CSS nagib.
+- Slike sadržaja idu u `src/assets/images/` i kroz Astro `<Image />`; `public/` je samo za fajlove koji se serviraju kakvi jesu.
 - `localStorage` pristup uvek kroz `try/catch`.
 - Progresivno unapređenje: elementi koji traže JS su u HTML-u `hidden` i otkrivaju se iz skripte. Stranica mora da bude čitljiva bez JS-a.
 - Pristupačnost nije opciona: semantički tagovi, `aria-*`, `:focus-visible`, `.visually-hidden`, `alt` na svakoj slici.
