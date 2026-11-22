@@ -49,9 +49,92 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
           /* localStorage ume da baci SecurityError — tema tada ostaje sistemska */
         }
         // Ako GSAP iz bilo kog razloga ne krene, sadržaj ne sme da ostane skriven.
+      // Cursor glow GSAP will be initialized below
         window.setTimeout(function () {
           if (!window.__kdReveal) root.classList.remove("js");
         }, 2500);
+      });
+
+      // ---- CURSOR GLOW: turquoise-plavi krug koji prati kursor
+      (function () {
+        const glow = document.querySelector(".cursor-glow");
+        const prefersFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        if (!glow) return;
+
+        // Boje: tirkizno-plavi za tamnu temu, ljubičasta-siva za light
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        const glowColor1 = isDark
+          ? "rgba(34, 211, 238, 0.4)"
+          : "rgba(6, 182, 212, 0.15)";
+        const glowColor2 = isDark
+          ? "rgba(139, 92, 246, 0.35)"
+          : "rgba(124, 58, 237, 0.12)";
+
+        let targetX = window.innerWidth / 2;
+        let targetY = window.innerHeight * 0.35;
+        let x = targetX;
+        let y = targetY;
+        let raf = 0;
+        let isActive = false;
+
+        const paint = () => {
+          glow.style.setProperty("--glow-x", `${x.toFixed(1)}px`);
+          glow.style.setProperty("--glow-y", `${y.toFixed(1)}px`);
+          glow.style.backgroundImage = `
+            radial-gradient(circle at 38% 38%, ${glowColor1}, transparent 46%),
+            radial-gradient(circle at 62% 62%, ${glowColor2}, transparent 58%)
+          `;
+        };
+
+        const tick = () => {
+          x += (targetX - x) * 0.16;
+          y += (targetY - y) * 0.16;
+          paint();
+
+          if (Math.abs(targetX - x) > 0.5 || Math.abs(targetY - y) > 0.5) {
+            raf = window.requestAnimationFrame(tick);
+          } else {
+            raf = 0;
+            isActive = false;
+          }
+        };
+
+        paint();
+
+        window.addEventListener(
+          "pointermove",
+          (event) => {
+            targetX = event.clientX;
+            targetY = event.clientY;
+            if (!isActive) {
+              glow.classList.add("is-active");
+              isActive = true;
+            }
+            if (!raf) raf = window.requestAnimationFrame(tick);
+          },
+          { passive: true }
+        );
+
+        document.documentElement.addEventListener("pointerleave", () => {
+          glow.classList.remove("is-active");
+          isActive = false;
+          targetX = window.innerWidth / 2;
+          targetY = window.innerHeight * 0.35;
+        });
+
+        window.addEventListener("blur", () => {
+          glow.classList.remove("is-active");
+          isActive = false;
+          targetX = window.innerWidth / 2;
+          targetY = window.innerHeight * 0.35;
+        });
+
+        if (prefersReducedMotion) {
+          glow.style.opacity = "0.3";
+          glow.style.transition = "opacity 0.2s ease";
+        }
       })();
     </script>
   </head>
@@ -113,55 +196,15 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
           }
         }
 
-        // ---- svetleći kursor: meko praćenje pokazivača preko CSS varijabli
-        const glow = document.querySelector<HTMLElement>(".cursor-glow");
-        const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+        // Cursor glow je već implementiran u <head> scriptu (is:inline) —
+// ovde ga NE MOŽETE duplicirati jer bi se dve instance borile za isti element.
 
-        if (glow && finePointer && !reduced) {
-          let targetX = window.innerWidth / 2;
-          let targetY = window.innerHeight * 0.35;
-          let x = targetX;
-          let y = targetY;
-          let raf = 0;
-
-          const paint = () => {
-            glow.style.setProperty("--glow-x", `${x.toFixed(1)}px`);
-            glow.style.setProperty("--glow-y", `${y.toFixed(1)}px`);
-          };
-
-          const tick = () => {
-            x += (targetX - x) * 0.14;
-            y += (targetY - y) * 0.14;
-            paint();
-
-            if (Math.abs(targetX - x) > 0.4 || Math.abs(targetY - y) > 0.4) {
-              raf = window.requestAnimationFrame(tick);
-            } else {
-              raf = 0;
-            }
-          };
-
-          window.addEventListener(
-            "pointermove",
-            (event) => {
-              targetX = event.clientX;
-              targetY = event.clientY;
-              glow.classList.add("is-active");
-
-              if (!raf) raf = window.requestAnimationFrame(tick);
-            },
-            { passive: true }
-          );
-
-          document.documentElement.addEventListener("pointerleave", () =>
-            glow.classList.remove("is-active")
-          );
-          window.addEventListener("blur", () => glow.classList.remove("is-active"));
-          paint();
-        }
+        // Definiši promenljive za tilt funkcionalnost
+        const prefersFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
         // ---- nagib kartica + svetlosna mrlja koja prati kursor
-        if (finePointer && !reduced) {
+        if (prefersFinePointer && !prefersReducedMotion) {
           const maxTilt = 6;
 
           document.querySelectorAll<HTMLElement>("[data-tilt]").forEach((el) => {
