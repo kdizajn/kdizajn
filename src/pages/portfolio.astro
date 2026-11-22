@@ -98,18 +98,17 @@ const projects = [
     aspect-ratio: 2 / 1;
     padding: 1.25rem;
     background:
-      radial-gradient(circle at 28% 15%, rgba(167, 139, 250, 0.18), transparent 58%),
-      radial-gradient(circle at 82% 85%, rgba(34, 211, 238, 0.14), transparent 55%),
-      linear-gradient(150deg, #0b1220, #05080f);
+      radial-gradient(circle at 28% 15%, var(--accent-soft), transparent 58%),
+      radial-gradient(circle at 82% 85%, var(--glow-cyan), transparent 55%),
+      linear-gradient(150deg, var(--bg-soft), var(--bg));
     border-bottom: 1px solid var(--border);
   }
 
-  /* logotipi su svetli na transparentnom — tamna ploča ih drži čitljivim u obe teme */
   .thumb :global(img.logo) {
     width: auto;
     max-width: 9.5rem;
     max-height: 4.25rem;
-    opacity: 0.85;
+    opacity: 0.8;
     filter: grayscale(1);
     transition: opacity 0.4s var(--ease), filter 0.4s var(--ease),
       transform 0.5s var(--ease);
@@ -118,7 +117,7 @@ const projects = [
   .project:hover .thumb :global(img.logo) {
     opacity: 1;
     filter: none;
-    transform: scale(1.06);
+    transform: scale(1.05);
   }
 
   .project-body {
@@ -127,7 +126,7 @@ const projects = [
 
   .category {
     font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--text-dim);
@@ -135,13 +134,13 @@ const projects = [
 
   .project h2 {
     margin-top: 0.45rem;
-    font-size: 1.15rem;
+    font-size: 1.12rem;
     letter-spacing: -0.02em;
   }
 
   .note {
     margin-top: 2rem;
-    font-size: 0.85rem;
+    font-size: 0.83rem;
     max-width: 62ch;
   }
 </style>

@@ -10,7 +10,10 @@ const tel = site.phone.replace(/\s+/g, "");
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="brand" href="/" aria-label={`${site.name} — početna`}>
-          <img src="/kdizajn-znak.png" alt={site.name} width={32} height={32} />
+          <svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none">
+            <rect x="2" y="2" width="28" height="28" rx="6" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M8 16 L14 22 L24 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
           <span class="brand-name">{site.name}</span>
         </a>
         <p class="blurb">{site.description}</p>
@@ -78,11 +81,11 @@ const tel = site.phone.replace(/\s+/g, "");
     background: linear-gradient(
       90deg,
       transparent,
-      var(--accent-violet),
+      var(--accent-blue),
       var(--accent-cyan),
       transparent
     );
-    opacity: 0.55;
+    opacity: 0.5;
   }
 
   .footer-grid {
@@ -97,24 +100,31 @@ const tel = site.phone.replace(/\s+/g, "");
     align-items: center;
     gap: 0.6rem;
     font-family: var(--font-display);
-    font-size: 1.12rem;
+    font-size: 1.1rem;
     font-weight: 700;
     letter-spacing: -0.03em;
+    color: var(--text);
+  }
+
+  .brand-mark {
+    color: var(--accent);
+    flex-shrink: 0;
   }
 
   .blurb {
     margin-top: 0.9rem;
     max-width: 34ch;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     color: var(--text-soft);
+    line-height: 1.7;
   }
 
   .footer-col h2 {
     margin-bottom: 1rem;
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 500;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--text-dim);
   }
@@ -124,12 +134,12 @@ const tel = site.phone.replace(/\s+/g, "");
     gap: 0.6rem;
     padding: 0;
     list-style: none;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     color: var(--text-soft);
   }
 
   .footer-col a {
-    transition: color 0.25s var(--ease);
+    transition: color 0.2s var(--ease);
   }
 
   .footer-col a:hover {
@@ -143,7 +153,14 @@ const tel = site.phone.replace(/\s+/g, "");
     gap: 0.5rem 1.5rem;
     padding-block: 1.4rem;
     border-top: 1px solid var(--border);
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     color: var(--text-dim);
+  }
+
+  @media (max-width: 640px) {
+    .footer-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+    }
   }
 </style>

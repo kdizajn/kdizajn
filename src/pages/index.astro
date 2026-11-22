@@ -20,6 +20,24 @@ import logoVantehnic from "../assets/images/portfolio-vantehnic.png";
 
 const preview = services.slice(0, 3);
 
+const serviceHighlights = [
+  {
+    icon: "🖥️",
+    title: "Web dizajn",
+    text: "Moderni, brzi i prilagođeni sajtovi — od jednostavne prezentacije do kompletnog portala, uz Astro za brzinu i sigurnost.",
+  },
+  {
+    icon: "🔤",
+    title: "Logo dizajn",
+    text: "Znak koji ostaje čitljiv na vizit karti, sajtu i ikoni aplikacije — sa varijantama i vektorskim fajlovima u istom paketu.",
+  },
+  {
+    icon: "📋",
+    title: "Priprema za štampu",
+    text: "Vizit karte, brošure, etikete i ambalaža — pripremljeni za štampu, sa tačnim bojama, rezom i razmacima.",
+  },
+];
+
 const logoPoints = [
   "Znak koji ostaje čitljiv na vizit karti, sajtu i ikoni od 16 px.",
   "Varijante za svetlu i tamnu podlogu, plus pravila razmaka.",
@@ -43,22 +61,31 @@ const clientLogos = [
 
 const steps = [
   {
+    num: "01",
     title: "Razgovor",
     text: "Sat vremena o cilju, publici i roku. Bez prezentacije unapred.",
   },
   {
+    num: "02",
     title: "Predlog",
     text: "Obim, faze, cena i datum objave — na jednoj strani, bez sitnih slova.",
   },
   {
+    num: "03",
     title: "Izrada",
     text: "Dizajn pa kod, sa pregledom u svakoj fazi. Bez iznenađenja na kraju.",
   },
 ];
+
+const trustSignals = [
+  { label: "Projekata isporučeno", value: "50+" },
+  { label: "Godina iskustva", value: "5+" },
+  { label: "Klijenata ponovio saradnju", value: "80%" },
+];
 ---
 
 <BaseLayout
-  title="Kdizajn — kreativni studio za dizajn i web"
+  title="Kdizajn — dizajn, brending i izrada sajtova"
   description={site.description}
 >
   <section class="hero">
@@ -68,28 +95,44 @@ const steps = [
       <span class="aurora aurora-c"></span>
     </div>
     <div class="container">
-      <p class="eyebrow" data-reveal>Kreativni studio · {site.location}</p>
-      <h1 data-reveal data-reveal-delay="0.05">
-        Dizajn koji se <span class="gradient-text">pamti</span>.<br />
-        Sajtovi koji rade.
-      </h1>
-      <p class="lead" data-reveal data-reveal-delay="0.1">
-        Brending, interfejs i izrada sajta na jednom mestu — od prve skice do
-        trenutka kada projekat izađe pred publiku.
-      </p>
-      <div class="btn-row" data-reveal data-reveal-delay="0.15">
-        <a class="btn btn-primary" href="/kontakt">
-          Započni projekat <span aria-hidden="true">→</span>
-        </a>
-        <a class="btn btn-ghost" href="/portfolio">Pogledaj radove</a>
-      </div>
+      <div class="hero-content">
+        <p class="eyebrow" data-reveal>Kreativni studio · {site.location}</p>
+        <h1 data-reveal data-reveal-delay="0.05">
+          Dizajn koji se <span class="gradient-text">pamti</span>.<br />
+          Sajtovi koji <span class="gradient-text">rade</span>.
+        </h1>
+        <p class="lead" data-reveal data-reveal-delay="0.1">
+          Brending, interfejs i izrada sajta na jednom mestu — od prve skice do
+          trenutka kada projekat izađe pred publiku.
+        </p>
+        <div class="btn-row" data-reveal data-reveal-delay="0.15">
+          <a class="btn btn-primary" href="/kontakt">
+            Započni projekat <span aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn-ghost" href="/portfolio">Pogledaj radove</a>
+        </div>
 
-      <ul class="hero-meta" data-reveal data-reveal-delay="0.2">
-        <li>Brending</li>
-        <li>Web dizajn</li>
-        <li>Izrada sajta</li>
-        <li>Štampa</li>
-      </ul>
+        <div class="service-pillars" aria-label="Naše usluge">
+          {
+            serviceHighlights.map((pillar, index) => (
+              <article class="pillar" data-reveal data-reveal-delay={0.04 * index}>
+                <span class="pillar-icon" aria-hidden="true">{pillar.icon}</span>
+                <h3>{pillar.title}</h3>
+                <p>{pillar.text}</p>
+              </article>
+            ))
+          }
+        </div>
+
+        <div class="trust-bar" data-reveal data-reveal-delay="0.25" aria-label="Poverenje klijenata">
+          {trustSignals.map((signal) => (
+            <div class="trust-item">
+              <span class="trust-value">{signal.value}</span>
+              <span class="trust-label">{signal.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   </section>
 
@@ -206,9 +249,7 @@ const steps = [
         {
           steps.map((step, index) => (
             <li class="step" data-tilt data-reveal data-reveal-delay={0.05 * index}>
-              <span class="step-num" aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
-              </span>
+              <span class="step-num" aria-hidden="true">{step.num}</span>
               <h3>{step.title}</h3>
               <p>{step.text}</p>
             </li>
@@ -218,17 +259,20 @@ const steps = [
     </div>
   </section>
 
-  <CtaBand />
+  <CtaBand
+    eyebrow="Spremni za početak"
+    title="Vaš sledeći projekat ne mora da čeka"
+    text="Pošaljite kratak opis — vraćamo se sa konkretnim predlogom, cenom i vremenskim okvirom."
+  />
 </BaseLayout>
 
 <style>
   .hero {
     position: relative;
     overflow: clip;
-    padding-block: clamp(3.5rem, 9vw, 7.5rem) clamp(2rem, 4vw, 3rem);
+    padding-block: clamp(4rem, 10vw, 8rem) clamp(2rem, 4vw, 3rem);
   }
 
-  /* fluidne svetlosne mrlje — CSS ih lagano pomera, GSAP preuzima skrol */
   .hero-aurora {
     position: absolute;
     inset: -18% -12% 0;
@@ -249,8 +293,8 @@ const steps = [
     height: 26rem;
     top: 8%;
     left: 4%;
-    background: radial-gradient(circle, var(--glow-violet), transparent 68%);
-    animation: drift-a 17s ease-in-out infinite alternate;
+    background: radial-gradient(circle, var(--glow-blue), transparent 68%);
+    animation: drift-a 18s ease-in-out infinite alternate;
   }
 
   .aurora-b {
@@ -259,7 +303,7 @@ const steps = [
     top: -6%;
     right: 0;
     background: radial-gradient(circle, var(--glow-cyan), transparent 68%);
-    animation: drift-b 23s ease-in-out infinite alternate;
+    animation: drift-b 24s ease-in-out infinite alternate;
   }
 
   .aurora-c {
@@ -267,59 +311,62 @@ const steps = [
     height: 22rem;
     right: 28%;
     bottom: -12%;
-    background: radial-gradient(circle, var(--glow-blue), transparent 70%);
-    animation: drift-c 19s ease-in-out infinite alternate;
+    background: radial-gradient(circle, var(--accent-cyan), transparent 70%);
+    animation: drift-c 20s ease-in-out infinite alternate;
   }
 
   @keyframes drift-a {
-    to {
-      transform: translate3d(6rem, 3rem, 0) scale(1.18);
-    }
+    to { transform: translate3d(6rem, 3rem, 0) scale(1.15); }
   }
-
   @keyframes drift-b {
-    to {
-      transform: translate3d(-5rem, 4rem, 0) scale(1.12);
-    }
+    to { transform: translate3d(-5rem, 4rem, 0) scale(1.1); }
   }
-
   @keyframes drift-c {
-    to {
-      transform: translate3d(3rem, -3rem, 0) scale(1.22);
-    }
+    to { transform: translate3d(3rem, -3rem, 0) scale(1.2); }
   }
 
-  .hero .container {
-    position: relative;
-    z-index: 1;
-  }
+  .hero .container { position: relative; z-index: 1; }
+
+  .hero-content { max-width: none; }
 
   .hero h1 {
-    margin-top: 1.4rem;
-    max-width: 24ch;
+    margin-top: 1.2rem;
+    max-width: 22ch;
   }
 
   .hero .lead {
-    margin-top: 1.5rem;
+    max-width: 52ch;
+    margin-top: 1.4rem;
   }
 
-  .hero-meta {
+  /* Trust bar */
+  .trust-bar {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 0.75rem;
-    margin-top: 2.75rem;
-    padding: 0;
-    list-style: none;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
   }
 
-  .hero-meta li {
-    padding: 0.3rem 0.8rem;
-    border: 1px solid var(--border);
-    border-radius: var(--r-pill);
-    background: var(--surface-sunken);
+  .trust-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .trust-value {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--text);
+  }
+
+  .trust-label {
     font-family: var(--font-mono);
-    font-size: 0.74rem;
-    letter-spacing: 0.08em;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--text-dim);
   }
@@ -329,13 +376,11 @@ const steps = [
     margin-bottom: clamp(2rem, 4vw, 3rem);
   }
 
-  .section-head h2 {
-    margin-top: 1rem;
-  }
+  .section-head h2 { margin-top: 1rem; }
 
   .card-tag {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     letter-spacing: 0.14em;
     color: var(--accent);
     margin-bottom: 1.1rem;
@@ -343,36 +388,27 @@ const steps = [
 
   .card p:last-child {
     color: var(--text-soft);
-    font-size: 0.95rem;
+    font-size: 0.93rem;
   }
 
-  .more {
-    margin-top: 2rem;
-  }
+  .more { margin-top: 2rem; }
 
   .link-arrow {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
+    gap: 0.4rem;
     font-weight: 600;
     color: var(--accent);
   }
-
-  .link-arrow span {
-    transition: transform 0.25s var(--ease);
-  }
-
-  .link-arrow:hover span {
-    transform: translateX(4px);
-  }
+  .link-arrow span { transition: transform 0.25s var(--ease); }
+  .link-arrow:hover span { transform: translateX(4px); }
 
   .steps {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
     gap: clamp(1rem, 2vw, 1.5rem);
     padding: 0;
     list-style: none;
-    counter-reset: step;
   }
 
   .step {
@@ -386,26 +422,24 @@ const steps = [
     display: block;
     margin-bottom: 1.1rem;
     font-family: var(--font-mono);
-    font-size: 0.78rem;
+    font-size: 0.75rem;
+    font-weight: 600;
     color: var(--accent);
     letter-spacing: 0.1em;
   }
 
   .step p {
     margin-top: 0.6rem;
-    font-size: 0.93rem;
+    font-size: 0.92rem;
     color: var(--text-soft);
   }
 
-  /* ----------------------------------------------------- logo dizajn */
-
-  .logo-section {
-    position: relative;
-  }
+  /* Logo section */
+  .logo-section { position: relative; }
 
   .logo-feature {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
     gap: clamp(2rem, 5vw, 4rem);
     align-items: center;
   }
@@ -415,9 +449,7 @@ const steps = [
     max-width: 18ch;
   }
 
-  .logo-copy .lead {
-    margin-top: 1.2rem;
-  }
+  .logo-copy .lead { margin-top: 1.2rem; }
 
   .logo-points {
     display: grid;
@@ -425,7 +457,7 @@ const steps = [
     margin-top: 1.6rem;
     padding: 0;
     list-style: none;
-    font-size: 0.94rem;
+    font-size: 0.93rem;
     color: var(--text-soft);
   }
 
@@ -442,13 +474,11 @@ const steps = [
     width: 0.5rem;
     height: 0.5rem;
     border-radius: 50%;
-    background: linear-gradient(140deg, var(--accent-cyan), var(--accent-violet));
-    box-shadow: 0 0 12px var(--glow-violet);
+    background: linear-gradient(140deg, var(--accent-cyan), var(--accent-blue));
+    box-shadow: 0 0 12px var(--glow-blue);
   }
 
-  .logo-visual {
-    margin: 0;
-  }
+  .logo-visual { margin: 0; }
 
   .logo-media {
     aspect-ratio: 4 / 3;
@@ -458,12 +488,11 @@ const steps = [
   }
 
   .logo-visual figcaption {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-family: var(--font-mono);
     letter-spacing: 0.04em;
   }
 
-  /* zid sa logotipima — tamna ploča u obe teme, da znakovi ostanu čitljivi */
   .logo-wall {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
@@ -478,26 +507,26 @@ const steps = [
     place-items: center;
     min-height: 5.4rem;
     padding: 1rem;
-    border: 1px solid rgba(148, 163, 184, 0.18);
+    border: 1px solid var(--border);
     border-radius: var(--r-md);
     background:
-      radial-gradient(circle at 30% 0%, rgba(167, 139, 250, 0.14), transparent 60%),
-      linear-gradient(150deg, #0b1220, #05080f);
+      radial-gradient(circle at 30% 0%, var(--accent-soft), transparent 60%),
+      linear-gradient(150deg, var(--bg-soft), var(--bg));
     transition: transform 0.35s var(--ease), border-color 0.35s var(--ease),
       box-shadow 0.35s var(--ease);
   }
 
   .logo-chip:hover {
     transform: translateY(-2px);
-    border-color: rgba(167, 139, 250, 0.45);
-    box-shadow: 0 18px 40px -26px var(--glow-violet);
+    border-color: var(--accent);
+    box-shadow: var(--shadow-glow);
   }
 
   .logo-chip :global(img) {
     width: auto;
     max-width: 100%;
     max-height: 3rem;
-    opacity: 0.72;
+    opacity: 0.65;
     filter: grayscale(1);
     transition: opacity 0.35s var(--ease), filter 0.35s var(--ease);
   }
@@ -508,8 +537,59 @@ const steps = [
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .aurora {
-      animation: none;
+    .aurora { animation: none; }
+  }
+
+  .service-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    padding-top: clamp(1.75rem, 3vw, 2.5rem);
+    border-top: 1px solid var(--border);
+  }
+
+  .pillar {
+    padding-left: clamp(1rem, 2.5vw, 2rem);
+    border-left: 1px solid var(--border-strong);
+  }
+
+  .pillar:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .pillar-icon {
+    display: block;
+    margin-bottom: 1rem;
+    font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+    line-height: 1;
+  }
+
+  .pillar h3 {
+    margin: 0 0 0.6rem;
+    font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .pillar p {
+    margin: 0;
+    max-width: 34ch;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-soft);
+  }
+
+  @media (max-width: 860px) {
+    .service-pillars {
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    .pillar {
+      padding-left: 0;
+      border-left: 0;
     }
   }
 </style>

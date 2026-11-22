@@ -12,29 +12,42 @@ const { eyebrow, title, accent, lead } = Astro.props;
 
 <section class="page-hero">
   <div class="container">
-    {eyebrow && <p class="eyebrow" data-reveal>{eyebrow}</p>}
-    <h1 data-reveal data-reveal-delay="0.05">
-      {title}{accent && <span class="gradient-text"> {accent}</span>}
-    </h1>
-    {lead && <p class="lead" data-reveal data-reveal-delay="0.1">{lead}</p>}
-    <slot />
+    <div class="page-hero-inner" data-reveal>
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1>
+        {title}{accent && <span class="gradient-text"> {accent}</span>}
+      </h1>
+      {lead && <p class="lead">{lead}</p>}
+      <slot />
+    </div>
   </div>
 </section>
 
 <style>
   .page-hero {
-    padding-block: clamp(3rem, 7vw, 6rem) clamp(2rem, 4vw, 3.5rem);
+    padding-block: clamp(3.5rem, 8vw, 7rem) clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .page-hero-inner {
+    max-width: 48ch;
   }
 
   .eyebrow {
-    margin-bottom: 1.1rem;
+    margin-bottom: 1rem;
   }
 
   h1 {
-    max-width: 20ch;
+    margin-top: 0.8rem;
+    line-height: 1.05;
   }
 
   .lead {
-    margin-top: 1.25rem;
+    margin-top: 1.2rem;
+  }
+
+  @media (max-width: 640px) {
+    .page-hero {
+      padding-top: clamp(3rem, 10vw, 5rem);
+    }
   }
 </style>

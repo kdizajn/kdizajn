@@ -18,6 +18,14 @@ const values = [
     text: "Sajtovi su statički i brzi, bez gomile dodataka koji se ne koriste. Manje koda znači manje kvarova.",
   },
 ];
+
+const stack = [
+  { name: "Astro", desc: "Savremeni static-first framework" },
+  { name: "TypeScript", desc: "Tipizovan kod, manje grešaka" },
+  { name: "GSAP", desc: "Animacije bez kompromisa" },
+  { name: "Cloudflare", desc: "Edge hosting, nula konfiguracije" },
+  { name: "Git + CI", desc: "Verzije, preview, deploy automatski" },
+];
 ---
 
 <BaseLayout
@@ -70,6 +78,26 @@ const values = [
     </div>
   </section>
 
+  <section class="section" aria-labelledby="tehnologije">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow" data-reveal>Tehnički stek</p>
+        <h2 id="tehnologije" data-reveal data-reveal-delay="0.05">Alati koji nam daju kontrolu</h2>
+      </header>
+
+      <div class="grid grid-3">
+        {
+          stack.map((tech, index) => (
+            <article class="card" data-tilt data-reveal data-reveal-delay={0.05 * index}>
+              <h3>{tech.name}</h3>
+              <p>{tech.desc}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="vrednosti">
     <div class="container">
       <header class="section-head">
@@ -100,60 +128,45 @@ const values = [
 <style>
   .split {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
     gap: clamp(2rem, 5vw, 4rem);
     align-items: start;
   }
 
-  .split h2 {
-    margin-bottom: 1.2rem;
-  }
+  .split h2 { margin-bottom: 1.2rem; }
 
-  .split p + p {
-    margin-top: 1rem;
-  }
+  .split p + p { margin-top: 1rem; }
 
-  .split p {
-    color: var(--text-soft);
-  }
+  .split p { color: var(--text-soft); }
 
-  .facts {
-    padding: 1.75rem;
-  }
+  .facts { padding: 1.75rem; }
 
   .facts dl {
     display: grid;
     gap: 1.1rem;
   }
 
-  .facts div {
-    display: grid;
-    gap: 0.15rem;
-  }
+  .facts div { display: grid; gap: 0.15rem; }
 
   .facts dt {
     font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--text-dim);
   }
 
-  .facts dd {
-    font-size: 0.98rem;
-  }
+  .facts dd { font-size: 0.95rem; }
 
   .section-head {
     max-width: 40ch;
     margin-bottom: clamp(2rem, 4vw, 3rem);
   }
 
-  .section-head h2 {
-    margin-top: 1rem;
-  }
+  .section-head h2 { margin-top: 1rem; }
 
   .card p {
     color: var(--text-soft);
-    font-size: 0.95rem;
+    font-size: 0.93rem;
   }
 </style>

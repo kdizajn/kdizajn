@@ -31,7 +31,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
     <meta name="apple-touch-icon" content="/apple-touch-icon.png" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#030712" data-theme-color />
+    <meta name="theme-color" content="#0a0e14" data-theme-color />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
@@ -46,51 +46,47 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
           var saved = localStorage.getItem("kdizajn-theme");
           if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
         } catch (err) {
-          /* localStorage ume da baci SecurityError — tema tada ostaje sistemska */
+          // localStorage ume da baci SecurityError — tema tada ostaje sistemska
         }
-        // Ako GSAP iz bilo kog razloga ne krene, sadržaj ne sme da ostane skriven.
-      // Cursor glow GSAP will be initialized below
+        // Ako GSAP ne krene, sadržaj ne sme da ostane skriven.
         window.setTimeout(function () {
           if (!window.__kdReveal) root.classList.remove("js");
         }, 2500);
-      });
+      })();
 
-      // ---- CURSOR GLOW: turquoise-plavi krug koji prati kursor
+      // ---- CURSOR GLOW: suptilni tehnički krug koji prati kursor
       (function () {
-        const glow = document.querySelector(".cursor-glow");
-        const prefersFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var glow = document.querySelector(".cursor-glow");
+        var prefersFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+        var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-        if (!glow) return;
+        if (!glow || !prefersFinePointer || prefersReducedMotion) {
+          if (glow) glow.style.display = "none";
+          return;
+        }
 
-        // Boje: tirkizno-plavi za tamnu temu, ljubičasta-siva za light
-        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-        const glowColor1 = isDark
-          ? "rgba(34, 211, 238, 0.4)"
-          : "rgba(6, 182, 212, 0.15)";
-        const glowColor2 = isDark
-          ? "rgba(139, 92, 246, 0.35)"
-          : "rgba(124, 58, 237, 0.12)";
+        var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        var glowColor1 = isDark ? "rgba(0, 240, 192, 0.18)" : "rgba(0, 212, 170, 0.12)";
+        var glowColor2 = isDark ? "rgba(74, 159, 255, 0.16)" : "rgba(0, 120, 255, 0.1)";
 
-        let targetX = window.innerWidth / 2;
-        let targetY = window.innerHeight * 0.35;
-        let x = targetX;
-        let y = targetY;
-        let raf = 0;
-        let isActive = false;
+        var targetX = window.innerWidth / 2;
+        var targetY = window.innerHeight * 0.35;
+        var x = targetX;
+        var y = targetY;
+        var raf = 0;
+        var isActive = false;
 
-        const paint = () => {
-          glow.style.setProperty("--glow-x", `${x.toFixed(1)}px`);
-          glow.style.setProperty("--glow-y", `${y.toFixed(1)}px`);
-          glow.style.backgroundImage = `
-            radial-gradient(circle at 38% 38%, ${glowColor1}, transparent 46%),
-            radial-gradient(circle at 62% 62%, ${glowColor2}, transparent 58%)
-          `;
+        var paint = function () {
+          glow.style.setProperty("--glow-x", x.toFixed(1) + "px");
+          glow.style.setProperty("--glow-y", y.toFixed(1) + "px");
+          glow.style.backgroundImage =
+            "radial-gradient(circle at 38% 38%, " + glowColor1 + ", transparent 46%)," +
+            "radial-gradient(circle at 62% 62%, " + glowColor2 + ", transparent 58%)";
         };
 
-        const tick = () => {
-          x += (targetX - x) * 0.16;
-          y += (targetY - y) * 0.16;
+        var tick = function () {
+          x += (targetX - x) * 0.14;
+          y += (targetY - y) * 0.14;
           paint();
 
           if (Math.abs(targetX - x) > 0.5 || Math.abs(targetY - y) > 0.5) {
@@ -103,38 +99,29 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 
         paint();
 
-        window.addEventListener(
-          "pointermove",
-          (event) => {
-            targetX = event.clientX;
-            targetY = event.clientY;
-            if (!isActive) {
-              glow.classList.add("is-active");
-              isActive = true;
-            }
-            if (!raf) raf = window.requestAnimationFrame(tick);
-          },
-          { passive: true }
-        );
+        window.addEventListener("pointermove", function (event) {
+          targetX = event.clientX;
+          targetY = event.clientY;
+          if (!isActive) {
+            glow.classList.add("is-active");
+            isActive = true;
+          }
+          if (!raf) raf = window.requestAnimationFrame(tick);
+        }, { passive: true });
 
-        document.documentElement.addEventListener("pointerleave", () => {
+        document.documentElement.addEventListener("pointerleave", function () {
           glow.classList.remove("is-active");
           isActive = false;
           targetX = window.innerWidth / 2;
           targetY = window.innerHeight * 0.35;
         });
 
-        window.addEventListener("blur", () => {
+        window.addEventListener("blur", function () {
           glow.classList.remove("is-active");
           isActive = false;
           targetX = window.innerWidth / 2;
           targetY = window.innerHeight * 0.35;
         });
-
-        if (prefersReducedMotion) {
-          glow.style.opacity = "0.3";
-          glow.style.transition = "opacity 0.2s ease";
-        }
       })();
     </script>
   </head>
@@ -156,72 +143,96 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
       import { gsap } from "gsap";
       import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-      const root = document.documentElement;
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const flag = window as Window & { __kdReveal?: boolean };
+      var root = document.documentElement;
+      var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var flag = window;
 
       try {
-        if (reduced) {
+        if (prefersReducedMotion) {
           root.classList.remove("js");
         } else {
           gsap.registerPlugin(ScrollTrigger);
 
-          document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((el) => {
-            // kartice sa nagibom samo blede — njihov transform čuva CSS (--tilt-*)
-            const hasTilt = el.hasAttribute("data-tilt");
+          // Scroll reveal animacije
+          document.querySelectorAll("[data-reveal]").forEach(function (el) {
+            var hasTilt = el.hasAttribute("data-tilt");
 
             gsap.to(el, {
               opacity: 1,
               ...(hasTilt ? {} : { y: 0 }),
-              duration: 0.9,
+              duration: 0.85,
               ease: "power3.out",
               delay: Number(el.dataset.revealDelay ?? 0),
-              scrollTrigger: { trigger: el, start: "top 90%", once: true },
+              scrollTrigger: { trigger: el, start: "top 88%", once: true },
             });
           });
 
-          // blago pomeranje mesh svetla pri skrolu — dubina bez ometanja
-          const mesh = document.querySelector(".mesh");
+          // Parallax za mesh pozadinu
+          var mesh = document.querySelector(".mesh");
           if (mesh) {
             gsap.to(mesh, {
-              yPercent: 9,
+              yPercent: 12,
               ease: "none",
               scrollTrigger: {
                 trigger: document.body,
                 start: "top top",
                 end: "bottom bottom",
-                scrub: 0.7,
+                scrub: 0.6,
+              },
+            });
+          }
+
+          // Parallax za hero aurora (ako postoji)
+          document.querySelectorAll(".aurora").forEach(function (aurora, i) {
+            gsap.to(aurora, {
+              yPercent: 18 * (i + 1) * 0.5,
+              ease: "none",
+              scrollTrigger: {
+                trigger: aurora.closest("section") || document.body,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.8,
+              },
+            });
+          });
+
+          // Header scroll state
+          var header = document.querySelector("[data-header]");
+          if (header) {
+            ScrollTrigger.create({
+              trigger: document.body,
+              start: "top -8px",
+              end: "bottom bottom",
+              onToggle: function (self) {
+                header.classList.toggle("is-scrolled", self.isActive);
               },
             });
           }
         }
 
-        // Cursor glow je već implementiran u <head> scriptu (is:inline) —
-// ovde ga NE MOŽETE duplicirati jer bi se dve instance borile za isti element.
+        // Cursor glow je već u <head> scriptu (is:inline) — ovde ga NE duplikujemo.
 
-        // Definiši promenljive za tilt funkcionalnost
-        const prefersFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        // ---- TILT kartice: nagib + svetlosna mrlja po pravcu miša
+        var prefersFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-        // ---- nagib kartica + svetlosna mrlja koja prati kursor
         if (prefersFinePointer && !prefersReducedMotion) {
-          const maxTilt = 6;
+          var maxTilt = 5;
 
-          document.querySelectorAll<HTMLElement>("[data-tilt]").forEach((el) => {
-            const onMove = (event: PointerEvent) => {
-              const rect = el.getBoundingClientRect();
-              const px = (event.clientX - rect.left) / rect.width;
-              const py = (event.clientY - rect.top) / rect.height;
+          document.querySelectorAll("[data-tilt]").forEach(function (el) {
+            var onMove = function (event) {
+              var rect = el.getBoundingClientRect();
+              var px = (event.clientX - rect.left) / rect.width;
+              var py = (event.clientY - rect.top) / rect.height;
 
-              el.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
-              el.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
-              el.style.setProperty("--tilt-y", `${((px - 0.5) * maxTilt * 2).toFixed(2)}deg`);
-              el.style.setProperty("--tilt-x", `${((0.5 - py) * maxTilt * 2).toFixed(2)}deg`);
+              el.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+              el.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+              el.style.setProperty("--tilt-y", ((px - 0.5) * maxTilt * 2).toFixed(2) + "deg");
+              el.style.setProperty("--tilt-x", ((0.5 - py) * maxTilt * 2).toFixed(2) + "deg");
             };
 
-            el.addEventListener("pointerenter", () => el.classList.add("is-tilting"));
+            el.addEventListener("pointerenter", function () { el.classList.add("is-tilting"); });
             el.addEventListener("pointermove", onMove);
-            el.addEventListener("pointerleave", () => {
+            el.addEventListener("pointerleave", function () {
               el.classList.remove("is-tilting");
               el.style.setProperty("--tilt-x", "0deg");
               el.style.setProperty("--tilt-y", "0deg");
