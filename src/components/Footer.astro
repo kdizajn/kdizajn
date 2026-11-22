@@ -14,10 +14,6 @@ const tel = site.phone.replace(/\s+/g, "");
           <span class="brand-name">{site.name}</span>
         </a>
         <p class="blurb">{site.description}</p>
-        <p class="status">
-          <span class="dot" aria-hidden="true"></span>
-          {site.systemStatus}
-        </p>
       </div>
 
       <nav class="footer-col" aria-labelledby="footer-nav">
@@ -111,27 +107,6 @@ const tel = site.phone.replace(/\s+/g, "");
     max-width: 34ch;
     font-size: 0.92rem;
     color: var(--text-soft);
-  }
-
-  .status {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    margin-top: 1.1rem;
-    padding: 0.35rem 0.75rem;
-    border: 1px solid var(--border);
-    border-radius: var(--r-pill);
-    background: var(--surface-sunken);
-    font-size: 0.76rem;
-    color: var(--text-soft);
-  }
-
-  .dot {
-    width: 0.42rem;
-    height: 0.42rem;
-    border-radius: 50%;
-    background: #34d399;
-    box-shadow: 0 0 10px rgba(52, 211, 153, 0.7);
   }
 
   .footer-col h2 {

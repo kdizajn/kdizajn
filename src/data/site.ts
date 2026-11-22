@@ -29,7 +29,6 @@ export const site = {
   phone: "+381 00 000 000",
   location: "Beograd, Srbija",
   status: "Dostupni za nove projekte",
-  systemStatus: "Svi sistemi rade",
   hours: "Pon–Pet · 09:00–18:00",
 } as const;
 
