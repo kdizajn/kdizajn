@@ -53,7 +53,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
           if (!window.__kdReveal) root.classList.remove("js");
         }, 2500);
       })();
+    </script>
 
+    <!-- GSAP i ScrollTrigger iz CDN-a -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+
+    <script is:inline>
       // ---- CURSOR GLOW: suptilni tehnički krug koji prati kursor
       (function () {
         var glow = document.querySelector(".cursor-glow");
@@ -140,9 +146,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
     <Footer />
 
     <script>
-      import { gsap } from "gsap";
-      import { ScrollTrigger } from "gsap/ScrollTrigger";
-
       var root = document.documentElement;
       var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       var flag = window;
@@ -151,6 +154,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
         if (prefersReducedMotion) {
           root.classList.remove("js");
         } else {
+          // GSAP i ScrollTrigger su već učitani iz CDN-a iznad
           gsap.registerPlugin(ScrollTrigger);
 
           // Scroll reveal animacije
@@ -209,38 +213,39 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
             });
           }
         }
+      } catch (e) {
+        console.warn("GSAP error:", e);
+      }
+    </script>
 
-        // Cursor glow je već u <head> scriptu (is:inline) — ovde ga NE duplikujemo.
+    <!-- Tilt nagib kartica po pravcu miša -->
+    <script>
+      // ---- TILT kartice: nagib + svetlosna mrlja po pravcu miša
+      var prefersFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-        // ---- TILT kartice: nagib + svetlosna mrlja po pravcu miša
-        var prefersFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      if (prefersFinePointer && !prefersReducedMotion) {
+        var maxTilt = 5;
 
-        if (prefersFinePointer && !prefersReducedMotion) {
-          var maxTilt = 5;
+        document.querySelectorAll("[data-tilt]").forEach(function (el) {
+          var onMove = function (event) {
+            var rect = el.getBoundingClientRect();
+            var px = (event.clientX - rect.left) / rect.width;
+            var py = (event.clientY - rect.top) / rect.height;
 
-          document.querySelectorAll("[data-tilt]").forEach(function (el) {
-            var onMove = function (event) {
-              var rect = el.getBoundingClientRect();
-              var px = (event.clientX - rect.left) / rect.width;
-              var py = (event.clientY - rect.top) / rect.height;
+            el.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+            el.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+            el.style.setProperty("--tilt-y", ((px - 0.5) * maxTilt * 2).toFixed(2) + "deg");
+            el.style.setProperty("--tilt-x", ((0.5 - py) * maxTilt * 2).toFixed(2) + "deg");
+          };
 
-              el.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
-              el.style.setProperty("--my", (py * 100).toFixed(1) + "%");
-              el.style.setProperty("--tilt-y", ((px - 0.5) * maxTilt * 2).toFixed(2) + "deg");
-              el.style.setProperty("--tilt-x", ((0.5 - py) * maxTilt * 2).toFixed(2) + "deg");
-            };
-
-            el.addEventListener("pointerenter", function () { el.classList.add("is-tilting"); });
-            el.addEventListener("pointermove", onMove);
-            el.addEventListener("pointerleave", function () {
-              el.classList.remove("is-tilting");
-              el.style.setProperty("--tilt-x", "0deg");
-              el.style.setProperty("--tilt-y", "0deg");
-            });
+          el.addEventListener("pointerenter", function () { el.classList.add("is-tilting"); });
+          el.addEventListener("pointermove", onMove);
+          el.addEventListener("pointerleave", function () {
+            el.classList.remove("is-tilting");
+            el.style.setProperty("--tilt-x", "0deg");
+            el.style.setProperty("--tilt-y", "0deg");
           });
-        }
-      } finally {
-        flag.__kdReveal = true;
+        });
       }
     </script>
   </body>

@@ -9,10 +9,7 @@ const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWit
 <header class="site-header" data-header>
   <div class="container header-inner">
     <a class="brand" href="/" aria-label={`${site.name} — početna`}>
-      <svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none">
-        <rect x="2" y="2" width="28" height="28" rx="6" stroke="currentColor" stroke-width="1.5"/>
-        <path d="M8 16 L14 22 L24 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
+      <img src="/kdizajn-znak.png" alt="{site.name}" class="brand-img" width="32" height="32" loading="lazy" />
       <span class="brand-name">{site.name}</span>
     </a>
 

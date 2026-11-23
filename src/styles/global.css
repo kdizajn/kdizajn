@@ -18,6 +18,14 @@
   font-display: swap;
 }
 
+/* Marka/logo */
+.brand-img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  display: inline-block;
+}
+
 :root {
   color-scheme: light;
 
