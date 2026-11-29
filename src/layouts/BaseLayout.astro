@@ -64,9 +64,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
       (function () {
         var glow = document.querySelector(".cursor-glow");
         var prefersFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-        var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-        if (!glow || !prefersFinePointer || prefersReducedMotion) {
+        if (!glow || !prefersFinePointer) {
           if (glow) glow.style.display = "none";
           return;
         }
@@ -147,11 +146,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 
     <script>
       var root = document.documentElement;
-      var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      // Definisemo globalno da bi bilo dostupno i u other script blokovima
+      window.preferReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       var flag = window;
 
       try {
-        if (prefersReducedMotion) {
+        if (window.preferReducedMotion) {
           root.classList.remove("js");
         } else {
           // GSAP i ScrollTrigger su već učitani iz CDN-a iznad
@@ -223,7 +223,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
       // ---- TILT kartice: nagib + svetlosna mrlja po pravcu miša
       var prefersFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-      if (prefersFinePointer && !prefersReducedMotion) {
+      if (prefersFinePointer && !window.preferReducedMotion) {
         var maxTilt = 5;
 
         document.querySelectorAll("[data-tilt]").forEach(function (el) {
