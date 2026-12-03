@@ -5,8 +5,8 @@ import CtaBand from "../components/CtaBand.astro";
 ---
 
 <BaseLayout
-  title="Cenovnik"
-  description="Paketi saradnje studija Kdizajn — od prvog vizuelnog identiteta do kompletnog sajta sa domenom i hostingom."
+  title="Cenovnik — Paketi web dizajna, logotipa i štampe | Kdizajn"
+  description="Pregled paketa Kdizajn: osnovni, poslovni, napredni i kompleksni sajtovi, sa domenom, hostingom, SEO-om, logotipom i štampom kao dodatne opcije."
 >
   <PageHero
     eyebrow="Cenovnik"
@@ -15,117 +15,194 @@ import CtaBand from "../components/CtaBand.astro";
     lead="Cene su orijentacione i formiraju se prema obimu. Nakon razgovora dobijate tačnu ponudu sa fiksnim iznosom, bez skrivene troškova."
   />
 
-  <section class="section" aria-labelledby="paketi-detaljno">
+  <section class="section" aria-labelledby="paketi">
     <div class="container">
-      <div class="grid grid-3">
-        <article class="pkg" data-tilt data-reveal data-reveal-delay="0.05">
-          <h3>Starter</h3>
-          <p class="pkg-price">Od <span class="amount">1.200 €</span></p>
-          <p class="pkg-desc">Idealno za nove firme koje tretiraju prvi ozbiljan digitalni nastup.</p>
-          <ul class="pkg-list">
-            <li class="pkg-item pkg-one-time">Logotip + varijante (svetla/tamna, horizontalna/vertikalna)</li>
-            <li class="pkg-item pkg-one-time">Osnovni brand guide (boje, tipografija, razmaci)</li>
-            <li class="pkg-item pkg-one-time">Jednostavna landing stranica (Hero, Usluge, Kontakt)</li>
+      <h2 id="paketi">Izaberite paket</h2>
+      <p class="lead muted" style="max-width: 60ch; margin: 0 auto 3rem;">
+        Svi paketi uključuju domen, hosting i SEO podešavanje. Logo dizajn i
+        priprema za štampu dostupni kao zasebne ili dodatne opcije.
+      </p>
+
+      <div class="package-grid">
+        <!-- Paket 1 — Osnovni -->
+        <article class="package" data-reveal data-reveal-delay="0.05">
+          <h3 class="package-title">Paket 1 — Osnovni</h3>
+          <p class="package-price">Od <span class="package-amount">~100 €</span></p>
+          <p class="package-desc">
+            Najjednostavniji i najpovoljniji paket za one-page sajt sa
+            uključenim domenom, hostingom i osnovnim SEO podešavanjem.
+          </p>
+          <ul class="package-features">
+            <li class="package-feature package-feature-one-time">
+              One-page sajt (Hero, O nama, Kontakt)
+            </li>
+            <li class="package-feature package-feature-one-time">
+              Domen .rs ili .com (prva godina)
+            </li>
+            <li class="package-feature package-feature-one-time">
+              SSL sertifikat + Cloudflare hosting (12 meseci)
+            </li>
+            <li class="package-feature package-feature-one-time">
+              Osnovno SEO podešavanje (meta, sitemap, robots.txt)
+            </li>
+            <li class="package-feature package-feature-one-time">
+              Google Search Console podešavanje
+            </li>
           </ul>
-          <p class="pkg-note pkg-one-time">Jedan put — uključeno u cenu paketa</p>
-          <ul class="pkg-list">
-            <li class="pkg-item pkg-renewal">Domen .rs ili .com (prva godina na nama)</li>
-            <li class="pkg-item pkg-renewal">SSL sertifikat + Cloudflare hosting (12 meseci)</li>
-            <li class="pkg-item pkg-renewal">Osnovni tehnički SEO (meta, sitemap, robots)</li>
-            <li class="pkg-item pkg-renewal">Google Search Console podešavanje</li>
-          </ul>
-          <p class="pkg-note pkg-renewal">Godišnje — obavezno da sajt ostane aktivan na mreži</p>
-          <ul class="pkg-list">
-            <li class="pkg-item pkg-separate">Dodatna stranica — po dogovoru</li>
-            <li class="pkg-item pkg-separate">Veće dorade — po dogovoru</li>
-          </ul>
-          <p class="pkg-note">Posebno — naplaćuje se po dogovoru</p>
+          <p class="package-note">Jedan put — uključeno u cenu paketa</p>
           <a class="btn btn-ghost" href="/kontakt">Pošalji upit</a>
         </article>
 
-        <article class="pkg pkg-featured" data-tilt data-reveal data-reveal-delay="0.1">
-          <span class="pkg-badge">Najčešći izbor</span>
-          <h3>Studio</h3>
-          <p class="pkg-price">Od <span class="amount">2.800 €</span></p>
-          <p class="pkg-desc">Kompletan brend i produkcijski sajt — od strategije do objave.</p>
-          <ul class="pkg-list">
-            <li class="pkg-item pkg-one-time">Sve iz paketa Starter</li>
-            <li class="pkg-item pkg-one-time">Prošireni brand guide (patterni, ikonografija, tone of voice)</li>
-            <li class="pkg-item pkg-one-time">Dizajn 5+ stranica (Početna, O nama, Usluge, Blog, Kontakt...)</li>
-            <li class="pkg-item pkg-one-time">Izrada sajta u Astro-u (brzi, statički, bezbedni)</li>
-            <li class="pkg-item pkg-one-time">CMS za blog/vesti/portfolio (Decap/Forestry/Netlify CMS)</li>
-            <li class="pkg-item pkg-one-time">Obuka za samostalno upravljanje sadržajem (1h poziv)</li>
+        <!-- Paket 2 — Poslovni -->
+        <article class="package package-featured" data-reveal data-reveal-delay="0.1">
+          <span class="package-badge">Najčešći izbor</span>
+          <h3 class="package-title">Paket 2 — Poslovni</h3>
+          <p class="package-price">Od <span class="package-amount">150 €</span></p>
+          <p class="package-desc">
+            Prošireni poslovni sajt sa više stranica, bolijom SEO
+            strukturom, domenom/hostingom i osnovnim održavanjem.
+          </p>
+          <ul class="package-features">
+            <li class="package-feature package-feature-one-time">Sve iz Paketa 1</li>
+            <li class="package-feature package-feature-one-time">
+              Prošireni sajt: 5+ stranica (Početna, O nama, Usluge, Blog, Kontakt)
+            </li>
+            <li class="package-feature package-feature-one-time">
+              Bolja SEO struktura i ključne reči po stranicama
+            </li>
+            <li class="package-feature package-feature-one-time">
+              Responzivan dizajn za sve uređaje
+            </li>
+            <li class="package-feature package-feature-renewal">
+              Domen .rs/.com + SSL + hosting 12 meseci
+            </li>
+            <li class="package-feature package-feature-renewal">
+              Osnovno održavanje (mesečno) — ažuriranja i backup
+            </li>
           </ul>
-          <p class="pkg-note pkg-one-time">Jedan put — uključeno u cenu paketa</p>
-          <ul class="pkg-list">
-            <li class="pkg-item pkg-renewal">Domen .rs/.com + SSL + hosting 12 meseci (Cloudflare)</li>
-            <li class="pkg-item pkg-renewal">Staging okruženje za preglede pre objave</li>
-            <li class="pkg-item pkg-renewal">Core Web Vitals optimizacija</li>
-          </ul>
-          <p class="pkg-note pkg-renewal">Godišnje — obavezno da sajt ostaje aktivan i aktualan</p>
-          <ul class="pkg-list">
-            <li class="pkg-item pkg-separate">E-trgovina (Shopify/Astro+Snipcart) — po dogovoru</li>
-            <li class="pkg-item pkg-separate">Štampa i ambalaža — po dogovoru</li>
-            <li class="pkg-item pkg-separate">Dodatna stranica ili izmena — po dogovoru</li>
-          </ul>
-          <p class="pkg-note">Posebno — naplaćuje se po dogovoru</p>
+          <p class="package-note">Godišnje — obavezno da sajt ostaje aktivan</p>
           <a class="btn btn-primary" href="/kontakt">Započni projekat</a>
         </article>
 
-        <article class="pkg" data-tilt data-reveal data-reveal-delay="0.15">
-          <h3>Signature</h3>
-          <p class="pkg-price">Od <span class="amount">5.500 €</span></p>
-          <p class="pkg-desc">Za rasteće brendove koji treba sistem, ne samo sajt.</p>
-          <ul class="pkg-list">
-            <li class="pkg-item pkg-one-time">Sve iz paketa Studio</li>
-            <li class="pkg-item pkg-one-time">E-trgovina (Shopify/Astro+Snipcart) ILI web aplikacija</li>
-            <li class="pkg-item pkg-one-time">Štampa i ambalaža: vizit, brošura, etikete, pakovanje</li>
+        <!-- Paket 3 — Napredni -->
+        <article class="package" data-reveal data-reveal-delay="0.15">
+          <h3 class="package-title">Paket 3 — Napredni</h3>
+          <p class="package-price">Od <span class="package-amount">300 €</span></p>
+          <p class="package-desc">
+            Napredniji sajt / katalog sa više sekcija, jačim SEO-om, kontakt
+            formama, mapama, SSL-om i redovnim održavanje.
+          </p>
+          <ul class="package-features">
+            <li class="package-feature package-feature-one-time">Sve iz Paketa 2</li>
+            <li class="package-feature package-feature-one-time">
+              Više sekcija i katalog proizvoda / usluga
+            </li>
+            <li class="package-feature package-feature-one-time">
+              Jači SEO: detaljna analiza ključnih reči, shema, optimizacija brzine
+            </li>
+            <li class="package-feature package-feature-one-time">
+              Kontakt forme i interaktivne mape
+            </li>
+            <li class="package-feature package-feature-one-time">
+              SSL sertifikat (napredna podešavanja)
+            </li>
+            <li class="package-feature package-feature-renewal">
+              Redovno održavanje (mesečno) — ažuriranja, sigurnosne provere, backup
+            </li>
           </ul>
-          <p class="pkg-note pkg-one-time">Jedan put — uključeno u cenu paketa</p>
-          <ul class="pkg-list">
-            <li class="pkg-item pkg-renewal">Domen portfolio (.rs, .com, .net, .org) + SSL</li>
-            <li class="pkg-item pkg-renewal">Hosting 12 meseci + staging + backup strategija</li>
-            <li class="pkg-item pkg-renewal">Održavanje 3 meseca ukljućeno (ažurizacije, sitne izmene)</li>
-          </ul>
-          <p class="pkg-note pkg-renewal">Godišnje — obavezno da sajt ostaje aktuelan i siguran</p>
-          <ul class="pkg-list">
-            <li class="pkg-item pkg-separate">Mesečni izveštaj performansi — po dogovoru</li>
-            <li class="pkg-item pkg-separate">Prioritetna e-mail podrška — po dogovoru</li>
-            <li class="pkg-item pkg-separate">Dodatni jezik / i18n — po dogovoru</li>
-          </ul>
-          <p class="pkg-note">Posebno — naplaćuje se po dogovoru</p>
+          <p class="package-note">Godišnje — održavanje i podrška uključena</p>
           <a class="btn btn-ghost" href="/kontakt">Pošalji upit</a>
+        </article>
+
+        <!-- Paket 4 — Kompleksni -->
+        <article class="package package-featured" data-reveal data-reveal-delay="0.2">
+          <span class="package-badge">Najbolji za porast</span>
+          <h3 class="package-title">Paket 4 — Kompleksni</h3>
+          <p class="package-price">Od <span class="package-amount">500 €</span></p>
+          <p class="package-desc">
+            Kompleksni sajtovi sa više stranica, web-šopovi i prilagođena
+            rešenja sa svim dodacima: SSL, napredni SEO, interaktivne mape,
+            napredne forme, live chat, brzina/keširanje, backup i održavanje.
+          </p>
+          <ul class="package-features">
+            <li class="package-feature package-feature-one-time">Sve iz Paketa 3</li>
+            <li class="package-feature package-feature-one-time">
+              Web-šop: katalog, korpa, plaćanje
+            </li>
+            <li class="package-feature package-feature-one-time">
+              Prilagođena rešenja i integracije
+            </li>
+            <li class="package-feature package-feature-one-time">
+              Napredni SEO: tehnički audit, link building, mesečni izveštaji
+            </li>
+            <li class="package-feature package-feature-one-time">
+              Live chat i napredne kontakt forme
+            </li>
+            <li class="package-feature package-feature-one-time">
+              Brzina i keširanje (CDN, optimizacija slika)
+            </li>
+            <li class="package-feature package-feature-one-time">
+              Analitika i sigurnosna zaštita (WAF, monitoring)
+            </li>
+            <li class="package-feature package-feature-renewal">
+              Backup i održavanje — redovno i prioritetno
+            </li>
+          </ul>
+          <p class="package-note">Po dogovoru — cena zavisi od obima i kompleksnosti</p>
+          <a class="btn btn-primary" href="/kontakt">Započni projekat</a>
         </article>
       </div>
 
-      <div class="addons" data-reveal data-reveal-delay="0.2">
-        <h3>Dodatne usluge (po potrebi)</h3>
+      <div class="package-addons" data-reveal data-reveal-delay="0.25">
+        <h3>Dodatne opcije</h3>
+        <p class="lead">Povežite paket sa logotipom ili štampom za kompletan brend.</p>
         <div class="addons-grid">
           <div class="addon">
-            <h4>Produljenje hostinga</h4>
-            <p>Cloudflare Pages/Workers hosting — 120 €/god</p>
+            <h4>Logo dizajn</h4>
+            <p>
+              Znak koji ostaje čitljiv na vizit karti, sajtu i ikoni aplikacije
+              — sa varijantama i vektorskim fajlovima.
+            </p>
+            <span class="addon-price">Od 80 €</span>
           </div>
           <div class="addon">
-            <h4>Održavanje po mesecu</h4>
-            <p>Ažurizacije, backup, bezbednost, izmene — 150 €/mes</p>
+            <h4>Priprema za štampu</h4>
+            <p>
+              Vizit karte, brošure, etikete i ambalaža — pripremljeni za štampu
+              bez iznenađenja.
+            </p>
+            <span class="addon-price">Od 60 €</span>
+          </div>
+          <div class="addon">
+            <h4>Brending paket</h4>
+            <p>
+              Logo + vizit karte + osnovni brand guide (boje, tipografija,
+              pravila).
+            </p>
+            <span class="addon-price">Od 160 €</span>
           </div>
           <div class="addon">
             <h4>SEO paket</h4>
-            <p>Tehnički + sadržajni SEO, 3 meseca — 900 €</p>
+            <p>
+              Tehnički i sadržajni SEO, 3 meseca optimizacije i praćenja.
+            </p>
+            <span class="addon-price">Od 400 €</span>
           </div>
           <div class="addon">
-            <h4>Dodatni jezik</h4>
-            <p>i18n setup + prevod (po jeziku) — 400 €</p>
-          </div>
-          <div class="addon">
-            <h4>Brzi termin (express)</h4>
-            <p>Prioritet u rasporedu, rok skraćen za 50% — +30%</p>
+            <h4>Održavanje po mesecu</h4>
+            <p>
+              Ažuriranja, backup, bezbednost, izmene i sigurnosna zaštita.
+            </p>
+            <span class="addon-price">Od 120 € / mesec</span>
           </div>
         </div>
       </div>
 
       <p class="disclaimer muted" data-reveal>
-        Sve cene su u evrima, PDV je uključen u cenu za pravna lica. Za preduzetnike PDV se ne naplaćuje. Konačna ponuda zavisi od obima, rokova i materijala koje projekat zahteva.
+        Sve cene su u evrima (€), orijentativne, sa PDV-om koji je uključivan
+        za pravna lica. Za preduzetnike PDV se ne naplaćuje. Konačna ponuda
+        zavisi od obima, rokova i materijala koje projekat zahteva. Nakon
+        razgovora dobijate tačnu cenu bez skrivene troškova.
       </p>
     </div>
   </section>
@@ -136,182 +213,3 @@ import CtaBand from "../components/CtaBand.astro";
     text="Pošaljite kratak opis i rok — ponuda stiže u roku od dva radna dana sa fiksnim iznosom."
   />
 </BaseLayout>
-
-<style>
-  .pkg {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-    padding: clamp(1.5rem, 2.6vw, 2rem);
-    border: 1px solid var(--border);
-    border-radius: var(--r-lg);
-    background: var(--surface);
-    backdrop-filter: blur(calc(var(--glass-blur) * 0.7));
-    -webkit-backdrop-filter: blur(calc(var(--glass-blur) * 0.7));
-    transition: border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
-  }
-
-  .pkg:hover { border-color: var(--border-strong); }
-
-  .pkg-featured {
-    border-color: var(--accent);
-    box-shadow: var(--shadow-glow);
-  }
-
-  .pkg-badge {
-    align-self: flex-start;
-    margin-bottom: 0.6rem;
-    padding: 0.2rem 0.65rem;
-    border-radius: var(--r-pill);
-    background: var(--accent-soft);
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-
-  .pkg h3 { font-size: 1.3rem; }
-
-  .pkg-price {
-    font-family: var(--font-display);
-    font-size: 1rem;
-    color: var(--text-dim);
-    margin-top: 0.2rem;
-  }
-
-  .amount {
-    font-weight: 700;
-    color: var(--text);
-  }
-
-  .pkg-desc {
-    margin-top: 0.5rem;
-    font-size: 0.9rem;
-    color: var(--text-soft);
-  }
-
-  .pkg .btn {
-    margin-top: auto;
-    justify-content: center;
-  }
-
-  /* Dodatne usluge */
-  .addons {
-    margin-top: 3.5rem;
-    padding-top: 2.5rem;
-    border-top: 1px solid var(--border);
-  }
-
-  .addons h3 {
-    margin-bottom: 1.5rem;
-    font-size: 1.15rem;
-  }
-
-  .addons-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-    gap: 1rem;
-  }
-
-  .addon {
-    padding: 1rem 1.25rem;
-    border: 1px solid var(--border);
-    border-radius: var(--r-md);
-    background: var(--surface-sunken);
-    transition: border-color 0.3s var(--ease), transform 0.3s var(--ease);
-  }
-
-  .addon:hover {
-    border-color: var(--border-strong);
-    transform: translateY(-2px);
-  }
-
-  .addon h4 {
-    font-size: 0.9rem;
-    margin-bottom: 0.3rem;
-    color: var(--text);
-  }
-
-  .addon p {
-    font-size: 0.85rem;
-    color: var(--text-soft);
-  }
-
-  .disclaimer {
-    margin-top: 2rem;
-    font-size: 0.82rem;
-    max-width: 60ch;
-  }
-
-  /* Paketi: jednokratno / godišnja obnova / posebno po dogovoru */
-  .pkg-list {
-    display: grid;
-    gap: 0.45rem;
-    margin: 0.75rem 0 0;
-    padding: 0;
-    list-style: none;
-    font-size: 0.9rem;
-    line-height: 1.5;
-    color: var(--text-soft);
-  }
-
-  .pkg-item {
-    position: relative;
-    padding-left: 1.25rem;
-  }
-
-  .pkg-item::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0.55em;
-    width: 0.4rem;
-    height: 0.4rem;
-    border-radius: 50%;
-  }
-
-  .pkg-item.pkg-one-time::before {
-    background: var(--accent-cyan);
-  }
-
-  .pkg-item.pkg-renewal::before {
-    background: var(--accent-blue);
-  }
-
-  .pkg-item.pkg-separate {
-    color: var(--text-dim);
-  }
-
-  .pkg-item.pkg-separate::before {
-    top: 0.62em;
-    width: 0.3rem;
-    height: 0.3rem;
-    background: transparent;
-    border: 1px solid var(--text-dim);
-  }
-
-  .pkg-note {
-    margin: 0.9rem 0 0;
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
-    line-height: 1.5;
-    text-transform: uppercase;
-    color: var(--text-dim);
-  }
-
-  .pkg-note.pkg-one-time {
-    color: var(--accent-cyan);
-  }
-
-  .pkg-note.pkg-renewal {
-    color: var(--accent-blue);
-  }
-
-  .pkg-note:last-of-type {
-    margin-bottom: 1.4rem;
-  }
-</style>
