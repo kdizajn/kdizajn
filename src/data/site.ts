@@ -278,6 +278,27 @@ export const site: SiteConfig = {
         h2: ["Nađite nas", "Pošaljite poruku"],
         h3: ["Lokacija", "Radno vreme", "Status"],
       },
+      "/usluge/mreze-vpn": {
+        title: "Mreže i VPN — LAN infrastruktura za kancelarije | Kdizajn",
+        description:
+          "Planiranje i realizacija lokalnih računarskih mreža (LAN), povezivanje više kancelarija preko interneta (VPN / site-to-site), switchevi, ruteri i mrežna oprema (MikroTik, TP-Link) za kancelarije i mala preduzeća.",
+        ogTitle: "Mreže i VPN — Kdizajn",
+        ogDescription:
+          "Lokalne računarske mreže, VPN i mrežna oprema za kancelarije i mala preduzeća.",
+        keywords: [
+          "LAN mreža",
+          "VPN",
+          "site-to-site",
+          "MikroTik",
+          "TP-Link",
+          "mrežna oprema",
+          "kancelarijske mreže",
+          "mrežna infrastruktura",
+        ],
+        h1: "Planiranje i realizacija lokalnih računarskih mreža",
+        h2: ["LAN mreže za kancelarije", "VPN i site-to-site", "Mrežna oprema"],
+        h3: ["Switchevi i rutere", "MikroTik i TP-Link", "Mreža u firmi sa više kancelarija"],
+      },
     },
   },
 };
@@ -387,6 +408,32 @@ export const services: Service[] = [
       "Registracija domena, web hosting i SEO optimizacija za bolju vidljivost u pretraživačima. Održavanje sajtova i mrežne usluge.",
     image: odrzavanjeSeoImage,
     imageAlt: "Dashboard panel with rising chart, large magnifier, gear, glass cards and accent lighting",
+  },
+  {
+    tag: "07",
+    title: "Mreže i VPN",
+    short: "Lokalne računarske mreže (LAN), site-to-site VPN i mrežna oprema za kancelarije i mala preduzeća.",
+    description:
+      "Planiramo i realizujemo lokalne računarske mreže (LAN) za kancelarije i mala preduzeća, povezivanje više kancelarija preko interneta (VPN / site-to-site), instalaciju switcheva, rutera i mrežne opreme (MikroTik, TP-Link i slična). Stabilna, sigurna i brza mrežna infrastruktura za vaše poslovanje.",
+    keywords: [
+      "LAN mreža",
+      "VPN",
+      "site-to-site",
+      "MikroTik",
+      "TP-Link",
+      "mrežna oprema",
+      "kancelarijske mreže",
+      "switchevi",
+      "rutere",
+      "mrežna infrastruktura",
+    ],
+    h1: "Planiranje i realizacija lokalnih računarskih mreža",
+    h2: ["LAN mreže za kancelarije", "VPN i site-to-site povezivanje", "Mrežna oprema i instalacija"],
+    h3: ["Switchevi i rutere", "MikroTik i TP-Link oprema", "Mreža u firmi sa više kancelarija"],
+    seoTitle: "Mreže i VPN — LAN infrastruktura za kancelarije | Kdizajn",
+    seoDescription:
+      "Planiranje i realizacija lokalnih računarskih mreža (LAN), povezivanje više kancelarija preko interneta (VPN / site-to-site), switchevi, ruteri i mrežna oprema (MikroTik, TP-Link) za kancelarije i mala preduzeća.",
+    imageAlt: "Mrežna infrastruktura sa switchevima, rutereom i kablovima u kancelarijskom okruženju",
   },
 ];
 

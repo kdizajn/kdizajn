@@ -952,6 +952,87 @@ html.js [data-tilt][data-reveal] {
   max-width: 60ch;
 }
 
+/* ------------------------------------------------------------- Mrežna infrastruktura (početna strana) */
+
+.network-section {
+  padding-block: var(--section-y);
+  background: var(--bg-soft);
+}
+
+.network-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.network-text h2 {
+  margin-top: 0;
+}
+
+.network-text p {
+  margin-top: 1rem;
+}
+
+.network-text .btn {
+  margin-top: 1.5rem;
+}
+
+.network-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.network-placeholder {
+  position: relative;
+  width: 100%;
+  max-width: 28rem;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem;
+}
+
+.network-rect {
+  width: 60%;
+  height: 40%;
+  background: var(--bg);
+  border: 1px dashed var(--hairline-strong);
+  border-radius: var(--r-sm);
+}
+
+.network-icon {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.network-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.network-caption {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+@media (max-width: 768px) {
+  .network-grid {
+    grid-template-columns: 1fr;
+    gap: clamp(1.5rem, 5vw, 3rem);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
