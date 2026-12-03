@@ -55,10 +55,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
       })();
     </script>
 
-    <!-- GSAP i ScrollTrigger iz CDN-a -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
-
     <script is:inline>
       // ---- CURSOR GLOW: suptilni tehnički krug koji prati kursor
       (function () {
@@ -248,5 +244,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
         });
       }
     </script>
+
+    <!-- GSAP i ScrollTrigger na dnu stranice (pre </body>) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+
   </body>
 </html>
