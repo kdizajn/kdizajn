@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import CtaBand from "../components/CtaBand.astro";
+import { seoFor } from "../data/site";
 
 import logoBella from "../assets/images/portfolio-bella.png";
 import logoGeniusLoci from "../assets/images/portfolio-genius-loci.png";
@@ -17,7 +18,85 @@ import logoMajkic from "../assets/images/portfolio-majkic.png";
 import logoSuncica from "../assets/images/portfolio-suncica.png";
 import logoVantehnic from "../assets/images/portfolio-vantehnic.png";
 
-const projects = [
+const seo = seoFor("/portfolio");
+
+const cases = [
+  {
+    index: "01",
+    client: "Frizerski salon Bella",
+    field: "Frizerski salon",
+    year: "2024",
+    tag: "Identitet + štampa",
+    title: "Znak koji radi i na 16 milimetara",
+    desc: "Salon je imao ime, ali ne i znak koji se prepoznaje. Napravili smo logotip sa varijantama za svetlu i tamnu podlogu, vizit karte i cenovnik usluga u istom sistemu. Isti znak sada stoji na vratima, na kartici i u objavama.",
+    results: [
+      "Logotip sa četiri varijante i pravilima razmaka",
+      "Vizit karte pripremljene za digitalnu štampu",
+      "Cenovnik usluga u A5 formatu",
+    ],
+    meta: ["Logotip", "Vizit karte", "Cenovnik"],
+    visual: "logo",
+    logo: logoBella,
+    alt: "Logotip Frizerski salon Bella",
+  },
+  {
+    index: "02",
+    client: "Gradiz gradnja",
+    field: "Građevina",
+    year: "2024",
+    tag: "Identitet + web",
+    title: "Prezentacija koja vodi do poziva",
+    desc: "Za izvođača radova bilo je važno da se na prvi pogled vidi šta radi i gde radi. Sajt je složen kao jedna stranica sa jasnim uslugama, galerijom i kontakt formom, bez suvišnih sekcija koje niko ne čita.",
+    results: [
+      "One-page sajt sa uslugama i galerijom",
+      "Kontakt forma i Google Business profil",
+      "Osnovni SEO za lokalno pretraživanje",
+    ],
+    meta: ["Logotip", "One-page sajt", "Lokalni SEO"],
+    visual: "browser",
+    logo: logoGradiz,
+    alt: "Logotip Gradiz gradnja",
+    url: "gradiz.rs",
+  },
+  {
+    index: "03",
+    client: "Štamparija Grafo Trade",
+    field: "Štamparija",
+    year: "2023",
+    tag: "Prepress + štampa",
+    title: "Priprema koja ne pravi belu ivicu",
+    desc: "Logotip i memorandum morali su da izađu iz ofset mašine bez iznenađenja. Priprema je uključila CMYK profil, bleed, sigurnosne zone i kontrolni PDF pre predaje tiraža.",
+    results: [
+      "Logotip i memorandum u vektoru",
+      "Priprema za ofset sa CMYK profilom",
+      "Kontrolni PDF i provera reza",
+    ],
+    meta: ["Logotip", "Memorandum", "Prepress"],
+    visual: "logo",
+    logo: logoGrafoTrade,
+    alt: "Logotip Štamparija Grafo Trade",
+  },
+  {
+    index: "04",
+    client: "Pčelica Rosica",
+    field: "Pčelarstvo",
+    year: "2023",
+    tag: "Ambalaža + etikete",
+    title: "Etiketa koja se čita na polici",
+    desc: "Mali proizvođač meda tražio je etiketu koja se jasno vidi na polici, a može da se štampa u malom tiražu. Rešenje je jednostavan znak, jasna deklaracija i paleta koja se ponavlja kroz sve tegličice.",
+    results: [
+      "Etiketa za med sa deklaracijom",
+      "Priprema za digitalnu štampu",
+      "Varijante za različite gramaže",
+    ],
+    meta: ["Etiketa", "Ambalaža", "Deklaracija"],
+    visual: "swatch",
+    logo: logoPcelica,
+    alt: "Logotip Pčelica Rosica",
+  },
+];
+
+const archive = [
   { name: "Frizerski salon Bella", field: "Frizerski salon", logo: logoBella },
   { name: "Genius Loci Inđija", field: "Turizam i kultura", logo: logoGeniusLoci },
   { name: "Gradiz gradnja", field: "Građevina", logo: logoGradiz },
@@ -34,44 +113,155 @@ const projects = [
 ---
 
 <BaseLayout
-  title="Portfolio"
-  description="Logotipi i vizuelni identiteti studija Kdizajn — izbor iz radova za male firme i zanatske brendove."
+  title={seo.title}
+  description={seo.description}
+  keywords={seo.keywords}
 >
   <PageHero
-    eyebrow="Portfolio"
-    title="Znakovi koji"
-    accent="govore umesto nas"
-    lead="Logotipi rađeni za male firme, zanatlije i ordinacije — brendovi koji moraju da se prepoznaju na vizit karti, sajtu i radnoj odeći, a ne samo u prezentaciji."
+    eyebrow="Portfolio // Arhiva"
+    title="Radovi koji drže"
+    accent="i na papiru i na ekranu"
+    lead="Izbor iz arhive studija: vizuelni identiteti, logotipi, priprema za štampu i web prezentacije za male firme, zanatlije i ordinacije."
   />
 
-  <section class="section" aria-label="Projekti">
+  <section class="stat-strip" aria-label="Arhiva u brojkama">
+    <div class="stat">
+      <span class="stat-value">12<em>.</em></span>
+      <span class="stat-label">Logotipa u arhivi</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value">04<em>.</em></span>
+      <span class="stat-label">Detaljne studije</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value">03<em>.</em></span>
+      <span class="stat-label">Štampana formata</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value">02<em>.</em></span>
+      <span class="stat-label">Digitalna projekta</span>
+    </div>
+  </section>
+
+  <section aria-labelledby="studije-naslov">
     <div class="container">
-      <div class="grid grid-3">
+      <div class="index-head">
+        <div class="index-label">
+          <span class="eyebrow">01 // Studije slučaja</span>
+          <p>Šta je urađeno, zašto je tako urađeno i šta je klijent dobio na kraju.</p>
+        </div>
+        <div class="index-title">
+          <h2 id="studije-naslov" class="monumental-title">Od skice do predaje.</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-list">
+      {
+        cases.map((item) => (
+          <article class="case">
+            <div class="case-copy">
+              <div class="case-top">
+                <span class="case-index">{item.index} // {item.client}</span>
+                <span class="case-tag">{item.tag}</span>
+              </div>
+              <h3 class="case-title">{item.title}</h3>
+              <p class="case-desc">{item.desc}</p>
+              <ul class="case-results">
+                {item.results.map((result) => <li>{result}</li>)}
+              </ul>
+              <div class="case-meta">
+                <span>{item.field} · {item.year}</span>
+                <span>{item.meta.join(" · ")}</span>
+              </div>
+            </div>
+
+            <div class="case-media">
+              {item.visual === "logo" && (
+                <div class="logo-board">
+                  <Image src={item.logo} alt={item.alt} width={129} height={70} loading="lazy" />
+                </div>
+              )}
+
+              {item.visual === "browser" && (
+                <div class="browser-frame">
+                  <div class="browser-bar" aria-hidden="true">
+                    <span class="browser-dot" />
+                    <span class="browser-dot" />
+                    <span class="browser-dot" />
+                    <span class="browser-url">{("url" in item && item.url) || "kdizajn.top"}</span>
+                  </div>
+                  <div class="browser-body">
+                    <Image class="browser-logo" src={item.logo} alt={item.alt} width={129} height={70} loading="lazy" />
+                    <div class="browser-lines" aria-hidden="true">
+                      <span />
+                      <span />
+                      <span />
+                    </div>
+                    <div class="browser-grid" aria-hidden="true">
+                      <span />
+                      <span />
+                      <span />
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {item.visual === "swatch" && (
+                <>
+                  <div class="logo-board">
+                    <Image src={item.logo} alt={item.alt} width={129} height={70} loading="lazy" />
+                  </div>
+                  <div class="swatches" aria-hidden="true">
+                    <span class="swatch swatch-r" />
+                    <span class="swatch swatch-g" />
+                    <span class="swatch swatch-b" />
+                    <span class="swatch swatch-ink" />
+                    <span class="swatch swatch-paper" />
+                  </div>
+                </>
+              )}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="arhiva-naslov">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow" data-reveal>02 // Klijenti</p>
+        <h2 id="arhiva-naslov" data-reveal data-reveal-delay="0.05">
+          Logotipi iz arhive
+        </h2>
+        <p class="lead" data-reveal data-reveal-delay="0.1">
+          Deo znakova rađenih za male firme, ordinacije i zanatlije. Neki su
+          ostali samo na logotipu, neki su prerasli u sajt, ambalažu ili ceo sistem.
+        </p>
+      </header>
+
+      <ul class="logo-archive" aria-label="Arhiva logotipa">
         {
-          projects.map((project, index) => (
-            <article class="project" data-tilt data-reveal data-reveal-delay={0.03 * index}>
-              <div class="thumb">
-                <Image
-                  class="logo"
-                  src={project.logo}
-                  alt={`Logotip — ${project.name}`}
-                  width={129}
-                  height={70}
-                  loading="lazy"
-                />
-              </div>
-              <div class="project-body">
-                <p class="category">{project.field}</p>
-                <h2>{project.name}</h2>
-              </div>
-            </article>
+          archive.map((client) => (
+            <li>
+              <Image
+                src={client.logo}
+                alt={`Logotip — ${client.name}`}
+                width={129}
+                height={70}
+                loading="lazy"
+              />
+              <span>{client.field}</span>
+            </li>
           ))
         }
-      </div>
+      </ul>
 
-      <p class="note muted" data-reveal>
-        Prikazani su logotipi iz arhive studija. Detaljnije studije slučaja
-        dodajemo kako budu spremne.
+      <p class="archive-note">
+        Prikazani su logotipi iz arhive studija — sami ili kao deo šireg
+        sistema: sajta, ambalaže ili pripreme za štampu. Detaljne studije
+        opisuju šta je urađeno i zašto, bez brojki koje se ne mogu proveriti.
       </p>
     </div>
   </section>
@@ -82,65 +272,3 @@ const projects = [
     text="Pošaljite ime, delatnost i par primera koji vam se sviđaju — predlažemo pravac i obim pre nego što se krene u crtanje."
   />
 </BaseLayout>
-
-<style>
-  .project {
-    overflow: hidden;
-    border: 1px solid var(--border);
-    border-radius: var(--r-lg);
-    background: var(--surface);
-  }
-
-  .thumb {
-    position: relative;
-    display: grid;
-    place-items: center;
-    aspect-ratio: 2 / 1;
-    padding: 1.25rem;
-    background:
-      radial-gradient(circle at 28% 15%, var(--accent-soft), transparent 58%),
-      radial-gradient(circle at 82% 85%, var(--glow-cyan), transparent 55%),
-      linear-gradient(150deg, var(--bg-soft), var(--bg));
-    border-bottom: 1px solid var(--border);
-  }
-
-  .thumb :global(img.logo) {
-    width: auto;
-    max-width: 9.5rem;
-    max-height: 4.25rem;
-    opacity: 0.8;
-    filter: grayscale(1);
-    transition: opacity 0.4s var(--ease), filter 0.4s var(--ease),
-      transform 0.5s var(--ease);
-  }
-
-  .project:hover .thumb :global(img.logo) {
-    opacity: 1;
-    filter: none;
-    transform: scale(1.05);
-  }
-
-  .project-body {
-    padding: 1.3rem 1.4rem 1.5rem;
-  }
-
-  .category {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--text-dim);
-  }
-
-  .project h2 {
-    margin-top: 0.45rem;
-    font-size: 1.12rem;
-    letter-spacing: -0.02em;
-  }
-
-  .note {
-    margin-top: 2rem;
-    font-size: 0.83rem;
-    max-width: 62ch;
-  }
-</style>

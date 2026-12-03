@@ -1,6 +1,8 @@
 ---
+import { Image } from "astro:assets";
 import ThemeToggle from "./ThemeToggle.astro";
 import { nav, site } from "../data/site";
+import logo from "../assets/images/kdizajn-logo-zvanicni.png";
 
 const path = Astro.url.pathname;
 const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
@@ -9,8 +11,15 @@ const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWit
 <header class="site-header" data-header>
   <div class="container header-inner">
     <a class="brand" href="/" aria-label={`${site.name} — početna`}>
-      <img src="/kdizajn-znak.png" alt="{site.name}" class="brand-img" width="32" height="32" loading="lazy" />
-      <span class="brand-name">{site.name}</span>
+      <Image
+        src={logo}
+        alt=""
+        width={32}
+        height={32}
+        class="brand-logo"
+        aria-hidden="true"
+      />
+      <span class="brand-name">Kdizajn<span class="brand-dots" aria-hidden="true"><span class="rgb-dot rgb-dot-r"></span><span class="rgb-dot rgb-dot-g"></span><span class="rgb-dot rgb-dot-b"></span></span></span>
     </a>
 
     <nav class="nav" aria-label="Glavna navigacija">
@@ -28,123 +37,10 @@ const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWit
     </nav>
 
     <div class="tools">
+      <a class="header-cta" href="/kontakt">
+        Upit <span aria-hidden="true">↗</span>
+      </a>
       <ThemeToggle />
     </div>
   </div>
 </header>
-
-<style>
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: var(--glass-bg);
-    border-bottom: 1px solid var(--border);
-    backdrop-filter: blur(var(--glass-blur)) saturate(160%);
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
-    transition: box-shadow 0.35s var(--ease), background-color 0.35s var(--ease), border-color 0.35s var(--ease);
-  }
-
-  .site-header.is-scrolled {
-    box-shadow: var(--shadow-md);
-    background: var(--surface-strong);
-    border-color: var(--border-strong);
-  }
-
-  .header-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    min-height: var(--header-h);
-  }
-
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-family: var(--font-display);
-    font-size: 1.1rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--text);
-  }
-
-  .brand-mark {
-    color: var(--accent);
-    flex-shrink: 0;
-  }
-
-  .nav ul {
-    display: flex;
-    align-items: center;
-    gap: 0.1rem;
-    padding: 0;
-    list-style: none;
-  }
-
-  .nav a {
-    display: inline-block;
-    padding: 0.4rem 0.75rem;
-    border-radius: var(--r-pill);
-    font-size: 0.88rem;
-    font-weight: 500;
-    color: var(--text-soft);
-    transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
-  }
-
-  .nav a:hover {
-    color: var(--text);
-    background: var(--surface-sunken);
-  }
-
-  .nav a[aria-current="page"] {
-    color: var(--accent);
-    background: var(--accent-soft);
-  }
-
-  .tools {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  @media (max-width: 960px) {
-    .header-inner {
-      flex-wrap: wrap;
-      padding-block: 0.5rem;
-      row-gap: 0.5rem;
-    }
-
-    .nav {
-      order: 3;
-      width: 100%;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .nav::-webkit-scrollbar {
-      display: none;
-    }
-
-    .nav ul {
-      width: max-content;
-      gap: 0.05rem;
-    }
-
-    .nav a {
-      padding: 0.35rem 0.6rem;
-      font-size: 0.85rem;
-    }
-  }
-</style>
-
-<script>
-  const header = document.querySelector("[data-header]");
-
-  if (header) {
-    const sync = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
-    sync();
-    window.addEventListener("scroll", sync, { passive: true });
-  }
-</script>

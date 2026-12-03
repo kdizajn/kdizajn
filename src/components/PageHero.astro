@@ -2,7 +2,7 @@
 interface Props {
   eyebrow?: string;
   title: string;
-  /** Deo naslova koji nosi gradijent. */
+  /** Deo naslova koji nosi RGB gradijent. */
   accent?: string;
   lead?: string;
 }
@@ -11,43 +11,15 @@ const { eyebrow, title, accent, lead } = Astro.props;
 ---
 
 <section class="page-hero">
-  <div class="container">
-    <div class="page-hero-inner" data-reveal>
+  <div class="container page-hero-inner" data-reveal>
+    <div class="page-hero-meta">
       {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-      <h1>
-        {title}{accent && <span class="gradient-text"> {accent}</span>}
-      </h1>
-      {lead && <p class="lead">{lead}</p>}
-      <slot />
+      <span class="page-hero-mark">KDZ // 2026</span>
     </div>
+    <h1>
+      {title}{accent && <span class="gradient-text"> {accent}</span>}
+    </h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
   </div>
 </section>
-
-<style>
-  .page-hero {
-    padding-block: clamp(3.5rem, 8vw, 7rem) clamp(2rem, 4vw, 3.5rem);
-  }
-
-  .page-hero-inner {
-    max-width: 48ch;
-  }
-
-  .eyebrow {
-    margin-bottom: 1rem;
-  }
-
-  h1 {
-    margin-top: 0.8rem;
-    line-height: 1.05;
-  }
-
-  .lead {
-    margin-top: 1.2rem;
-  }
-
-  @media (max-width: 640px) {
-    .page-hero {
-      padding-top: clamp(3rem, 10vw, 5rem);
-    }
-  }
-</style>

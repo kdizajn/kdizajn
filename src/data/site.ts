@@ -38,6 +38,7 @@ export interface PageSEO {
 export interface Service {
   tag: string;
   title: string;
+  href: string;
   short: string;
   description: string;
   keywords: string[];
@@ -103,7 +104,7 @@ export const site: SiteConfig = {
     defaultTitle: "Kdizajn — Web dizajn, logo dizajn, štampa, SEO, domene i hosting",
     defaultDescription:
       "Kreativni studio za web dizajn, logo dizajn, pripremu za štampu, štampu, SEO optimizaciju, domene i hosting. Sveobuhvatne usluge na jednom mestu.",
-    defaultOgImage: "/kdizajn-og-192.png",
+    defaultOgImage: "/kdizajn-bg3.jpg",
     defaultOgType: "website",
     keywords: [
       "web dizajn",
@@ -166,7 +167,7 @@ export const site: SiteConfig = {
         ],
       },
       "/usluge/web-dizajn": {
-        title: "Web dizajn — Moderna i funkcionalna sajtova | Kdizajn",
+        title: "Web dizajn — Moderna i funkcionalna izrada sajtova | Kdizajn",
         description:
           "Profesionalni web dizajn i izrada web sajtova prilagođena vašim potrebama. Statički sajtovi, interfejsi i prototipi koji rade brzo i sigurno.",
         ogTitle: "Web dizajn — Kdizajn",
@@ -179,7 +180,7 @@ export const site: SiteConfig = {
           "UI UX dizajn",
           "responzivan sajt",
         ],
-        h1: "Web dizajn koji radi — brzo, moderni i funkcionalno",
+        h1: "Web dizajn koji radi — brzo, moderno i funkcionalno",
         h2: ["Zašto web dizajn", "Kako radimo web sajtove", "Šta dobijate"],
         h3: ["Statički sajtovi", "Dizajn interfejsa", "Prototipiranje", "Optimizacija brzine"],
       },
@@ -198,7 +199,7 @@ export const site: SiteConfig = {
           "vektorski logotip",
         ],
         h1: "Logotip koji radi i u 16 piksela",
-        h2: ["Šta obuhvata brending", "Kako crtamo logotip", "Varijante i dizajn wards"],
+        h2: ["Šta obuhvata brending", "Kako crtamo logotip", "Varijante i pravila"],
         h3: ["Ime i logotip", "Paleta boja", "Tipografija", "Pravila razmaka"],
       },
       "/usluge/print": {
@@ -259,7 +260,7 @@ export const site: SiteConfig = {
       "/cenovnik": {
         title: "Cenovnik — Web dizajn, logo, štampa i SEO cene | Kdizajn",
         description:
-          "Pregled cene za web dizajn, logo dizajn, štampu, SEO optimizaciju, domene i hosting. Transparentni ceni bez sitnih slova.",
+          "Pregled cena za web dizajn, logo dizajn, štampu, SEO optimizaciju, domene i hosting. Transparentne cene bez sitnih slova.",
         ogTitle: "Cenovnik — Kdizajn",
         ogDescription: "Transparentne cene za sve usluge kreativnog studia Kdizajn.",
         keywords: ["cenovnik web dizajn", "cena logotipa", "cena štampe", "SEO cena", "hosting cena"],
@@ -299,6 +300,44 @@ export const site: SiteConfig = {
         h2: ["LAN mreže za kancelarije", "VPN i site-to-site", "Mrežna oprema"],
         h3: ["Switchevi i rutere", "MikroTik i TP-Link", "Mreža u firmi sa više kancelarija"],
       },
+      "/usluge/e-trgovina": {
+        title: "E-trgovina — Online prodavnica sa korpom i plaćanjem | Kdizajn",
+        description:
+          "Izrada online prodavnica: katalog proizvoda, korpa, plaćanje karticom i pouzećem, dostava, fakture i SEO za proizvode. Prodavnica koja vodi kupca do završene kupovine.",
+        ogTitle: "E-trgovina — Kdizajn",
+        ogDescription:
+          "Katalog, korpa, plaćanje i dostava u jednom sistemu — bez suvišnih koraka do završene kupovine.",
+        keywords: [
+          "e-trgovina",
+          "online prodavnica",
+          "izrada webshopa",
+          "korpa i plaćanje",
+          "woocommerce",
+          "e-commerce Srbija",
+        ],
+        h1: "Online prodavnica koja zatvara korpu",
+        h2: ["Katalog i korpa", "Plaćanje i dostava", "SEO za proizvode"],
+        h3: ["Varijante proizvoda", "Plaćanje karticom", "Praćenje porudžbina"],
+      },
+      "/portfolio": {
+        title: "Portfolio — Logotipi, štampa i web radovi | Kdizajn",
+        description:
+          "Izbor radova studija Kdizajn: vizuelni identiteti, logotipi, priprema za štampu i web prezentacije za male firme, zanatlije i ordinacije.",
+        ogTitle: "Portfolio — Kdizajn",
+        ogDescription:
+          "Logotipi, ambalaža i web prezentacije rađeni od prve skice do predaje fajlova štampariji.",
+        keywords: [
+          "portfolio",
+          "logotipi",
+          "brending radovi",
+          "priprema za štampu",
+          "web dizajn portfolio",
+          "kdizajn radovi",
+        ],
+        h1: "Radovi koji drže i na papiru i na ekranu",
+        h2: ["Vizuelni identiteti", "Štampa i ambalaža", "Web prezentacije"],
+        h3: ["Logotipi", "Vizit karte", "Etikete", "Sajtovi"],
+      },
     },
   },
 };
@@ -316,6 +355,7 @@ export const services: Service[] = [
   {
     tag: "01",
     title: "Web dizajn",
+    href: "/usluge/web-dizajn",
     short: "Moderni, brzi i prilagođeni sajtovi — od jednostavne prezentacije do kompletnog portala.",
     description:
       "Razvijamo funkcionalne i skalabilne web sajtove koji će zadovoljiti sve vaše potrebe. Bez obzira da li vam je potreban statični sajt, interfejs ili prototip — dizajniramo tako da sajt liči na vaš brend i radi brzinu.",
@@ -323,7 +363,7 @@ export const services: Service[] = [
     h1: "Web dizajn koji radi",
     h2: ["Moderni sajtovi", "Dizajn interfejsa", "Prototipiranje"],
     h3: ["Statički sajtovi", "Interfejs i prototip", "Brzina i sigurnost"],
-    seoTitle: "Web dizajn — Moderna i funkcionalna sajtova | Kdizajn",
+    seoTitle: "Web dizajn — Moderna i funkcionalna izrada sajtova | Kdizajn",
     seoDescription:
       "Profesionalni web dizajn i izrada web sajtova prilagođena vašim potrebama. Statički sajtovi, interfejsi i prototipi koji rade brzo i sigurno.",
     image: webDizajnImage,
@@ -332,6 +372,7 @@ export const services: Service[] = [
   {
     tag: "02",
     title: "Logo dizajn",
+    href: "/usluge/logo-dizajn",
     short: "Znak koji ostaje čitljiv na vizit karti, sajtu i ikoni aplikacije.",
     description:
       "Ime, logotip, paleta, tipografija i pravila koja drže brend prepoznatljivim na svakom formatu. Crtamo ga tako da isto jasno stoji na vizit karti, u zaglavlju sajta i kao ikonica u browseru.",
@@ -348,6 +389,7 @@ export const services: Service[] = [
   {
     tag: "03",
     title: "Izrada sajta",
+    href: "/usluge/web-dizajn",
     short: "Statički i brzi sajtovi u Astro-u, ili WordPress kada klijent treba sam da menja sadržaj.",
     description:
       "Statički i brzi sajtovi u Astro-u, ili WordPress kada klijent treba sam da menja sadržaj. Sajtovi su statički i brzi, bez gomile dodataka koji se ne koriste.",
@@ -364,13 +406,14 @@ export const services: Service[] = [
   {
     tag: "04",
     title: "E-trgovina",
+    href: "/usluge/e-trgovina",
     short: "Katalog, korpa i plaćanje, sa fokusom na to da kupac završi kupovinu bez razmišljanja.",
     description:
       "Katalog, korpa i plaćanje, sa fokusom na to da kupac završi kupovinu bez razmišljanja. Moderni online store sa produktnim pločicama i plaćanjima.",
     keywords: ["e-trgovina", "online prodaja", "internetska prodavnica", "e-commerce", "korpa i plaćanje"],
-    h1: "Online prodajna mesta koji konvertuju",
+    h1: "Online prodajna mesta koja konvertuju",
     h2: ["Katalog proizvoda", "Korpa i plaćanje", "Kupac u centru pažnje"],
-    h3: ["Produktne ploćice", "Floating cart", "Plaćanje bez razmišljanja"],
+    h3: ["Produktne ploćice", "Korpa koja prati kupca", "Plaćanje bez suvišnih koraka"],
     seoTitle: "E-trgovina — Online prodajna mesta | Kdizajn",
     seoDescription:
       "Katalog, korpa i plaćanje, sa fokusom na to da kupac završi kupovinu bez razmišljanja.",
@@ -380,6 +423,7 @@ export const services: Service[] = [
   {
     tag: "05",
     title: "Štampa i ambalaža",
+    href: "/usluge/print",
     short: "Vizit karte, brošure, etikete i pakovanja — pripremljeni za štampu bez iznenađenja.",
     description:
       "Vizit karte, brošure, etikete i pakovanja — pripremljeni za štampu bez iznenađenja. Sa tačnim bojama, rezom i razmacima, bez improvizacije u produkciji.",
@@ -396,9 +440,10 @@ export const services: Service[] = [
   {
     tag: "06",
     title: "Održavanje i SEO",
-    short: "Ažuriranja, sitne izmene, tehnički SEO i praćenje onogo što sajt zapravo donosi.",
+    href: "/usluge/seo-domeni-hosting",
+    short: "Ažuriranja, sitne izmene, tehnički SEO i praćenje onoga što sajt zapravo donosi.",
     description:
-      "Ažuriranja, sitne izmene, tehnički SEO i praćenje onogo što sajt zapravo donosi. Manje koda znači manje kvarova, a sajtovi su statički i brzi.",
+      "Ažuriranja, sitne izmene, tehnički SEO i praćenje onoga što sajt zapravo donosi. Manje koda znači manje kvarova, a sajtovi su statički i brzi.",
     keywords: ["SEO optimizacija", "tehnički SEO", "održavanje sajtova", "domeni", "hosting", "mreže", "VPN"],
     h1: "SEO i održavanje koje merite",
     h2: ["Tehnički SEO", "Ažuriranja i izmene", "Praćenje rezultata", "Domeni i hosting"],
@@ -412,6 +457,7 @@ export const services: Service[] = [
   {
     tag: "07",
     title: "Mreže i VPN",
+    href: "/usluge/mreze-vpn",
     short: "Lokalne računarske mreže (LAN), site-to-site VPN i mrežna oprema za kancelarije i mala preduzeća.",
     description:
       "Planiramo i realizujemo lokalne računarske mreže (LAN) za kancelarije i mala preduzeća, povezivanje više kancelarija preko interneta (VPN / site-to-site), instalaciju switcheva, rutera i mrežne opreme (MikroTik, TP-Link i slična). Stabilna, sigurna i brza mrežna infrastruktura za vaše poslovanje.",

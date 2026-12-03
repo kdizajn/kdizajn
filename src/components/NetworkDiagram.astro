@@ -1,0 +1,39 @@
+---
+interface Props {
+  caption?: string;
+  label?: string;
+}
+
+const {
+  caption = "RGB mreža // LAN · VPN · Wi-Fi · backup",
+  label = "Šema mreže: internet, VPN veza, lokalna mreža, switch, Wi-Fi i backup",
+} = Astro.props;
+---
+
+<div class="network-diagram" role="img" aria-label={label}>
+  <div class="net-node">
+    <span>WAN</span>
+    <strong>Internet</strong>
+  </div>
+  <div class="net-node is-core">
+    <span>VPN</span>
+    <strong>Site-to-site</strong>
+  </div>
+  <div class="net-node">
+    <span>LAN</span>
+    <strong>Kancelarija</strong>
+  </div>
+  <div class="net-node">
+    <span>Switch</span>
+    <strong>24 porta</strong>
+  </div>
+  <div class="net-node">
+    <span>Wi-Fi</span>
+    <strong>Pristup</strong>
+  </div>
+  <div class="net-node">
+    <span>NAS</span>
+    <strong>Backup</strong>
+  </div>
+  <p class="net-caption">{caption}</p>
+</div>

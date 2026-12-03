@@ -7,13 +7,28 @@ import "../styles/global.css";
 interface Props {
   title: string;
   description?: string;
+  keywords?: string[];
+  image?: string;
+  ogType?: "website" | "article";
   /** Dok je sajt u izradi, stranice ostaju van pretraživača. */
   noindex?: boolean;
+  /** Prikazuje uvodni ekran sa brojačem (samo početna). */
+  preloader?: boolean;
 }
 
-const { title, description = site.description, noindex = true } = Astro.props;
+const {
+  title,
+  description = site.description,
+  keywords = site.seo.keywords,
+  image = site.seo.defaultOgImage,
+  ogType = site.seo.defaultOgType,
+  noindex = false,
+  preloader = false,
+} = Astro.props;
+
 const pageTitle = title.includes(site.name) ? title : `${title} — ${site.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
+const ogImage = new URL(image, Astro.site ?? Astro.url).href;
 ---
 
 <!doctype html>
@@ -23,7 +38,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="keywords" content={keywords.join(", ")} />
+    <meta name="author" content={site.name} />
+    {noindex ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
     <link rel="canonical" href={canonical.href} />
     <link rel="icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
@@ -31,12 +48,23 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
     <meta name="apple-touch-icon" content="/apple-touch-icon.png" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#0a0e14" data-theme-color />
-    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#060608" data-theme-color />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={ogImage} />
     <meta property="og:locale" content="sr_RS" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- GSAP + ScrollTrigger via CDN (učitava se pre inline skripte) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
     <script is:inline>
       (function () {
@@ -46,7 +74,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
           var saved = localStorage.getItem("kdizajn-theme");
           if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
         } catch (err) {
-          // localStorage ume da baci SecurityError — tema tada ostaje sistemska
+          // localStorage ume da baci SecurityError — tema tada ostaje podrazumevana
+        }
+        var themeMeta = document.querySelector('meta[data-theme-color]');
+        if (themeMeta) {
+          themeMeta.setAttribute(
+            "content",
+            root.getAttribute("data-theme") === "light" ? "#f4f4f6" : "#060608"
+          );
+        }
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          root.classList.remove("js");
         }
         // Ako GSAP ne krene, sadržaj ne sme da ostane skriven.
         window.setTimeout(function () {
@@ -54,83 +92,41 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
         }, 2500);
       })();
     </script>
-
-    <script is:inline>
-      // ---- CURSOR GLOW: suptilni tehnički krug koji prati kursor
-      (function () {
-        var glow = document.querySelector(".cursor-glow");
-        var prefersFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-
-        if (!glow || !prefersFinePointer) {
-          if (glow) glow.style.display = "none";
-          return;
-        }
-
-        var isDark = document.documentElement.getAttribute("data-theme") === "dark";
-        var glowColor1 = isDark ? "rgba(0, 240, 192, 0.18)" : "rgba(0, 212, 170, 0.12)";
-        var glowColor2 = isDark ? "rgba(74, 159, 255, 0.16)" : "rgba(0, 120, 255, 0.1)";
-
-        var targetX = window.innerWidth / 2;
-        var targetY = window.innerHeight * 0.35;
-        var x = targetX;
-        var y = targetY;
-        var raf = 0;
-        var isActive = false;
-
-        var paint = function () {
-          glow.style.setProperty("--glow-x", x.toFixed(1) + "px");
-          glow.style.setProperty("--glow-y", y.toFixed(1) + "px");
-          glow.style.backgroundImage =
-            "radial-gradient(circle at 38% 38%, " + glowColor1 + ", transparent 46%)," +
-            "radial-gradient(circle at 62% 62%, " + glowColor2 + ", transparent 58%)";
-        };
-
-        var tick = function () {
-          x += (targetX - x) * 0.14;
-          y += (targetY - y) * 0.14;
-          paint();
-
-          if (Math.abs(targetX - x) > 0.5 || Math.abs(targetY - y) > 0.5) {
-            raf = window.requestAnimationFrame(tick);
-          } else {
-            raf = 0;
-            isActive = false;
-          }
-        };
-
-        paint();
-
-        window.addEventListener("pointermove", function (event) {
-          targetX = event.clientX;
-          targetY = event.clientY;
-          if (!isActive) {
-            glow.classList.add("is-active");
-            isActive = true;
-          }
-          if (!raf) raf = window.requestAnimationFrame(tick);
-        }, { passive: true });
-
-        document.documentElement.addEventListener("pointerleave", function () {
-          glow.classList.remove("is-active");
-          isActive = false;
-          targetX = window.innerWidth / 2;
-          targetY = window.innerHeight * 0.35;
-        });
-
-        window.addEventListener("blur", function () {
-          glow.classList.remove("is-active");
-          isActive = false;
-          targetX = window.innerWidth / 2;
-          targetY = window.innerHeight * 0.35;
-        });
-      })();
-    </script>
   </head>
   <body>
     <a class="skip-link" href="#sadrzaj">Preskoči na sadržaj</a>
-    <div class="mesh" aria-hidden="true"><span></span></div>
-    <div class="grid-overlay" aria-hidden="true"></div>
-    <div class="cursor-glow" aria-hidden="true"></div>
+
+    {
+      preloader && (
+        <div class="preloader" id="preloader" aria-hidden="true">
+          <div class="preloader-head">
+            <span class="preloader-brand">
+              <span class="rgb-dot rgb-dot-r" />
+              <span class="rgb-dot rgb-dot-g" />
+              <span class="rgb-dot rgb-dot-b" />
+              <span>Kdizajn.top // studio sistem</span>
+            </span>
+            <span>Beograd [CET]</span>
+          </div>
+
+          <div class="preloader-body">
+            <p class="preloader-label">Inicijalizacija RGB + prepress arhitekture</p>
+            <span class="preloader-counter" id="preloader-counter">000%</span>
+            <p class="preloader-status" id="preloader-status">Učitavanje modula…</p>
+            <div class="preloader-bar-wrap">
+              <div class="preloader-bar" id="preloader-bar"></div>
+            </div>
+          </div>
+
+          <div class="preloader-foot">
+            <span>Web · Logo · Prepress · Štampa · SEO · Hosting</span>
+            <span>V.2026</span>
+          </div>
+        </div>
+      )
+    }
+
+    <div class="cursor-ring" id="custom-cursor" aria-hidden="true"></div>
 
     <Header />
 
@@ -141,113 +137,146 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
     <Footer />
 
     <script>
-      var root = document.documentElement;
-      // Definisemo globalno da bi bilo dostupno i u other script blokovima
-      window.preferReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var flag = window;
+      import gsap from "gsap";
+      import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-      try {
-        if (window.preferReducedMotion) {
-          root.classList.remove("js");
-        } else {
-          // GSAP i ScrollTrigger su već učitani iz CDN-a iznad
-          gsap.registerPlugin(ScrollTrigger);
+      const root = document.documentElement;
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-          // Scroll reveal animacije
-          document.querySelectorAll("[data-reveal]").forEach(function (el) {
-            var hasTilt = el.hasAttribute("data-tilt");
+      /* ---- Preloader: brojač 000–100%, kratko i bez blokiranja ---- */
+      (function initPreloader() {
+        const preloader = document.getElementById("preloader");
+        if (!preloader) return;
 
-            gsap.to(el, {
-              opacity: 1,
-              ...(hasTilt ? {} : { y: 0 }),
-              duration: 0.85,
-              ease: "power3.out",
-              delay: Number(el.dataset.revealDelay ?? 0),
-              scrollTrigger: { trigger: el, start: "top 88%", once: true },
-            });
-          });
+        root.classList.add("has-preloader");
+        const counter = document.getElementById("preloader-counter");
+        const bar = document.getElementById("preloader-bar");
+        const status = document.getElementById("preloader-status");
+        let value = 0;
+        let finished = false;
 
-          // Parallax za mesh pozadinu
-          var mesh = document.querySelector(".mesh");
-          if (mesh) {
-            gsap.to(mesh, {
-              yPercent: 12,
-              ease: "none",
-              scrollTrigger: {
-                trigger: document.body,
-                start: "top top",
-                end: "bottom bottom",
-                scrub: 0.6,
-              },
-            });
+        const paint = () => {
+          if (counter) counter.textContent = String(Math.round(value)).padStart(3, "0") + "%";
+          if (bar) bar.style.width = value + "%";
+          if (status) {
+            if (value > 82) status.textContent = "Spremno — otvaram studio…";
+            else if (value > 48) status.textContent = "Slaganje tipografije i mreže…";
+            else if (value > 18) status.textContent = "Priprema RGB i CMYK profila…";
           }
+        };
 
-          // Parallax za hero aurora (ako postoji)
-          document.querySelectorAll(".aurora").forEach(function (aurora, i) {
-            gsap.to(aurora, {
-              yPercent: 18 * (i + 1) * 0.5,
-              ease: "none",
-              scrollTrigger: {
-                trigger: aurora.closest("section") || document.body,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: 0.8,
-              },
-            });
+        const finish = () => {
+          if (finished) return;
+          finished = true;
+          value = 100;
+          paint();
+          root.classList.add("is-ready");
+          preloader.classList.add("is-done");
+          window.setTimeout(() => preloader.remove(), 700);
+        };
+
+        const tick = () => {
+          value += Math.random() * 7 + 1.6;
+          if (value >= 100) {
+            finish();
+            return;
+          }
+          paint();
+          window.requestAnimationFrame(tick);
+        };
+
+        paint();
+        if (reduceMotion) {
+          finish();
+          return;
+        }
+        window.requestAnimationFrame(tick);
+        window.setTimeout(finish, 2600);
+        window.addEventListener("load", () => window.setTimeout(finish, 450), { once: true });
+      })();
+
+      /* ---- RGB kursor: GSAP praćenje miša + proširenje na hover ---- */
+      if (!reduceMotion) {
+        const ring = document.getElementById("custom-cursor");
+        const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+        if (ring && finePointer) {
+          window.addEventListener(
+            "pointermove",
+            (event) => {
+              gsap.to(ring, {
+                x: event.clientX,
+                y: event.clientY,
+                duration: 0.12,
+                ease: "power2.out",
+              });
+            },
+            { passive: true }
+          );
+
+          document.addEventListener("pointerover", (event) => {
+            const target = event.target as Element | null;
+            const interactive = target?.closest("a, button, .service-row, [data-cursor='hover']");
+            ring.classList.toggle("cursor-active", Boolean(interactive));
           });
 
-          // Header scroll state
-          var header = document.querySelector("[data-header]");
-          if (header) {
-            ScrollTrigger.create({
-              trigger: document.body,
-              start: "top -8px",
-              end: "bottom bottom",
-              onToggle: function (self) {
-                header.classList.toggle("is-scrolled", self.isActive);
-              },
+          document.documentElement.addEventListener("pointerleave", () => {
+            ring.classList.remove("cursor-active");
+          });
+        }
+      }
+
+      /* ---- Header scroll stanje ---- */
+      const header = document.querySelector("[data-header]");
+      if (header) {
+        const syncHeader = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+        syncHeader();
+        window.addEventListener("scroll", syncHeader, { passive: true });
+      }
+
+      /* ---- GSAP reveal + maskirani naslovi ---- */
+      try {
+        gsap.registerPlugin(ScrollTrigger);
+
+        if (!reduceMotion) {
+          if (root.classList.contains("js")) {
+            document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((el) => {
+              const tilt = el.hasAttribute("data-tilt");
+              gsap.to(el, {
+                opacity: 1,
+                ...(tilt ? {} : { y: 0 }),
+                duration: 0.8,
+                ease: "power3.out",
+                delay: Number((el as HTMLElement).dataset.revealDelay ?? 0),
+                scrollTrigger: { trigger: el, start: "top 90%", once: true },
+              });
             });
+
+            const heroLines = document.querySelectorAll(".line-inner");
+            if (heroLines.length) {
+              gsap.to(heroLines, {
+                y: 0,
+                duration: 0.9,
+                stagger: 0.08,
+                ease: "power4.out",
+                delay: 0.15,
+              });
+            }
           }
         }
-      } catch (e) {
-        console.warn("GSAP error:", e);
+
+        window.__kdReveal = true;
+      } catch (error) {
+        console.warn("GSAP nije pokrenut:", error);
+        root.classList.remove("js");
+      }
+
+      /* TypeScript: globalna zastavica za fallback u <head> */
+      declare global {
+        interface Window {
+          __kdReveal?: boolean;
+        }
       }
     </script>
-
-    <!-- Tilt nagib kartica po pravcu miša -->
-    <script>
-      // ---- TILT kartice: nagib + svetlosna mrlja po pravcu miša
-      var prefersFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-
-      if (prefersFinePointer && !window.preferReducedMotion) {
-        var maxTilt = 5;
-
-        document.querySelectorAll("[data-tilt]").forEach(function (el) {
-          var onMove = function (event) {
-            var rect = el.getBoundingClientRect();
-            var px = (event.clientX - rect.left) / rect.width;
-            var py = (event.clientY - rect.top) / rect.height;
-
-            el.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
-            el.style.setProperty("--my", (py * 100).toFixed(1) + "%");
-            el.style.setProperty("--tilt-y", ((px - 0.5) * maxTilt * 2).toFixed(2) + "deg");
-            el.style.setProperty("--tilt-x", ((0.5 - py) * maxTilt * 2).toFixed(2) + "deg");
-          };
-
-          el.addEventListener("pointerenter", function () { el.classList.add("is-tilting"); });
-          el.addEventListener("pointermove", onMove);
-          el.addEventListener("pointerleave", function () {
-            el.classList.remove("is-tilting");
-            el.style.setProperty("--tilt-x", "0deg");
-            el.style.setProperty("--tilt-y", "0deg");
-          });
-        });
-      }
-    </script>
-
-    <!-- GSAP i ScrollTrigger na dnu stranice (pre </body>) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
-
   </body>
 </html>

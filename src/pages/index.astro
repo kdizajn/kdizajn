@@ -1,11 +1,10 @@
 ---
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Hero from "../components/Hero.astro";
 import CtaBand from "../components/CtaBand.astro";
-import { services, site } from "../data/site";
+import NetworkDiagram from "../components/NetworkDiagram.astro";
+import { services, site, seoFor } from "../data/site";
 
-import logoDizajnImage from "../assets/images/usluga-logo-dizajn.jpg";
 import logoBella from "../assets/images/portfolio-bella.png";
 import logoGeniusLoci from "../assets/images/portfolio-genius-loci.png";
 import logoGradiz from "../assets/images/portfolio-gradiz.png";
@@ -19,12 +18,161 @@ import logoMajkic from "../assets/images/portfolio-majkic.png";
 import logoSuncica from "../assets/images/portfolio-suncica.png";
 import logoVantehnic from "../assets/images/portfolio-vantehnic.png";
 
-const preview = services.slice(0, 3);
+const seo = seoFor("/");
 
-const logoPoints = [
-  "Znak koji ostaje čitljiv na vizit karti, sajtu i ikoni od 16 px.",
-  "Varijante za svetlu i tamnu podlogu, plus pravila razmaka.",
-  "Fajlovi spremni za štampu i za web, bez improvizacije u produkciji.",
+const matrix = [
+  {
+    name: "Web dizajn",
+    title: "Web dizajn i razvoj",
+    desc: "Custom arhitektura, mikro-interakcije, responzivni grid i brzina bez teških šablona.",
+    badge: "Astro / custom code",
+    left: "Brzina: 98/100",
+    right: "Status: aktivno",
+    accent: "var(--rgb-r)",
+  },
+  {
+    name: "Logo dizajn",
+    title: "Logo i vizuelni identitet",
+    desc: "Znak, varijante i pravila koji drže brend istim na papiru i na ekranu.",
+    badge: "SVG / CMYK",
+    left: "Fajlovi: SVG/PDF",
+    right: "Varijante: 4",
+    accent: "var(--rgb-g)",
+  },
+  {
+    name: "Priprema",
+    title: "Priprema za štampu",
+    desc: "CMYK, bleed, rez i proof pre nego što mašina krene. Bez improvizacije u produkciji.",
+    badge: "Prepress",
+    left: "Profil: CMYK",
+    right: "Bleed: 3 mm",
+    accent: "var(--rgb-b)",
+  },
+  {
+    name: "Štampa",
+    title: "Štampa i ambalaža",
+    desc: "Vizit karte, brošure, etikete i pakovanja sa proverenim materijalom i tiražom.",
+    badge: "Offset / digital",
+    left: "Rezolucija: 300 dpi",
+    right: "Proof: DA",
+    accent: "var(--rgb-r)",
+  },
+  {
+    name: "SEO",
+    title: "SEO optimizacija",
+    desc: "Tehnička osnova, sadržaj i praćenje rezultata — bez obećanja prve pozicije.",
+    badge: "Search Console",
+    left: "Indeks: čist",
+    right: "Sitemap: DA",
+    accent: "var(--rgb-g)",
+  },
+  {
+    name: "Domeni/Host",
+    title: "Domeni i hosting",
+    desc: "Domen na vaše ime, SSL i edge hosting koji ne pada pod malim saobraćajem.",
+    badge: "Cloudflare",
+    left: "SSL: aktivno",
+    right: "DNS: stabilno",
+    accent: "var(--rgb-b)",
+  },
+  {
+    name: "Mreže/VPN",
+    title: "Mreže i VPN",
+    desc: "LAN, Wi-Fi i site-to-site VPN sa dokumentacijom koja ostaje vama.",
+    badge: "MikroTik / TP-Link",
+    left: "LAN: 1 Gb",
+    right: "VPN: aktivno",
+    accent: "var(--rgb-r)",
+  },
+];
+
+const tags = [
+  "01 Web",
+  "02 Logo",
+  "03 Priprema",
+  "04 Štampa",
+  "05 SEO",
+  "06 Hosting",
+  "07 Mreže",
+];
+
+const stats = [
+  { value: "50+", label: "Isporučenih projekata" },
+  { value: "12", label: "Logotipa u arhivi" },
+  { value: "07", label: "Oblasti rada" },
+  { value: "2", label: "Dana do odgovora" },
+];
+
+const marquee = [
+  "Web dizajn",
+  "Logo i brending",
+  "Priprema za štampu",
+  "Ofset i digitalna štampa",
+  "SEO optimizacija",
+  "Domeni i hosting",
+  "Mreže i VPN",
+];
+
+const works = [
+  {
+    name: "Frizerski salon Bella",
+    tag: "Identitet + štampa",
+    logo: logoBella,
+    desc: "Znak, vizit karte i cenovnik usluga u istom sistemu — čitljivo i na salonu i na telefonu.",
+    scope: "Beograd · 2024",
+  },
+  {
+    name: "Gradiz gradnja",
+    tag: "Identitet + web",
+    logo: logoGradiz,
+    desc: "Prezentacija za građevinske radove sa jasnom ponudom, galerijom i kontakt formom.",
+    scope: "Inđija · 2024",
+  },
+  {
+    name: "Štamparija Grafo Trade",
+    tag: "Prepress + štampa",
+    logo: logoGrafoTrade,
+    desc: "Logotip, memorandum i priprema materijala za ofset — bez belih ivica i iznenađenja u rezu.",
+    scope: "Novi Sad · 2023",
+  },
+  {
+    name: "Pčelica Rosica",
+    tag: "Ambalaža + etikete",
+    logo: logoPcelica,
+    desc: "Etikete za med i pakovanje prilagođeno malom tiražu, sa jasnom deklaracijom i bojama.",
+    scope: "Jastrebac · 2023",
+  },
+];
+
+const process = [
+  {
+    phase: "01",
+    code: "Audit",
+    title: "Dijagnostika i arhitektura",
+    text: "Analiza brenda, ključnih reči, strukture domena i tehničkih zahteva za web ili štampani materijal.",
+    rule: "rule-r",
+  },
+  {
+    phase: "02",
+    code: "System",
+    title: "Dizajn i vektorski sistem",
+    text: "Logotip, UI/UX interfejs i tipografska mreža prilagođena i RGB ekranima i CMYK otisku.",
+    rule: "rule-g",
+  },
+  {
+    phase: "03",
+    code: "Build",
+    title: "Kodiranje i prepress",
+    text: "Brz sajt sa tehničkim SEO-om, paralelno sa pripremom fajlova za štampariju — rez, prelivi, profil.",
+    rule: "rule-b",
+  },
+  {
+    phase: "04",
+    code: "Deploy",
+    title: "Hosting, štampa i rast",
+    text: "Domen, SSL hosting, isporuka tiraža i održavanje. Sve ostaje na vašem nalogu.",
+    rule: "rule-rgb",
+  },
 ];
 
 const clientLogos = [
@@ -41,359 +189,368 @@ const clientLogos = [
   { name: "Sunčica ručno pleteno", logo: logoSuncica },
   { name: "Vantehnic", logo: logoVantehnic },
 ];
-
-const steps = [
-  {
-    num: "01",
-    title: "Razgovor",
-    text: "Sat vremena o cilju, publici i roku. Bez prezentacije unapred.",
-  },
-  {
-    num: "02",
-    title: "Predlog",
-    text: "Obim, faze, cena i datum objave — na jednoj strani, bez sitnih slova.",
-  },
-  {
-    num: "03",
-    title: "Izrada",
-    text: "Dizajn pa kod, sa pregledom u svakoj fazi. Bez iznenađenja na kraju.",
-  },
-];
 ---
 
 <BaseLayout
-  title="Kdizajn — dizajn, brending i izrada sajtova"
-  description={site.description}
+  title={seo.title}
+  description={seo.description}
+  keywords={seo.keywords}
+  preloader={true}
 >
-  <Hero
-    eyebrow="Kreativni studio · Beograd"
-    title="Web dizajn, logo dizajn i izrada sajtova na jednom mestu"
-    lead="Sveobuhvatne usluge za vaš brend i sajt — od prve skice do objave."
-    ctaLabel="Započni projekat"
-    ctaHref="/kontakt"
-  />
+  <section class="hero" aria-label="Kdizajn — web dizajn, logo, štampa i SEO">
+    <div class="hero-studio-backdrop" aria-hidden="true">
+      <img class="hero-studio-layer" src="/kdizajn-bg3.jpg" alt="" loading="eager" />
+    </div>
+    <div class="hero-readability-scrim" aria-hidden="true"></div>
+    <div class="rgb-prism-orb" aria-hidden="true"></div>
 
-  <section class="section" aria-labelledby="usluge-naslov">
+    <div class="hero-grid">
+      <div class="hero-main">
+        <div class="hero-topline">
+          <span class="hero-status">
+            <span class="rgb-dot rgb-dot-g"></span>
+            {site.status}
+          </span>
+          <span>IND: 01 — 07</span>
+        </div>
+
+        <div class="hero-body">
+          <p class="hero-kicker">Arhitektura brenda, štampa i kod</p>
+
+          <h1 class="hero-title">
+            <span class="line-mask">
+              <span class="line-inner hero-line">
+                Dizajn koji se <span class="accent-light rgb-split-hover">vidi.</span>
+              </span>
+            </span>
+            <span class="line-mask">
+              <span class="line-inner hero-line">
+                Kod koji <span class="gradient-text">dominira.</span>
+              </span>
+            </span>
+          </h1>
+
+          <p class="hero-lead">
+            Od prvog vektora logotipa i milimetarske pripreme za štampu, do brzih
+            sajtova, SEO pozicioniranja i stabilnog hostinga. <strong>Kdizajn</strong>
+            spaja fizičku produkciju i digitalni inženjering u jedan precizan sistem.
+          </p>
+
+          <div class="hero-tags" aria-label="Oblasti rada">
+            {tags.map((tag) => <span class="hero-tag">{tag}</span>)}
+          </div>
+        </div>
+
+        <div>
+          <div class="hero-actions">
+            <a class="btn btn-primary rgb-border-glow" href="/kontakt">
+              Pokreni projekat <span aria-hidden="true">↗</span>
+            </a>
+            <a class="btn btn-ghost" href="#delatnosti">
+              07 oblasti <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+          <div class="hero-foot">
+            <span>RGB digital + CMYK print studio</span>
+            <span>KDZ.LAB // Beograd</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-side" aria-label="Interaktivni pregled usluga">
+        <div class="matrix-head">
+          <strong>
+            <span class="rgb-dot rgb-dot-b"></span>
+            Interaktivni matrix // preview
+          </strong>
+          <span>X:01 Y:07</span>
+        </div>
+
+        <div class="matrix-body">
+          <div class="matrix-top">
+            <span class="matrix-num" id="matrix-num">01 / 07</span>
+            <span class="matrix-badge" id="matrix-badge">{matrix[0].badge}</span>
+          </div>
+
+          <div class="matrix-stage" id="matrix-stage">
+            <div class="matrix-graphic" id="matrix-graphic" aria-hidden="true">
+              <svg viewBox="0 0 200 120" fill="none" stroke="currentColor" stroke-width="1">
+                <rect x="10" y="10" width="180" height="100"></rect>
+                <path d="M10 60h180M100 10v100"></path>
+                <circle cx="100" cy="60" r="30"></circle>
+                <circle cx="100" cy="60" r="7" fill="currentColor" stroke="none"></circle>
+                <path d="M26 26h26M148 26h26M26 94h26M148 94h26"></path>
+              </svg>
+            </div>
+            <div class="matrix-metrics">
+              <span id="matrix-left">{matrix[0].left}</span>
+              <span id="matrix-right">{matrix[0].right}</span>
+            </div>
+          </div>
+
+          <div class="matrix-copy">
+            <h2 id="matrix-title">{matrix[0].title}</h2>
+            <p id="matrix-desc">{matrix[0].desc}</p>
+          </div>
+        </div>
+
+        <div class="matrix-tabs" role="tablist" aria-label="Usluge u matrixu">
+          {
+            matrix.map((item, index) => (
+              <button
+                class:list={["matrix-tab", { "is-active": index === 0 }]}
+                type="button"
+                role="tab"
+                aria-selected={index === 0 ? "true" : "false"}
+                data-matrix-index={index}
+                data-title={item.title}
+                data-desc={item.desc}
+                data-badge={item.badge}
+                data-left={item.left}
+                data-right={item.right}
+                data-accent={item.accent}
+              >
+                <span class="matrix-tab-idx">{String(index + 1).padStart(2, "0")}</span>
+                <span class="matrix-tab-name">{item.name}</span>
+              </button>
+            ))
+          }
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      {
+        marquee.map((item, index) => (
+          <span>
+            {item}
+            <span class:list={["marquee-dot", index % 3 === 0 ? "rgb-dot-r" : index % 3 === 1 ? "rgb-dot-g" : "rgb-dot-b"]} />
+          </span>
+        ))
+      }
+      {
+        marquee.map((item, index) => (
+          <span>
+            {item}
+            <span class:list={["marquee-dot", index % 3 === 0 ? "rgb-dot-r" : index % 3 === 1 ? "rgb-dot-g" : "rgb-dot-b"]} />
+          </span>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="stat-strip" aria-label="Kdizajn u brojkama">
+    {
+      stats.map((stat) => (
+        <div class="stat">
+          <span class="stat-value">{stat.value}<em>.</em></span>
+          <span class="stat-label">{stat.label}</span>
+        </div>
+      ))
+    }
+  </section>
+
+  <ul class="logo-strip" aria-label="Klijenti za koje smo radili">
+    {
+      clientLogos.map((client) => (
+        <li>
+          <Image
+            src={client.logo}
+            alt={`Logotip — ${client.name}`}
+            width={129}
+            height={70}
+            loading="lazy"
+          />
+        </li>
+      ))
+    }
+  </ul>
+
+  <section class="section" id="delatnosti" aria-labelledby="usluge-naslov">
     <div class="container">
-      <header class="section-head">
-        <p class="eyebrow" data-reveal>Šta radimo</p>
-        <h2 id="usluge-naslov" data-reveal data-reveal-delay="0.05">
-          Sve što brendu treba, na jednom mestu
-        </h2>
-      </header>
+      <div class="index-head">
+        <div class="index-label">
+          <span class="eyebrow">01 // Spektar usluga</span>
+          <p>Pređite mišem ili kliknite na disciplinu za detalje, cenu i tehnički presek.</p>
+        </div>
+        <div class="index-title">
+          <h2 id="usluge-naslov" class="monumental-title">
+            Kompletan ciklus od piksela do papira.
+          </h2>
+        </div>
+      </div>
 
-      <div class="grid grid-3">
+      <div class="service-list">
         {
-          preview.map((service, index) => (
-            <article
-              class="card service-card"
-              data-tilt
-              data-reveal
-              data-reveal-delay={0.05 * index}
-            >
-              {service.image && (
-                <div class="media">
-                  <Image
-                    src={service.image}
-                    alt={service.imageAlt ?? ""}
-                    widths={[360, 560, 720]}
-                    sizes="(max-width: 720px) 92vw, (max-width: 1100px) 45vw, 340px"
-                    loading="lazy"
-                  />
-                </div>
-              )}
-              <p class="card-tag">{service.tag}</p>
-              <h3>{service.title}</h3>
-              <p>{service.description}</p>
-            </article>
+          services.map((service) => (
+            <a class="service-row" href={service.href}>
+              <span class="service-num">{service.tag}</span>
+              <span class="service-name">{service.title}</span>
+              <span class="service-desc">{service.short}</span>
+              <span class="service-arrow" aria-hidden="true">↗</span>
+            </a>
           ))
         }
       </div>
 
-      <p class="more" data-reveal>
+      <p class="more">
         <a class="link-arrow" href="/usluge">
-          Sve usluge <span aria-hidden="true">→</span>
+          Sve usluge i obim <span aria-hidden="true">↗</span>
         </a>
       </p>
     </div>
   </section>
 
-  <section class="section logo-section" aria-labelledby="logo-naslov">
+  <section class="section" aria-labelledby="radovi-naslov">
     <div class="container">
-      <div class="logo-feature">
-        <div class="logo-copy" data-reveal>
-          <p class="eyebrow">Logo dizajn</p>
-          <h2 id="logo-naslov">Znak koji radi i u 16 piksela</h2>
-          <p class="lead">
-            Logotip ne sme da zavisi od velikog ekrana i lepe prezentacije.
-            Crtamo ga tako da isto jasno stoji na vizit karti, u zaglavlju sajta
-            i kao ikonica u browseru.
-          </p>
-          <ul class="logo-points">
-            {logoPoints.map((point) => <li>{point}</li>)}
-          </ul>
-          <p class="more">
-            <a class="link-arrow" href="/portfolio">
-              Pogledaj logotipe <span aria-hidden="true">→</span>
-            </a>
-          </p>
+      <div class="index-head">
+        <div class="index-label">
+          <span class="eyebrow">02 // Selekcija projekata</span>
+          <p>Arhiva realnih radova: od znaka i etikete do sajta i pripreme za ofset.</p>
         </div>
-
-        <figure class="logo-visual" data-reveal data-reveal-delay="0.08">
-          <div class="media logo-media">
-            <Image
-              src={logoDizajnImage}
-              alt="Dizajner crta znak logotipa na papiru, pored ekrana sa vektorskim crtežom"
-              widths={[480, 720, 960]}
-              sizes="(max-width: 900px) 92vw, 520px"
-              loading="lazy"
-            />
-          </div>
-          <figcaption class="muted">
-            Skica → vektor → varijante za štampu i ekran.
-          </figcaption>
-        </figure>
+        <div class="index-title">
+          <h2 id="radovi-naslov" class="monumental-title">Arhiva realizovanih sistema.</h2>
+        </div>
       </div>
 
-      <ul class="logo-wall" aria-label="Klijenti za koje smo radili logotipe">
+      <div class="works-grid">
         {
-          clientLogos.map((client, index) => (
-            <li class="logo-chip" data-reveal data-reveal-delay={0.02 * index}>
-              <Image
-                src={client.logo}
-                alt={`Logotip — ${client.name}`}
-                width={129}
-                height={70}
-                loading="lazy"
-              />
-            </li>
+          works.map((work, index) => (
+            <article class="work" data-reveal data-reveal-delay={0.04 * index}>
+              <div class="work-media">
+                <Image
+                  src={work.logo}
+                  alt={`Logotip — ${work.name}`}
+                  width={129}
+                  height={70}
+                  loading="lazy"
+                />
+              </div>
+              <div class="work-top">
+                <span class="work-tag">{work.tag}</span>
+                <span class="work-index">0{index + 1} / 04</span>
+              </div>
+              <h3 class="work-title">{work.name}</h3>
+              <p class="work-desc">{work.desc}</p>
+              <div class="work-foot">
+                <span class="work-scope">{work.scope}</span>
+                <a class="link-arrow" href="/portfolio">
+                  Studija <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
           ))
         }
-      </ul>
+      </div>
+
+      <p class="more">
+        <a class="link-arrow" href="/portfolio">
+          Celokupna arhiva <span aria-hidden="true">↗</span>
+        </a>
+      </p>
     </div>
   </section>
 
   <section class="section" aria-labelledby="proces-naslov">
     <div class="container">
-      <header class="section-head">
-        <p class="eyebrow" data-reveal>Kako radimo</p>
-        <h2 id="proces-naslov" data-reveal data-reveal-delay="0.05">
-          Tri koraka, nula iznenađenja
-        </h2>
-      </header>
+      <div class="index-head">
+        <div class="index-label">
+          <span class="eyebrow">03 // Metodologija</span>
+          <p>Četiri faze, jasni prelazi i pregled pre svakog sledećeg koraka.</p>
+        </div>
+        <div class="index-title">
+          <h2 id="proces-naslov" class="monumental-title">Protokol izvršenja.</h2>
+        </div>
+      </div>
 
-      <ol class="steps">
+      <div class="process-grid">
         {
-          steps.map((step, index) => (
-            <li class="step" data-tilt data-reveal data-reveal-delay={0.05 * index}>
-              <span class="step-num" aria-hidden="true">{step.num}</span>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
-            </li>
+          process.map((step) => (
+            <article class="process-card" data-reveal data-reveal-delay="0.04">
+              <div class="process-top">
+                <span class="process-phase">Faza // {step.phase}</span>
+                <span class="process-code">{step.code}</span>
+              </div>
+              <div>
+                <h3 class="process-title">{step.title}</h3>
+                <p class="process-text">{step.text}</p>
+              </div>
+              <span class:list={["process-rule", step.rule]} />
+            </article>
           ))
         }
-      </ol>
+      </div>
     </div>
   </section>
 
-  <section class="section network-section" aria-labelledby="mreze-naslov">
-    <div class="container network-grid">
-      <div class="network-text" data-reveal data-reveal-delay="0.05">
-        <h2 id="mreze-naslov" data-reveal data-reveal-delay="0.1">
-          Mrežna infrastruktura za vaše poslovanje
-        </h2>
-        <p class="lead" data-reveal data-reveal-delay="0.15">
-          Planiramo i realizujemo lokalne računarske mreže (LAN) za
-          kancelarije i mala preduzeća, povezivanje više kancelarija preko
-          interneta (VPN / site-to-site), te instalaciju switcheva, rutera i
-          mrežne opreme (MikroTik, TP-Link i slična). Stabilna, sigurna i
-          brza mreža — osnova svakog modernog poslovanja.
+  <section class="network-section" aria-labelledby="mreze-naslov">
+    <div class="network-grid">
+      <div class="network-copy">
+        <p class="eyebrow">04 // Infrastruktura</p>
+        <h2 id="mreze-naslov">Mreža koja ne staje u kancelariji.</h2>
+        <p class="lead">
+          Planiramo i realizujemo LAN mreže za kancelarije i mala preduzeća,
+          povezujemo lokacije site-to-site VPN-om i postavljamo switcheve,
+          rutere i Wi-Fi opremu. Bez improvizacije i bez opreme koja se ne može
+          servisirati.
         </p>
         <a class="btn btn-ghost" href="/usluge/mreze-vpn">
-          Saznajte više o mrežnim uslugama <span aria-hidden="true">→</span>
+          Mreže i VPN <span aria-hidden="true">↗</span>
         </a>
       </div>
-      <div class="network-visual" data-reveal data-reveal-delay="0.2">
-        <div class="network-placeholder" aria-label="Vizuel mrežne infrastrukture">
-          <div class="network-rect" aria-hidden="true"></div>
-          <p class="network-caption muted">
-            Lokalna računarska mreža (LAN) i VPN oprema
-          </p>
-        </div>
+      <div class="network-visual">
+        <NetworkDiagram />
       </div>
     </div>
   </section>
 
   <CtaBand
-    eyebrow="Spremni za početak"
-    title="Vaš sledeći projekat ne mora da čeka"
-    text="Pošaljite kratak opis — vraćamo se sa konkretnim predlogom, cenom i vremenskim okvirom."
+    eyebrow="05 // Upit"
+    title="Trebate tačnu cenu za svoj projekat?"
+    text="Pošaljite kratak opis i rok — ponuda stiže u roku od dva radna dana sa fiksnim iznosom."
   />
 </BaseLayout>
 
-<style>
-  .section-head {
-    max-width: 40ch;
-    margin-bottom: clamp(2rem, 4vw, 3rem);
-  }
+<script>
+  const tabs = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-matrix-index]")
+  );
+  const stage = document.getElementById("matrix-stage");
+  const number = document.getElementById("matrix-num");
+  const badge = document.getElementById("matrix-badge");
+  const title = document.getElementById("matrix-title");
+  const desc = document.getElementById("matrix-desc");
+  const left = document.getElementById("matrix-left");
+  const right = document.getElementById("matrix-right");
 
-  .section-head h2 { margin-top: 1rem; }
+  const updateMatrix = (tab) => {
+    if (!tab || !stage) return;
+    const index = Number(tab.getAttribute("data-matrix-index") ?? 0);
+    const data = tab.dataset;
 
-  .card-tag {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.14em;
-    color: var(--accent);
-    margin-bottom: 1.1rem;
-  }
+    if (number) number.textContent = `${String(index + 1).padStart(2, "0")} / 07`;
+    if (badge) badge.textContent = data.badge ?? "";
+    if (title) title.textContent = data.title ?? "";
+    if (desc) desc.textContent = data.desc ?? "";
+    if (left) left.textContent = data.left ?? "";
+    if (right) right.textContent = data.right ?? "";
 
-  .card p:last-child {
-    color: var(--text-soft);
-    font-size: 0.93rem;
-  }
+    stage.style.setProperty("--matrix-accent", data.accent ?? "var(--rgb-r)");
+    const scope = stage.closest<HTMLElement>(".hero-side");
+    if (scope) scope.style.setProperty("--matrix-accent", data.accent ?? "var(--rgb-r)");
 
-  .more { margin-top: 2rem; }
+    tabs.forEach((item) => {
+      const active = item === tab;
+      item.classList.toggle("is-active", active);
+      item.setAttribute("aria-selected", active ? "true" : "false");
+    });
+  };
 
-  .link-arrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-weight: 600;
-    color: var(--accent);
-  }
-  .link-arrow span { transition: transform 0.25s var(--ease); }
-  .link-arrow:hover span { transform: translateX(4px); }
-
-  .steps {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-    gap: clamp(1rem, 2vw, 1.5rem);
-    padding: 0;
-    list-style: none;
-  }
-
-  .step {
-    padding: 1.6rem;
-    border: 1px solid var(--border);
-    border-radius: var(--r-lg);
-    background: var(--surface-sunken);
-  }
-
-  .step-num {
-    display: block;
-    margin-bottom: 1.1rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--accent);
-    letter-spacing: 0.1em;
-  }
-
-  .step p {
-    margin-top: 0.6rem;
-    font-size: 0.92rem;
-    color: var(--text-soft);
-  }
-
-  /* Logo section */
-  .logo-section { position: relative; }
-
-  .logo-feature {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
-    gap: clamp(2rem, 5vw, 4rem);
-    align-items: center;
-  }
-
-  .logo-copy h2 {
-    margin-top: 1rem;
-    max-width: 18ch;
-  }
-
-  .logo-copy .lead { margin-top: 1.2rem; }
-
-  .logo-points {
-    display: grid;
-    gap: 0.65rem;
-    margin-top: 1.6rem;
-    padding: 0;
-    list-style: none;
-    font-size: 0.93rem;
-    color: var(--text-soft);
-  }
-
-  .logo-points li {
-    position: relative;
-    padding-left: 1.35rem;
-  }
-
-  .logo-points li::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0.55em;
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: linear-gradient(140deg, var(--accent-cyan), var(--accent-blue));
-    box-shadow: 0 0 12px var(--glow-blue);
-  }
-
-  .logo-visual { margin: 0; }
-
-  .logo-media {
-    aspect-ratio: 4 / 3;
-    margin-bottom: 0.75rem;
-    border-radius: var(--r-lg);
-    box-shadow: var(--shadow-md);
-  }
-
-  .logo-visual figcaption {
-    font-size: 0.78rem;
-    font-family: var(--font-mono);
-    letter-spacing: 0.04em;
-  }
-
-  .logo-wall {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
-    gap: 0.7rem;
-    margin-top: clamp(2.5rem, 5vw, 3.5rem);
-    padding: 0;
-    list-style: none;
-  }
-
-  .logo-chip {
-    display: grid;
-    place-items: center;
-    min-height: 5.4rem;
-    padding: 1rem;
-    border: 1px solid var(--border);
-    border-radius: var(--r-md);
-    background:
-      radial-gradient(circle at 30% 0%, var(--accent-soft), transparent 60%),
-      linear-gradient(150deg, var(--bg-soft), var(--bg));
-    transition: transform 0.35s var(--ease), border-color 0.35s var(--ease),
-      box-shadow 0.35s var(--ease);
-  }
-
-  .logo-chip:hover {
-    transform: translateY(-2px);
-    border-color: var(--accent);
-    box-shadow: var(--shadow-glow);
-  }
-
-  .logo-chip :global(img) {
-    width: auto;
-    max-width: 100%;
-    max-height: 3rem;
-    opacity: 0.65;
-    filter: grayscale(1);
-    transition: opacity 0.35s var(--ease), filter 0.35s var(--ease);
-  }
-
-  .logo-chip:hover :global(img) {
-    opacity: 1;
-    filter: none;
-  }
-</style>
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => updateMatrix(tab));
+    tab.addEventListener("mouseenter", () => updateMatrix(tab));
+    tab.addEventListener("focus", () => updateMatrix(tab));
+  });
+</script>
