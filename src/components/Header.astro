@@ -1,46 +1,48 @@
 ---
 import { Image } from "astro:assets";
-import ThemeToggle from "./ThemeToggle.astro";
-import { nav, site } from "../data/site";
+import { nav } from "../data/site";
+import { icons } from "./icons";
 import logo from "../assets/images/kdizajn-logo-zvanicni.png";
 
 const path = Astro.url.pathname;
-const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+const isActive = (h: string) => (h === "/" ? path === "/" : path.startsWith(h));
+const main = [
+  { icon: "desktop", label: "Web dizajn", href: "/usluge/web-dizajn", c: "#1d8bff" },
+  { icon: "pen-nib", label: "Logo dizajn", href: "/usluge/logo-dizajn", c: "#ff2d3d" },
+  { icon: "print", label: "Priprema za štampu", href: "/usluge/print", c: "#22d65f" },
+];
+const links = [
+  { icon: "globe", label: "Hosting" },
+  { icon: "server", label: "Domeni" },
+  { icon: "magnifying-glass", label: "SEO optimizacija" },
+  { icon: "gear", label: "Održavanje sajtova" },
+];
+const ico = (n: string) => (icons as any)[n];
 ---
-
-<header class="site-header" data-header>
-  <div class="container header-inner">
-    <a class="brand" href="/" aria-label={`${site.name} — početna`}>
-      <Image
-        src={logo}
-        alt=""
-        width={32}
-        height={32}
-        class="brand-logo"
-        aria-hidden="true"
-      />
-      <span class="brand-name">Kdizajn<span class="brand-dots" aria-hidden="true"><span class="rgb-dot rgb-dot-r"></span><span class="rgb-dot rgb-dot-g"></span><span class="rgb-dot rgb-dot-b"></span></span></span>
+<header class="kd-head" data-header>
+  <div class="kd-wrap kd-top">
+    <a class="kd-brand" href="/">
+      <Image src={logo} alt="" width={160} height={160} class="kd-logo" />
+      <span>
+        <span class="kd-name">kDizajn<span class="brand-dots" aria-hidden="true"><span class="rgb-dot rgb-dot-r"></span><span class="rgb-dot rgb-dot-g"></span><span class="rgb-dot rgb-dot-b"></span></span></span>
+        <span class="kd-sub">Web • Grafički dizajn • Štampa</span>
+      </span>
     </a>
-
-    <nav class="nav" aria-label="Glavna navigacija">
-      <ul>
-        {
-          nav.map((item) => (
-            <li>
-              <a href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
+    <nav class="kd-main" aria-label="Glavne usluge">
+      {main.map((m) => (
+        <a href={m.href} style={`--c:${m.c}`}>
+          <svg viewBox={ico(m.icon).vb} aria-hidden="true"><path d={ico(m.icon).d} /></svg>
+          {m.label}
+        </a>
+      ))}
     </nav>
-
-    <div class="tools">
-      <a class="header-cta" href="/kontakt">
-        Upit <span aria-hidden="true">↗</span>
-      </a>
-      <ThemeToggle />
-    </div>
+    <ul class="kd-links">
+      {links.map((l) => (
+        <li><a href="/usluge/seo-domeni-hosting"><svg viewBox={ico(l.icon).vb} aria-hidden="true"><path d={ico(l.icon).d} /></svg>{l.label}</a></li>
+      ))}
+    </ul>
   </div>
+  <nav class="kd-nav" aria-label="Glavna navigacija">
+    {nav.map((n) => <a href={n.href} aria-current={isActive(n.href) ? "page" : undefined}>{n.label}</a>)}
+  </nav>
 </header>
