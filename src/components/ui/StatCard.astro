@@ -1,0 +1,6 @@
+---
+import "./ui4.css";
+interface Props { value: string; label: string }
+const { value, label } = Astro.props;
+---
+<div class="k-card k-stat"><strong>{value}</strong><p>{label}</p></div>

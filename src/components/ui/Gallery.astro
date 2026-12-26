@@ -1,0 +1,20 @@
+---
+import "./ui3.css";
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+interface Props { items: { image: ImageMetadata; alt: string }[] }
+---
+<div class="k-gallery">{Astro.props.items.map((i) => <button type="button" data-full={i.image.src} aria-label={`Uvećaj: ${i.alt}`}><Image src={i.image} width={640} alt={i.alt} /></button>)}</div>
+<dialog class="k-dialog"><img alt="" /></dialog>
+<script>
+  const d = document.querySelector<HTMLDialogElement>(".k-dialog");
+  const img = d?.querySelector("img");
+  document.querySelectorAll<HTMLButtonElement>("[data-full]").forEach((b) =>
+    b.addEventListener("click", () => {
+      if (!d || !img) return;
+      img.src = b.dataset.full ?? "";
+      img.alt = b.querySelector("img")?.alt ?? "";
+      d.showModal();
+    }));
+  d?.addEventListener("click", () => d.close());
+</script>

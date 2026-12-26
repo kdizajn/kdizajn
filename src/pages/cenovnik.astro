@@ -1,215 +1,28 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import PageHero from "../components/PageHero.astro";
-import CtaBand from "../components/CtaBand.astro";
 ---
 
 <BaseLayout
   title="Cenovnik — Paketi web dizajna, logotipa i štampe | Kdizajn"
   description="Pregled paketa Kdizajn: osnovni, poslovni, napredni i kompleksni sajtovi, sa domenom, hostingom, SEO-om, logotipom i štampom kao dodatne opcije."
 >
-  <PageHero
-    eyebrow="Cenovnik"
-    title="Paketi koji imaju"
-    accent="smisla"
-    lead="Cene su orijentacione i formiraju se prema obimu. Nakon razgovora dobijate tačnu ponudu sa fiksnim iznosom, bez skrivenih troškova."
-  />
-
-  <section class="section" aria-labelledby="paketi">
-    <div class="container">
-      <h2 id="paketi">Izaberite paket</h2>
-      <p class="lead section-intro">
-        Svi paketi uključuju domen, hosting i SEO podešavanje. Logo dizajn i
-        priprema za štampu dostupni kao zasebne ili dodatne opcije.
-      </p>
-
-      <div class="package-grid">
-        <!-- Paket 1 — Osnovni -->
-        <article class="package" data-reveal data-reveal-delay="0.05">
-          <h3 class="package-title">Paket 1 — Osnovni</h3>
-          <p class="package-price">Od <span class="package-amount">~100 €</span></p>
-          <p class="package-desc">
-            Najjednostavniji i najpovoljniji paket za one-page sajt sa
-            uključenim domenom, hostingom i osnovnim SEO podešavanjem.
-          </p>
-          <ul class="package-features">
-            <li class="package-feature package-feature-one-time">
-              One-page sajt (Hero, O nama, Kontakt)
-            </li>
-            <li class="package-feature package-feature-one-time">
-              Domen .rs ili .com (prva godina)
-            </li>
-            <li class="package-feature package-feature-one-time">
-              SSL sertifikat + Cloudflare hosting (12 meseci)
-            </li>
-            <li class="package-feature package-feature-one-time">
-              Osnovno SEO podešavanje (meta, sitemap, robots.txt)
-            </li>
-            <li class="package-feature package-feature-one-time">
-              Google Search Console podešavanje
-            </li>
-          </ul>
-          <p class="package-note">Jedan put — uključeno u cenu paketa</p>
-          <a class="btn btn-ghost" href="/kontakt">Pošalji upit</a>
-        </article>
-
-        <!-- Paket 2 — Poslovni -->
-        <article class="package package-featured" data-reveal data-reveal-delay="0.1">
-          <span class="package-badge">Najčešći izbor</span>
-          <h3 class="package-title">Paket 2 — Poslovni</h3>
-          <p class="package-price">Od <span class="package-amount">150 €</span></p>
-          <p class="package-desc">
-            Prošireni poslovni sajt sa više stranica, boljom SEO
-            strukturom, domenom/hostingom i osnovnim održavanjem.
-          </p>
-          <ul class="package-features">
-            <li class="package-feature package-feature-one-time">Sve iz Paketa 1</li>
-            <li class="package-feature package-feature-one-time">
-              Prošireni sajt: 5+ stranica (Početna, O nama, Usluge, Blog, Kontakt)
-            </li>
-            <li class="package-feature package-feature-one-time">
-              Bolja SEO struktura i ključne reči po stranicama
-            </li>
-            <li class="package-feature package-feature-one-time">
-              Responzivan dizajn za sve uređaje
-            </li>
-            <li class="package-feature package-feature-renewal">
-              Domen .rs/.com + SSL + hosting 12 meseci
-            </li>
-            <li class="package-feature package-feature-renewal">
-              Osnovno održavanje (mesečno) — ažuriranja i backup
-            </li>
-          </ul>
-          <p class="package-note">Godišnje — obavezno da sajt ostaje aktivan</p>
-          <a class="btn btn-primary" href="/kontakt">Započni projekat</a>
-        </article>
-
-        <!-- Paket 3 — Napredni -->
-        <article class="package" data-reveal data-reveal-delay="0.15">
-          <h3 class="package-title">Paket 3 — Napredni</h3>
-          <p class="package-price">Od <span class="package-amount">300 €</span></p>
-          <p class="package-desc">
-            Napredniji sajt / katalog sa više sekcija, jačim SEO-om, kontakt
-            formama, mapama, SSL-om i redovnim održavanjem.
-          </p>
-          <ul class="package-features">
-            <li class="package-feature package-feature-one-time">Sve iz Paketa 2</li>
-            <li class="package-feature package-feature-one-time">
-              Više sekcija i katalog proizvoda / usluga
-            </li>
-            <li class="package-feature package-feature-one-time">
-              Jači SEO: detaljna analiza ključnih reči, shema, optimizacija brzine
-            </li>
-            <li class="package-feature package-feature-one-time">
-              Kontakt forme i interaktivne mape
-            </li>
-            <li class="package-feature package-feature-one-time">
-              SSL sertifikat (napredna podešavanja)
-            </li>
-            <li class="package-feature package-feature-renewal">
-              Redovno održavanje (mesečno) — ažuriranja, sigurnosne provere, backup
-            </li>
-          </ul>
-          <p class="package-note">Godišnje — održavanje i podrška uključena</p>
-          <a class="btn btn-ghost" href="/kontakt">Pošalji upit</a>
-        </article>
-
-        <!-- Paket 4 — Kompleksni -->
-        <article class="package package-featured" data-reveal data-reveal-delay="0.2">
-          <span class="package-badge">Najbolji za porast</span>
-          <h3 class="package-title">Paket 4 — Kompleksni</h3>
-          <p class="package-price">Od <span class="package-amount">500 €</span></p>
-          <p class="package-desc">
-            Kompleksni sajtovi sa više stranica, web-šopovi i prilagođena
-            rešenja sa svim dodacima: SSL, napredni SEO, interaktivne mape,
-            napredne forme, live chat, brzina/keširanje, backup i održavanje.
-          </p>
-          <ul class="package-features">
-            <li class="package-feature package-feature-one-time">Sve iz Paketa 3</li>
-            <li class="package-feature package-feature-one-time">
-              Web-šop: katalog, korpa, plaćanje
-            </li>
-            <li class="package-feature package-feature-one-time">
-              Prilagođena rešenja i integracije
-            </li>
-            <li class="package-feature package-feature-one-time">
-              Napredni SEO: tehnički audit, link building, mesečni izveštaji
-            </li>
-            <li class="package-feature package-feature-one-time">
-              Live chat i napredne kontakt forme
-            </li>
-            <li class="package-feature package-feature-one-time">
-              Brzina i keširanje (CDN, optimizacija slika)
-            </li>
-            <li class="package-feature package-feature-one-time">
-              Analitika i sigurnosna zaštita (WAF, monitoring)
-            </li>
-            <li class="package-feature package-feature-renewal">
-              Backup i održavanje — redovno i prioritetno
-            </li>
-          </ul>
-          <p class="package-note">Po dogovoru — cena zavisi od obima i kompleksnosti</p>
-          <a class="btn btn-primary" href="/kontakt">Započni projekat</a>
-        </article>
-      </div>
-
-      <div class="package-addons" data-reveal data-reveal-delay="0.25">
-        <h3>Dodatne opcije</h3>
-        <p class="lead">Povežite paket sa logotipom ili štampom za kompletan brend.</p>
-        <div class="addons-grid">
-          <div class="addon">
-            <h4>Logo dizajn</h4>
-            <p>
-              Znak koji ostaje čitljiv na vizit karti, sajtu i ikoni aplikacije
-              — sa varijantama i vektorskim fajlovima.
-            </p>
-            <span class="addon-price">Od 80 €</span>
-          </div>
-          <div class="addon">
-            <h4>Priprema za štampu</h4>
-            <p>
-              Vizit karte, brošure, etikete i ambalaža — pripremljeni za štampu
-              bez iznenađenja.
-            </p>
-            <span class="addon-price">Od 60 €</span>
-          </div>
-          <div class="addon">
-            <h4>Brending paket</h4>
-            <p>
-              Logo + vizit karte + osnovni brand guide (boje, tipografija,
-              pravila).
-            </p>
-            <span class="addon-price">Od 160 €</span>
-          </div>
-          <div class="addon">
-            <h4>SEO paket</h4>
-            <p>
-              Tehnički i sadržajni SEO, 3 meseca optimizacije i praćenja.
-            </p>
-            <span class="addon-price">Od 400 €</span>
-          </div>
-          <div class="addon">
-            <h4>Održavanje po mesecu</h4>
-            <p>
-              Ažuriranja, backup, bezbednost, izmene i sigurnosna zaštita.
-            </p>
-            <span class="addon-price">Od 120 € / mesec</span>
-          </div>
-        </div>
-      </div>
-
-      <p class="disclaimer muted" data-reveal>
-        Sve cene su u evrima (€), orijentativne, sa PDV-om koji je uključen
-        za pravna lica. Za preduzetnike PDV se ne naplaćuje. Konačna ponuda
-        zavisi od obima, rokova i materijala koje projekat zahteva. Nakon
-        razgovora dobijate tačnu cenu bez skrivenih troškova.
-      </p>
-    </div>
-  </section>
-
-  <CtaBand
-    eyebrow="Ponuda"
-    title="Trebate tačnu cenu za svoj projekat?"
-    text="Pošaljite kratak opis i rok — ponuda stiže u roku od dva radna dana sa fiksnim iznosom."
-  />
+  <div class="minimal-page-wrap">
+    <h1>Paketi koji imaju <span class="gradient-text">smisla</span></h1>
+  </div>
 </BaseLayout>
+
+<style>
+  .minimal-page-wrap {
+    min-height: calc(100vh - 160px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    text-align: center;
+  }
+  .minimal-page-wrap h1 {
+    font-size: clamp(2.2rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    margin: 0;
+  }
+</style>

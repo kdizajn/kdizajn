@@ -1,0 +1,11 @@
+---
+import "./ui.css";
+interface Props { title: string; text: string; href: string; action?: string }
+const { title, text, href, action = "Saznajte više" } = Astro.props;
+---
+<article class="k-card">
+  <div class="k-icon"><slot name="icon" /></div>
+  <h3>{title}</h3>
+  <p>{text}</p>
+  <a class="k-link" href={href} aria-label={`${action}: ${title}`}>{action}</a>
+</article>

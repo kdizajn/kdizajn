@@ -1,0 +1,5 @@
+---
+import "./ui2.css";
+interface Props { items: { title: string; text: string }[] }
+---
+<ol class="k-steps">{Astro.props.items.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>

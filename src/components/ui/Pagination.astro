@@ -1,0 +1,6 @@
+---
+import "./ui3.css";
+interface Props { total: number; current: number; base: string }
+const { total, current, base } = Astro.props;
+---
+<nav class="k-pages" aria-label="Stranice">{Array.from({ length: total }, (_, i) => i + 1).map((n) => <a href={n === 1 ? base : `${base}/${n}`} aria-current={n === current ? "page" : undefined}>{n}</a>)}</nav>

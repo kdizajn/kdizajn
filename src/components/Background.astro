@@ -1,0 +1,32 @@
+<div class="kd-bg" aria-hidden="true"></div>
+
+<style is:global>
+  html { background: #02060f; }
+  body { background: transparent !important; }
+  .kd-bg {
+    position: fixed; top: 0; left: 0; z-index: -1; pointer-events: none;
+    width: 100%; height: 130vh;
+    background:
+      linear-gradient(rgba(2,6,15,.35), rgba(2,6,15,.55)),
+      url("/bg-kd.webp") center / cover no-repeat;
+    will-change: transform;
+  }
+  .k-page, .k-hero, .kd-hero { background: transparent !important; }
+</style>
+
+<script>
+  const bg = document.querySelector<HTMLElement>(".kd-bg");
+  if (bg && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let ceka = false;
+    const pomeri = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const deo = max > 0 ? scrollY / max : 0;
+      bg.style.transform = `translate3d(0, ${-deo * (bg.offsetHeight - innerHeight)}px, 0)`;
+      ceka = false;
+    };
+    const zakazi = () => { if (!ceka) { ceka = true; requestAnimationFrame(pomeri); } };
+    addEventListener("scroll", zakazi, { passive: true });
+    addEventListener("resize", zakazi);
+    pomeri();
+  }
+</script>

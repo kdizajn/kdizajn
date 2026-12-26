@@ -1,0 +1,13 @@
+---
+import "./ui.css";
+import Button from "./Button.astro";
+interface Props { name: string; price: string; features: string[]; badge?: string }
+const { name, price, features, badge } = Astro.props;
+---
+<article class="k-card">
+  {badge && <span class="k-badge">{badge}</span>}
+  <h3>{name}</h3>
+  <div class="k-price">{price}</div>
+  <ul class="k-list">{features.map((f) => <li>{f}</li>)}</ul>
+  <Button href="/kontakt" variant={badge ? "primary" : "outline"}>Pošaljite upit</Button>
+</article>

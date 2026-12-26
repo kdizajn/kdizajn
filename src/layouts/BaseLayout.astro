@@ -1,4 +1,5 @@
 ---
+import Background from "../components/Background.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { site } from "../data/site";
@@ -27,7 +28,7 @@ const {
   keywords = site.seo.keywords,
   image = site.seo.defaultOgImage,
   ogType = site.seo.defaultOgType,
-  noindex = false,
+  noindex = true,
   preloader = false,
 } = Astro.props;
 
@@ -74,8 +75,14 @@ const ogImage = new URL(image, Astro.site ?? Astro.url).href;
         try {
           var saved = localStorage.getItem("kdizajn-theme");
           if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+          var savedAccent = localStorage.getItem("kdizajn-accent");
+          if (savedAccent === "red" || savedAccent === "blue" || savedAccent === "green") {
+            root.setAttribute("data-accent-theme", savedAccent);
+          } else {
+            root.setAttribute("data-accent-theme", "blue");
+          }
         } catch (err) {
-          // localStorage ume da baci SecurityError — tema tada ostaje podrazumevana
+          root.setAttribute("data-accent-theme", "blue");
         }
         var themeMeta = document.querySelector('meta[data-theme-color]');
         if (themeMeta) {
@@ -129,6 +136,7 @@ const ogImage = new URL(image, Astro.site ?? Astro.url).href;
 
     <div class="cursor-ring" id="custom-cursor" aria-hidden="true"></div>
 
+    <Background />
     <Header />
 
     <main id="sadrzaj">

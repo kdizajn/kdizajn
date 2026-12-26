@@ -1,0 +1,13 @@
+---
+import "./ui.css";
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+interface Props { title: string; tag: string; image: ImageMetadata; href?: string }
+const { title, tag, image, href = "/portfolio" } = Astro.props;
+---
+<article class="k-card">
+  <Image src={image} width={640} alt={`Sajt: ${title}`} />
+  <span class="k-badge">{tag}</span>
+  <h3>{title}</h3>
+  <a class="k-link" href={href} aria-label={`Pogledajte rad: ${title}`}>Pogledajte rad</a>
+</article>

@@ -1,38 +1,9 @@
 ---
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import PageHero from "../components/PageHero.astro";
-import CtaBand from "../components/CtaBand.astro";
-import { services, seoFor } from "../data/site";
+import { seoFor } from "../data/site";
 
 const seo = seoFor("/usluge");
-
-const addons = [
-  {
-    title: "Logo dizajn",
-    text: "Znak, varijante i pravila koji drže brend istim na svakom formatu.",
-    href: "/usluge/logo-dizajn",
-    price: "Od 80 €",
-  },
-  {
-    title: "Priprema za štampu",
-    text: "CMYK, bleed, rez i proof pre nego što mašina krene.",
-    href: "/usluge/print",
-    price: "Od 60 €",
-  },
-  {
-    title: "Brending paket",
-    text: "Logo + vizit karte + osnovni vodič kroz boje i tipografiju.",
-    href: "/cenovnik",
-    price: "Od 160 €",
-  },
-  {
-    title: "Održavanje",
-    text: "Ažuriranja, backup, sigurnosne provere i sitne izmene.",
-    href: "/usluge/seo-domeni-hosting",
-    price: "Od 120 € / mesec",
-  },
-];
 ---
 
 <BaseLayout
@@ -40,90 +11,23 @@ const addons = [
   description={seo.description}
   keywords={seo.keywords}
 >
-  <PageHero
-    eyebrow="Usluge"
-    title="Sveobuhvatne usluge"
-    accent="za vaš brend i sajt"
-    lead="Sedam oblasti koje se drže zajedno: web, logo, priprema za štampu, štampa, SEO, domeni i hosting, mreže. Jedan tim vodi projekat od skice do objave."
-  />
-
-  <section class="section" aria-labelledby="usluge-lista">
-    <div class="container">
-      <header class="section-head">
-        <p class="eyebrow" data-reveal>Spektar usluga</p>
-        <h2 id="usluge-lista" data-reveal data-reveal-delay="0.05">
-          Odaberi oblast, ostalo se nadovezuje
-        </h2>
-      </header>
-
-      <div class="grid grid-2">
-        {
-          services.map((service, index) => (
-            <article class="card service" data-reveal data-reveal-delay={0.03 * index}>
-              {service.image ? (
-                <div class="media">
-                  <Image
-                    src={service.image}
-                    alt={service.imageAlt ?? ""}
-                    widths={[360, 540, 760]}
-                    sizes="(max-width: 720px) 92vw, (max-width: 1100px) 45vw, 540px"
-                    loading="lazy"
-                  />
-                </div>
-              ) : (
-                <div class="media media-fallback" aria-hidden="true">
-                  <span>{service.tag}</span>
-                </div>
-              )}
-              <p class="card-tag">{service.tag} // Usluga</p>
-              <h2>{service.title}</h2>
-              <p class="desc">{service.description}</p>
-              <a class="link-arrow" href={service.href}>
-                Detaljnije <span aria-hidden="true">↗</span>
-              </a>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="dodaci-naslov">
-    <div class="container">
-      <header class="section-head">
-        <p class="eyebrow" data-reveal>Dodatne opcije</p>
-        <h2 id="dodaci-naslov" data-reveal data-reveal-delay="0.05">
-          Poveži paket sa onim što brendu treba
-        </h2>
-        <p class="lead" data-reveal data-reveal-delay="0.1">
-          Logo, priprema za štampu i održavanje mogu da idu uz svaki paket ili kao
-          samostalna usluga. Cene paketa su na strani cenovnika.
-        </p>
-      </header>
-
-      <div class="addons-grid">
-        {
-          addons.map((addon) => (
-            <a class="addon" href={addon.href}>
-              <h4>{addon.title}</h4>
-              <p>{addon.text}</p>
-              <span class="addon-price">{addon.price}</span>
-            </a>
-          ))
-        }
-      </div>
-
-      <p class="more">
-        <a class="link-arrow" href="/cenovnik">
-          Pogledaj sve pakete <span aria-hidden="true">↗</span>
-        </a>
-      </p>
-    </div>
-  </section>
-
-  <CtaBand
-    eyebrow="Saradnja"
-    title="Niste sigurni šta vam treba?"
-    text="Opišite situaciju — predložićemo najkraći put do cilja, čak i ako to nije ono što ste očekivali."
-  />
+  <div class="minimal-page-wrap">
+    <h1>Sveobuhvatne usluge <span class="gradient-text">za vaš brend i sajt</span></h1>
+  </div>
 </BaseLayout>
+
+<style>
+  .minimal-page-wrap {
+    min-height: calc(100vh - 160px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    text-align: center;
+  }
+  .minimal-page-wrap h1 {
+    font-size: clamp(2.2rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    margin: 0;
+  }
+</style>

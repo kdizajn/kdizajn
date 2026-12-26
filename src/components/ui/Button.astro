@@ -1,0 +1,7 @@
+---
+import "./ui.css";
+interface Props { href?: string; variant?: "primary" | "secondary" | "outline"; disabled?: boolean }
+const { href, variant = "primary", disabled = false } = Astro.props;
+const Tag = href ? "a" : "button";
+---
+<Tag class={`k-btn k-btn--${variant}`} href={disabled ? undefined : href} type={href ? undefined : "button"} disabled={!href && disabled} aria-disabled={disabled ? "true" : undefined}><slot /></Tag>

@@ -1,0 +1,5 @@
+---
+import "./ui.css";
+interface Props { warn?: boolean }
+---
+<aside class:list={["k-panel", { "k-panel--warn": Astro.props.warn }]}><slot /></aside>

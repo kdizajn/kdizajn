@@ -1,0 +1,13 @@
+@import "./ui.css";
+.k-marker { display: inline-flex; align-items: center; gap: .6rem; font-weight: 800; font-size: .85rem; color: var(--k-a); }
+.k-marker::before { content: ""; width: 28px; height: 2px; background: var(--k-a); box-shadow: 0 0 10px var(--k-a); }
+.k-project { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; align-items: center; }
+.k-project > div { display: flex; flex-direction: column; gap: .7rem; }
+.k-benefit { flex-direction: row; align-items: flex-start; gap: 1rem; }
+.k-benefit .k-num { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--k-a); color: var(--k-a); font-size: 1.3rem; box-shadow: 0 0 16px -4px var(--k-a); }
+.k-stat { text-align: center; }
+.k-stat strong { font-size: 2.6rem; font-weight: 800; color: var(--k-a); text-shadow: 0 0 18px color-mix(in srgb, var(--k-a) 60%, transparent); }
+.k-frame { position: relative; padding: 1.75rem; }
+.k-frame::before, .k-frame::after { content: ""; position: absolute; width: 36px; height: 36px; border: 2px solid var(--k-a); filter: drop-shadow(0 0 6px var(--k-a)); pointer-events: none; }
+.k-frame::before { top: 0; left: 0; border-width: 2px 0 0 2px; border-top-left-radius: 12px; }
+.k-frame::after { bottom: 0; right: 0; border-width: 0 2px 2px 0; border-bottom-right-radius: 12px; }

@@ -1,0 +1,33 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Heading from "../components/ui/Heading.astro";
+import Breadcrumb from "../components/ui/Breadcrumb.astro";
+import Steps from "../components/ui/Steps.astro";
+import Faq from "../components/ui/Faq.astro";
+import LogoStrip from "../components/ui/LogoStrip.astro";
+import ContactPanel from "../components/ui/ContactPanel.astro";
+import CtaPanel from "../components/ui/CtaPanel.astro";
+import ToTop from "../components/ui/ToTop.astro";
+---
+<BaseLayout title="Biblioteka elemenata 2" noindex={true}>
+  <div class="k k-page">
+    <Breadcrumb items={[{ label: "Početna", href: "/" }, { label: "Biblioteka", href: "/biblioteka" }, { label: "Drugi deo" }]} />
+    <Heading title="Kako" accent="radimo" />
+    <Steps items={[
+      { title: "Analiza", text: "Brend, ciljevi i tehnički zahtevi." },
+      { title: "Dizajn", text: "Logo, izgled i tipografija." },
+      { title: "Izrada", text: "Sajt i priprema za štampu." },
+      { title: "Isporuka", text: "Domen, hosting i održavanje." },
+    ]} />
+    <Heading title="Česta" accent="pitanja" />
+    <Faq items={[
+      { q: "Koliko traje izrada sajta?", a: "Prezentacija 2–3 nedelje, veći sajt 3–5." },
+      { q: "Mogu li sam da menjam tekstove?", a: "Da, uz uputstvo ili jednostavan editor." },
+    ]} />
+    <Heading title="Naši" accent="logotipi" />
+    <LogoStrip />
+    <div class="k-grid"><ContactPanel phones={["022/555-094", "063/7392-466"]} email="info@kdizajn.top" /></div>
+    <CtaPanel title="Imate ideju?" text="Napišite šta pravite, za koga i do kada." />
+  </div>
+  <ToTop />
+</BaseLayout>

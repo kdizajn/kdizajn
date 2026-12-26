@@ -1,0 +1,10 @@
+---
+import "./ui2.css";
+interface Props { phones: string[]; email: string }
+const { phones, email } = Astro.props;
+---
+<address class="k-card k-contact" style="font-style: normal">
+  <h3>Kontakt</h3>
+  {phones.map((p) => <a href={`tel:${p.replace(/[^0-9+]/g, "")}`}>{p}</a>)}
+  <a href={`mailto:${email}`}>{email}</a>
+</address>

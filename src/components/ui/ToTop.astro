@@ -1,0 +1,11 @@
+---
+import "./ui2.css";
+---
+<button type="button" class="k k-top" aria-label="Nazad na vrh" hidden>↑</button>
+<script>
+  const b = document.querySelector<HTMLButtonElement>(".k-top");
+  if (b) {
+    addEventListener("scroll", () => (b.hidden = scrollY < 400), { passive: true });
+    b.addEventListener("click", () => scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+  }
+</script>

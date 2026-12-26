@@ -7,15 +7,15 @@ import logo from "../assets/images/kdizajn-logo-zvanicni.png";
 const path = Astro.url.pathname;
 const isActive = (h: string) => (h === "/" ? path === "/" : path.startsWith(h));
 const main = [
-  { icon: "desktop", label: "Web dizajn", href: "/usluge/web-dizajn", c: "#1d8bff" },
-  { icon: "pen-nib", label: "Logo dizajn", href: "/usluge/logo-dizajn", c: "#ff2d3d" },
-  { icon: "print", label: "Priprema za štampu", href: "/usluge/print", c: "#22d65f" },
+  { icon: "/icons/web.webp", label: "Web dizajn", href: "/usluge/web-dizajn", c: "#1d8bff" },
+  { icon: "/icons/logo.webp", label: "Logo dizajn", href: "/usluge/logo-dizajn", c: "#ff2d3d" },
+  { icon: "/icons/stampa.webp", label: "Priprema za štampu", href: "/usluge/print", c: "#22d65f" },
 ];
 const links = [
-  { icon: "globe", label: "Hosting" },
-  { icon: "server", label: "Domeni" },
-  { icon: "magnifying-glass", label: "SEO optimizacija" },
-  { icon: "gear", label: "Održavanje sajtova" },
+  { icon: "/icons/hosting.webp", label: "Hosting" },
+  { icon: "/icons/domeni.webp", label: "Domeni" },
+  { icon: "/icons/seo-optimizacija.webp", label: "SEO optimizacija" },
+  { icon: "/icons/odrzavanje-sajtova.webp", label: "Održavanje sajtova" },
 ];
 const ico = (n: string) => (icons as any)[n];
 ---
@@ -25,24 +25,52 @@ const ico = (n: string) => (icons as any)[n];
       <Image src={logo} alt="" width={160} height={160} class="kd-logo" />
       <span>
         <span class="kd-name">kDizajn<span class="brand-dots" aria-hidden="true"><span class="rgb-dot rgb-dot-r"></span><span class="rgb-dot rgb-dot-g"></span><span class="rgb-dot rgb-dot-b"></span></span></span>
-        <span class="kd-sub">Web • Grafički dizajn • Štampa</span>
+        <span class="kd-sub">Web • Logo • Štampa</span>
       </span>
     </a>
     <nav class="kd-main" aria-label="Glavne usluge">
       {main.map((m) => (
         <a href={m.href} style={`--c:${m.c}`}>
-          <svg viewBox={ico(m.icon).vb} aria-hidden="true"><path d={ico(m.icon).d} /></svg>
+          <img src={m.icon} alt="" width="38" height="38" />
           {m.label}
         </a>
       ))}
     </nav>
     <ul class="kd-links">
       {links.map((l) => (
-        <li><a href="/usluge/seo-domeni-hosting"><svg viewBox={ico(l.icon).vb} aria-hidden="true"><path d={ico(l.icon).d} /></svg>{l.label}</a></li>
+        <li><a href="/usluge/seo-domeni-hosting"><img src={l.icon} alt="" width="15" height="15" />{l.label}</a></li>
       ))}
     </ul>
   </div>
-  <nav class="kd-nav" aria-label="Glavna navigacija">
-    {nav.map((n) => <a href={n.href} aria-current={isActive(n.href) ? "page" : undefined}>{n.label}</a>)}
-  </nav>
+  <div class="kd-nav-row">
+    <nav class="kd-nav" aria-label="Glavna navigacija">
+      {nav.map((n) => <a href={n.href} aria-current={isActive(n.href) ? "page" : undefined}>{n.label}</a>)}
+    </nav>
+    <div class="kd-theme-controls" aria-label="Izbor akcentne teme">
+      <button class="rgb-control-btn rgb-btn-red" data-accent-select="red" title="Crvena tema" aria-label="Crvena tema"></button>
+      <button class="rgb-control-btn rgb-btn-blue" data-accent-select="blue" title="Plava tema" aria-label="Plava tema"></button>
+      <button class="rgb-control-btn rgb-btn-green" data-accent-select="green" title="Zelena tema" aria-label="Zelena tema"></button>
+    </div>
+  </div>
 </header>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const root = document.documentElement;
+    const buttons = document.querySelectorAll("[data-accent-select]");
+    const currentAccent = root.getAttribute("data-accent-theme") || "blue";
+    buttons.forEach(btn => {
+      if (btn.getAttribute("data-accent-select") === currentAccent) {
+        btn.classList.add("is-active");
+      }
+      btn.addEventListener("click", () => {
+        const theme = btn.getAttribute("data-accent-select");
+        if (theme) {
+          root.setAttribute("data-accent-theme", theme);
+          try { localStorage.setItem("kdizajn-accent", theme); } catch (e) {}
+          buttons.forEach(b => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+        }
+      });
+    });
+  });
+</script>

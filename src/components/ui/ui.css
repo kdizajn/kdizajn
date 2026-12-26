@@ -1,0 +1,104 @@
+/* kDizajn biblioteka. Boja teme dolazi iz --accent (menja je zaglavlje). */
+.k { --k-a: var(--accent, #00b8ff); --k-line: rgba(150,185,255,.18); --k-soft: #b9c5d8; color: #f4f7fc; }
+.k-page { background: #040914; padding: 3rem max(1.25rem, (100% - 1200px) / 2); display: grid; gap: 2.5rem; }
+.k-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.k-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+
+.k-title { margin: 0; line-height: 1.15; text-transform: none; font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.4rem);
+  background: linear-gradient(180deg, #fff 45%, #9fb0c8); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 0 rgba(0,0,0,.6)); }
+h1.k-title { font-size: clamp(2.2rem, 5vw, 3.8rem); }
+.k-title em { font-style: normal; -webkit-text-fill-color: var(--k-a); }
+.k-lead { margin: .6rem 0 0; max-width: 60ch; color: var(--k-soft); }
+
+.k-btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: .7rem; padding: .75rem 1.6rem; border-radius: 99px; cursor: pointer;
+  font-weight: 700; font-size: .9rem; color: #fff; border: 1px solid color-mix(in srgb, var(--k-a) 75%, transparent);
+  background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.03) 50%, rgba(255,255,255,.07));
+  -webkit-backdrop-filter: blur(10px) saturate(140%); backdrop-filter: blur(10px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 -8px 14px -10px var(--k-a), 0 8px 18px -10px #000; transition: box-shadow .25s, transform .25s; }
+.k-btn::after { content: "\203A"; font-size: 1.3em; line-height: .8; }
+.k-btn--primary { background: linear-gradient(180deg, rgba(255,255,255,.28), color-mix(in srgb, var(--k-a) 34%, transparent) 48%, color-mix(in srgb, var(--k-a) 16%, transparent));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 0 16px -4px var(--k-a), 0 0 18px -5px var(--k-a); }
+.k-btn--secondary { border-color: rgba(255,255,255,.35); }
+.k-btn:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 0 18px -4px var(--k-a), 0 0 24px -4px var(--k-a); }
+.k-btn:active { transform: translateY(1px); }
+.k-btn[aria-disabled="true"], .k-btn:disabled { opacity: .4; pointer-events: none; }
+.k-link { color: var(--k-a); font-weight: 600; font-size: .9rem; }
+.k-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.k-card { position: relative; display: flex; flex-direction: column; gap: .7rem; padding: 1.5rem; border: 1px solid var(--k-line); border-radius: 14px;
+  background: linear-gradient(160deg, #101c31, #060c18 65%); box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 18px 30px -22px #000; transition: border-color .25s, transform .25s; }
+.k-card:hover { border-color: var(--k-a); transform: translateY(-3px); }
+.k-card::before { content: ""; position: absolute; inset: -1px 18% auto; height: 2px; background: linear-gradient(90deg, transparent, var(--k-a), transparent); }
+.k-card h3 { margin: 0; font-size: 1.1rem; text-transform: none; }
+.k-card p { margin: 0; color: var(--k-soft); font-size: .88rem; }
+.k-card .k-link { margin-top: auto; }
+.k-icon svg { width: 40px; height: 40px; fill: var(--k-a); filter: drop-shadow(0 0 8px var(--k-a)); }
+.k-card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; border-radius: 8px; }
+.k-price { font-size: 2rem; font-weight: 700; }
+.k-list { margin: 0; padding: 0; list-style: none; font-size: .86rem; color: var(--k-soft); }
+.k-list li { padding: .35rem 0; border-bottom: 1px solid var(--k-line); }
+.k-list li::before { content: "✓"; color: var(--k-a); margin-right: .6rem; }
+.k-badge { align-self: flex-start; padding: .15rem .7rem; border: 1px solid var(--k-a); border-radius: 99px; color: var(--k-a); font-size: .75rem; font-weight: 600; }
+
+.k-panel { padding: 1rem 1.25rem; border: 1px solid var(--k-line); border-left: 3px solid var(--k-a); border-radius: 8px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--k-a) 12%, #060c18), #060c18); }
+.k-panel--warn { --k-a: #ffb020; }
+
+.k-line { position: relative; height: 1px; overflow: hidden; background: linear-gradient(90deg, transparent, var(--k-a), transparent); }
+.k-line::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 18%; background: linear-gradient(90deg, transparent, #fff, transparent); animation: k-shine 6s linear infinite; }
+.k-vline { align-self: stretch; width: 1px; min-height: 40px; background: linear-gradient(transparent, var(--k-a), transparent); }
+@keyframes k-shine { from { transform: translateX(-100%); } 60%, to { transform: translateX(600%); } }
+.k a:focus-visible, .k button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .k-line::after { animation: none; display: none; } .k * { transition: none; } }
+@font-face { font-family: "K Manrope"; src: url("/fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0000-00FF,U+2013-2026,U+20AC; }
+@font-face { font-family: "K Manrope"; src: url("/fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0100-024F,U+1E00-1EFF; }
+@font-face { font-family: "K Inter"; src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0000-00FF,U+2013-2026,U+20AC; }
+@font-face { font-family: "K Inter"; src: url("/fonts/inter-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0100-024F,U+1E00-1EFF; }
+@font-face { font-family: "K Manrope"; src: url("/fonts/manrope-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0000-00FF,U+2013-2026,U+20AC; }
+@font-face { font-family: "K Manrope"; src: url("/fonts/manrope-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0100-024F,U+1E00-1EFF; }
+@font-face { font-family: "K Montserrat"; src: url("/fonts/montserrat-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0000-00FF,U+2013-2026,U+20AC; }
+@font-face { font-family: "K Montserrat"; src: url("/fonts/montserrat-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0100-024F,U+1E00-1EFF; }
+/* Proba fonta: važi za stranice sa bibliotekom, uključujući zaglavlje. */
+body:has(.k), body:has(.k) header * { font-family: var(--k-font, "K Manrope"), system-ui, sans-serif !important; }
+.k-hero { padding: clamp(2rem, 6vw, 5rem) clamp(1.25rem, 4vw, 3rem); border: 1px solid var(--k-line); border-radius: 16px; background: url("/bg-kd.webp") center / cover; }
+.k-hero .k-title { max-width: 16ch; font-weight: 800; }
+.k-hero .k-title em { display: block; }
+.k-hero .k-row { margin-top: 1.6rem; }
+/* Prolazni bljesak kao u zaglavlju: 8 s, prolaz u prvoj polovini, pa pauza. */
+.k-line::after { display: none; }
+.k-line, .k-card::before, .k-hero::after {
+  background:
+    linear-gradient(90deg, transparent, #fff, var(--k-a), transparent) -100vw 0 / 50% 100% no-repeat,
+    linear-gradient(90deg, transparent, var(--k-a), transparent);
+  animation: k-flash 8s ease-in-out infinite;
+}
+.k-card::before { height: 2px; inset-inline: 14px; }
+.k-grid > :nth-child(2)::before { animation-delay: 1.5s; }
+.k-grid > :nth-child(3)::before { animation-delay: 3s; }
+.k-hero { position: relative; }
+.k-hero::after { content: ""; position: absolute; inset: auto 16px -1px; height: 2px; animation-delay: 4s; }
+.k-vline { background:
+    linear-gradient(180deg, transparent, #fff, var(--k-a), transparent) 0 -100vh / 100% 50% no-repeat,
+    linear-gradient(transparent, var(--k-a), transparent);
+  animation: k-flash-v 6s ease-in-out infinite; }
+@keyframes k-flash { 0% { background-position: -200% 0, 0 0; } 50%, 100% { background-position: 300% 0, 0 0; } }
+@keyframes k-flash-v { 0% { background-position: 0 -200%, 0 0; } 50%, 100% { background-position: 0 300%, 0 0; } }
+@media (prefers-reduced-motion: reduce) { .k-line, .k-vline, .k-card::before, .k-hero::after { animation: none; } }
+/* Življe boje: više akcenta u dugmadima, okvirima i karticama. */
+.k-btn { border-color: var(--k-a);
+  background: linear-gradient(180deg, rgba(255,255,255,.22), color-mix(in srgb, var(--k-a) 28%, transparent) 50%, color-mix(in srgb, var(--k-a) 45%, transparent));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 0 16px -4px var(--k-a); }
+.k-btn--primary { background: linear-gradient(180deg, color-mix(in srgb, var(--k-a) 60%, #fff), var(--k-a) 48%, color-mix(in srgb, var(--k-a) 78%, #000) 52%, var(--k-a));
+  text-shadow: 0 1px 3px rgba(0,0,0,.75); box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 0 26px -2px var(--k-a); }
+.k-btn--secondary { border-color: rgba(255,255,255,.55); background: linear-gradient(180deg, rgba(255,255,255,.24), rgba(255,255,255,.04) 50%, rgba(255,255,255,.12)); }
+.k-btn:hover { filter: brightness(1.18) saturate(1.2); box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 0 30px -2px var(--k-a); }
+.k-title em { filter: saturate(1.3) drop-shadow(0 0 14px color-mix(in srgb, var(--k-a) 60%, transparent)); }
+.k-card { border-color: color-mix(in srgb, var(--k-a) 45%, transparent);
+  background: radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, var(--k-a) 26%, transparent), transparent 70%), linear-gradient(160deg, #13233f, #07101f 70%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 0 22px -12px var(--k-a); }
+.k-card:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 0 34px -8px var(--k-a); }
+.k-icon svg { filter: drop-shadow(0 0 6px var(--k-a)) drop-shadow(0 0 16px var(--k-a)); }
+.k-panel { border-color: color-mix(in srgb, var(--k-a) 55%, transparent); border-left-width: 4px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--k-a) 30%, #060c18), #081120 80%); }
+.k-hero { border-color: color-mix(in srgb, var(--k-a) 55%, transparent); box-shadow: 0 0 40px -18px var(--k-a); }

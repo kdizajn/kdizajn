@@ -1,115 +1,9 @@
 ---
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import PageHero from "../components/PageHero.astro";
-import CtaBand from "../components/CtaBand.astro";
 import { seoFor } from "../data/site";
 
-import logoBella from "../assets/images/portfolio-bella.png";
-import logoGeniusLoci from "../assets/images/portfolio-genius-loci.png";
-import logoGradiz from "../assets/images/portfolio-gradiz.png";
-import logoMegVaralice from "../assets/images/portfolio-meg-varalice.png";
-import logoMetaloproizvod from "../assets/images/portfolio-metaloproizvod.png";
-import logoKrtolica from "../assets/images/portfolio-krtolica.png";
-import logoOfbatoni from "../assets/images/portfolio-ofbatoni.png";
-import logoPcelica from "../assets/images/portfolio-pcelica-rosica.png";
-import logoGrafoTrade from "../assets/images/portfolio-grafo-trade.png";
-import logoMajkic from "../assets/images/portfolio-majkic.png";
-import logoSuncica from "../assets/images/portfolio-suncica.png";
-import logoVantehnic from "../assets/images/portfolio-vantehnic.png";
-
 const seo = seoFor("/portfolio");
-
-const cases = [
-  {
-    index: "01",
-    client: "Frizerski salon Bella",
-    field: "Frizerski salon",
-    year: "2024",
-    tag: "Identitet + štampa",
-    title: "Znak koji radi i na 16 milimetara",
-    desc: "Salon je imao ime, ali ne i znak koji se prepoznaje. Napravili smo logotip sa varijantama za svetlu i tamnu podlogu, vizit karte i cenovnik usluga u istom sistemu. Isti znak sada stoji na vratima, na kartici i u objavama.",
-    results: [
-      "Logotip sa četiri varijante i pravilima razmaka",
-      "Vizit karte pripremljene za digitalnu štampu",
-      "Cenovnik usluga u A5 formatu",
-    ],
-    meta: ["Logotip", "Vizit karte", "Cenovnik"],
-    visual: "logo",
-    logo: logoBella,
-    alt: "Logotip Frizerski salon Bella",
-  },
-  {
-    index: "02",
-    client: "Gradiz gradnja",
-    field: "Građevina",
-    year: "2024",
-    tag: "Identitet + web",
-    title: "Prezentacija koja vodi do poziva",
-    desc: "Za izvođača radova bilo je važno da se na prvi pogled vidi šta radi i gde radi. Sajt je složen kao jedna stranica sa jasnim uslugama, galerijom i kontakt formom, bez suvišnih sekcija koje niko ne čita.",
-    results: [
-      "One-page sajt sa uslugama i galerijom",
-      "Kontakt forma i Google Business profil",
-      "Osnovni SEO za lokalno pretraživanje",
-    ],
-    meta: ["Logotip", "One-page sajt", "Lokalni SEO"],
-    visual: "browser",
-    logo: logoGradiz,
-    alt: "Logotip Gradiz gradnja",
-    url: "gradiz.rs",
-  },
-  {
-    index: "03",
-    client: "Štamparija Grafo Trade",
-    field: "Štamparija",
-    year: "2023",
-    tag: "Prepress + štampa",
-    title: "Priprema koja ne pravi belu ivicu",
-    desc: "Logotip i memorandum morali su da izađu iz ofset mašine bez iznenađenja. Priprema je uključila CMYK profil, bleed, sigurnosne zone i kontrolni PDF pre predaje tiraža.",
-    results: [
-      "Logotip i memorandum u vektoru",
-      "Priprema za ofset sa CMYK profilom",
-      "Kontrolni PDF i provera reza",
-    ],
-    meta: ["Logotip", "Memorandum", "Prepress"],
-    visual: "logo",
-    logo: logoGrafoTrade,
-    alt: "Logotip Štamparija Grafo Trade",
-  },
-  {
-    index: "04",
-    client: "Pčelica Rosica",
-    field: "Pčelarstvo",
-    year: "2023",
-    tag: "Ambalaža + etikete",
-    title: "Etiketa koja se čita na polici",
-    desc: "Mali proizvođač meda tražio je etiketu koja se jasno vidi na polici, a može da se štampa u malom tiražu. Rešenje je jednostavan znak, jasna deklaracija i paleta koja se ponavlja kroz sve tegličice.",
-    results: [
-      "Etiketa za med sa deklaracijom",
-      "Priprema za digitalnu štampu",
-      "Varijante za različite gramaže",
-    ],
-    meta: ["Etiketa", "Ambalaža", "Deklaracija"],
-    visual: "swatch",
-    logo: logoPcelica,
-    alt: "Logotip Pčelica Rosica",
-  },
-];
-
-const archive = [
-  { name: "Frizerski salon Bella", field: "Frizerski salon", logo: logoBella },
-  { name: "Genius Loci Inđija", field: "Turizam i kultura", logo: logoGeniusLoci },
-  { name: "Gradiz gradnja", field: "Građevina", logo: logoGradiz },
-  { name: "Meg varalice Banovci", field: "Ribolov i oprema", logo: logoMegVaralice },
-  { name: "Metaloproizvod", field: "Metalna industrija", logo: logoMetaloproizvod },
-  { name: "Neda Krtolica Stojančić", field: "Stomatologija", logo: logoKrtolica },
-  { name: "Ofbatoni", field: "Odgajivačnica rotvajlera", logo: logoOfbatoni },
-  { name: "Pčelica Rosica Jastrebac", field: "Pčelarstvo", logo: logoPcelica },
-  { name: "Štamparija Grafo Trade", field: "Štamparija", logo: logoGrafoTrade },
-  { name: "Štamparija Majkić", field: "Štamparija", logo: logoMajkic },
-  { name: "Sunčica ručno pleteno", field: "Ručni rad", logo: logoSuncica },
-  { name: "Vantehnic", field: "Vodoinstalaterske usluge", logo: logoVantehnic },
-];
 ---
 
 <BaseLayout
@@ -117,158 +11,23 @@ const archive = [
   description={seo.description}
   keywords={seo.keywords}
 >
-  <PageHero
-    eyebrow="Portfolio // Arhiva"
-    title="Radovi koji drže"
-    accent="i na papiru i na ekranu"
-    lead="Izbor iz arhive studija: vizuelni identiteti, logotipi, priprema za štampu i web prezentacije za male firme, zanatlije i ordinacije."
-  />
-
-  <section class="stat-strip" aria-label="Arhiva u brojkama">
-    <div class="stat">
-      <span class="stat-value">12<em>.</em></span>
-      <span class="stat-label">Logotipa u arhivi</span>
-    </div>
-    <div class="stat">
-      <span class="stat-value">04<em>.</em></span>
-      <span class="stat-label">Detaljne studije</span>
-    </div>
-    <div class="stat">
-      <span class="stat-value">03<em>.</em></span>
-      <span class="stat-label">Štampana formata</span>
-    </div>
-    <div class="stat">
-      <span class="stat-value">02<em>.</em></span>
-      <span class="stat-label">Digitalna projekta</span>
-    </div>
-  </section>
-
-  <section aria-labelledby="studije-naslov">
-    <div class="container">
-      <div class="index-head">
-        <div class="index-label">
-          <span class="eyebrow">01 // Studije slučaja</span>
-          <p>Šta je urađeno, zašto je tako urađeno i šta je klijent dobio na kraju.</p>
-        </div>
-        <div class="index-title">
-          <h2 id="studije-naslov" class="monumental-title">Od skice do predaje.</h2>
-        </div>
-      </div>
-    </div>
-
-    <div class="case-list">
-      {
-        cases.map((item) => (
-          <article class="case">
-            <div class="case-copy">
-              <div class="case-top">
-                <span class="case-index">{item.index} // {item.client}</span>
-                <span class="case-tag">{item.tag}</span>
-              </div>
-              <h3 class="case-title">{item.title}</h3>
-              <p class="case-desc">{item.desc}</p>
-              <ul class="case-results">
-                {item.results.map((result) => <li>{result}</li>)}
-              </ul>
-              <div class="case-meta">
-                <span>{item.field} · {item.year}</span>
-                <span>{item.meta.join(" · ")}</span>
-              </div>
-            </div>
-
-            <div class="case-media">
-              {item.visual === "logo" && (
-                <div class="logo-board">
-                  <Image src={item.logo} alt={item.alt} width={129} height={70} loading="lazy" />
-                </div>
-              )}
-
-              {item.visual === "browser" && (
-                <div class="browser-frame">
-                  <div class="browser-bar" aria-hidden="true">
-                    <span class="browser-dot" />
-                    <span class="browser-dot" />
-                    <span class="browser-dot" />
-                    <span class="browser-url">{("url" in item && item.url) || "kdizajn.top"}</span>
-                  </div>
-                  <div class="browser-body">
-                    <Image class="browser-logo" src={item.logo} alt={item.alt} width={129} height={70} loading="lazy" />
-                    <div class="browser-lines" aria-hidden="true">
-                      <span />
-                      <span />
-                      <span />
-                    </div>
-                    <div class="browser-grid" aria-hidden="true">
-                      <span />
-                      <span />
-                      <span />
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {item.visual === "swatch" && (
-                <>
-                  <div class="logo-board">
-                    <Image src={item.logo} alt={item.alt} width={129} height={70} loading="lazy" />
-                  </div>
-                  <div class="swatches" aria-hidden="true">
-                    <span class="swatch swatch-r" />
-                    <span class="swatch swatch-g" />
-                    <span class="swatch swatch-b" />
-                    <span class="swatch swatch-ink" />
-                    <span class="swatch swatch-paper" />
-                  </div>
-                </>
-              )}
-            </div>
-          </article>
-        ))
-      }
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="arhiva-naslov">
-    <div class="container">
-      <header class="section-head">
-        <p class="eyebrow" data-reveal>02 // Klijenti</p>
-        <h2 id="arhiva-naslov" data-reveal data-reveal-delay="0.05">
-          Logotipi iz arhive
-        </h2>
-        <p class="lead" data-reveal data-reveal-delay="0.1">
-          Deo znakova rađenih za male firme, ordinacije i zanatlije. Neki su
-          ostali samo na logotipu, neki su prerasli u sajt, ambalažu ili ceo sistem.
-        </p>
-      </header>
-
-      <ul class="logo-archive" aria-label="Arhiva logotipa">
-        {
-          archive.map((client) => (
-            <li>
-              <Image
-                src={client.logo}
-                alt={`Logotip — ${client.name}`}
-                width={129}
-                height={70}
-                loading="lazy"
-              />
-              <span>{client.field}</span>
-            </li>
-          ))
-        }
-      </ul>
-
-      <p class="archive-note">
-        Prikazani su logotipi iz arhive studija — sami ili kao deo šireg
-        sistema: sajta, ambalaže ili pripreme za štampu. Detaljne studije
-        opisuju šta je urađeno i zašto, bez brojki koje se ne mogu proveriti.
-      </p>
-    </div>
-  </section>
-
-  <CtaBand
-    eyebrow="Sledeći projekat"
-    title="Vaš znak može biti sledeći ovde"
-    text="Pošaljite ime, delatnost i par primera koji vam se sviđaju — predlažemo pravac i obim pre nego što se krene u crtanje."
-  />
+  <div class="minimal-page-wrap">
+    <h1>Radovi koji <span class="gradient-text">govore</span></h1>
+  </div>
 </BaseLayout>
+
+<style>
+  .minimal-page-wrap {
+    min-height: calc(100vh - 160px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    text-align: center;
+  }
+  .minimal-page-wrap h1 {
+    font-size: clamp(2.2rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    margin: 0;
+  }
+</style>

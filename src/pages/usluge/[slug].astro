@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import ServiceDetail from "../../components/ServiceDetail.astro";
 import { servicePages, type ServicePageData } from "../../data/service-pages";
 import { seoFor } from "../../data/site";
 
@@ -24,5 +23,23 @@ const seo = seoFor(data.path);
   description={seo.description}
   keywords={seo.keywords}
 >
-  <ServiceDetail data={data} />
+  <div class="minimal-page-wrap">
+    <h1>{data.title} <span class="gradient-text">{data.accent}</span></h1>
+  </div>
 </BaseLayout>
+
+<style>
+  .minimal-page-wrap {
+    min-height: calc(100vh - 160px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    text-align: center;
+  }
+  .minimal-page-wrap h1 {
+    font-size: clamp(2.2rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    margin: 0;
+  }
+</style>

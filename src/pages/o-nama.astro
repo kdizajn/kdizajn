@@ -1,126 +1,28 @@
-﻿---
+---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import PageHero from "../components/PageHero.astro";
-import CtaBand from "../components/CtaBand.astro";
-import { site } from "../data/site";
-
-const values = [
-  {
-    title: "Bez šablona",
-    text: "Svaki sajt počinje od strukture i sadržaja, a ne od kupljene teme. Zato i liči na brend, a ne na sto drugih.",
-  },
-  {
-    title: "Bez magle",
-    text: "Cena, rok i obim su dogovoreni pre početka. Ako se nešto menja — kaže se odmah, ne na kraju.",
-  },
-  {
-    title: "Bez balasta",
-    text: "Sajtovi su statički i brzi, bez gomile dodataka koji se ne koriste. Manje koda znači manje kvarova.",
-  },
-];
-
-const stack = [
-  { name: "Astro", desc: "Savremeni static-first framework" },
-  { name: "TypeScript", desc: "Tipizovan kod, manje grešaka" },
-  { name: "GSAP", desc: "Animacije bez kompromisa" },
-  { name: "Cloudflare", desc: "Edge hosting, nula konfiguracije" },
-  { name: "Git + CI", desc: "Verzije, preview, deploy automatski" },
-];
 ---
 
 <BaseLayout
   title="O nama"
   description="Kdizajn je mali kreativni studio koji spaja dizajn, brending i izradu sajtova."
 >
-  <PageHero
-    eyebrow="O nama"
-    title="Mali studio,"
-    accent="velika pažnja"
-    lead="Kdizajn je studio koji radi ono što i piše na vratima: dizajn. Brending, interfejs, sajt i materijali koji izlaze iz njega — sve na jednom mestu."
-  />
-
-  <section class="section" aria-labelledby="prica">
-    <div class="container split">
-      <div class="stack" data-reveal>
-        <h2 id="prica">Zašto postojimo</h2>
-        <p>
-          Većina malih firmi prolazi kroz isti krug: logo od jednog izvođača,
-          sajt od drugog, štampa od trećeg. Rezultat je brend koji se ne drži —
-          svaki materijal izgleda kao da dolazi iz druge kuće.
-        </p>
-        <p>
-          Kdizajn radi suprotno: jedan tim vodi projekat od ideje do objave.
-          Isti ljudi crtaju logotip, slažu stranicu i predaju fajlove štampariji,
-          pa se ništa ne gubi u prevodu.
-        </p>
-      </div>
-
-      <aside class="facts" data-reveal data-reveal-delay="0.08" aria-label="Kratki podaci">
-        <dl>
-          <div>
-            <dt>Lokacija</dt>
-            <dd>{site.location}</dd>
-          </div>
-          <div>
-            <dt>Radno vreme</dt>
-            <dd>{site.hours}</dd>
-          </div>
-          <div>
-            <dt>Fokus</dt>
-            <dd>Brending, web, štampa</dd>
-          </div>
-          <div>
-            <dt>Status</dt>
-            <dd>{site.status}</dd>
-          </div>
-        </dl>
-      </aside>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="tehnologije">
-    <div class="container">
-      <header class="section-head">
-        <p class="eyebrow" data-reveal>Tehnički stek</p>
-        <h2 id="tehnologije" data-reveal data-reveal-delay="0.05">Alati koji nam daju kontrolu</h2>
-      </header>
-
-      <div class="grid grid-3">
-        {
-          stack.map((tech, index) => (
-            <article class="card" data-tilt data-reveal data-reveal-delay={0.05 * index}>
-              <h3>{tech.name}</h3>
-              <p>{tech.desc}</p>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="vrednosti">
-    <div class="container">
-      <header class="section-head">
-        <p class="eyebrow" data-reveal>Kako razmišljamo</p>
-        <h2 id="vrednosti" data-reveal data-reveal-delay="0.05">Tri pravila koja ne kršimo</h2>
-      </header>
-
-      <div class="grid grid-3">
-        {
-          values.map((value, index) => (
-            <article class="card" data-tilt data-reveal data-reveal-delay={0.05 * index}>
-              <h3>{value.title}</h3>
-              <p>{value.text}</p>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <CtaBand
-    eyebrow="Saradnja"
-    title="Radićemo najbolje kad smo na istoj strani"
-    text="Recite nam šta gradite i za koga — ako se poklopimo, dogovorićemo detalje."
-  />
+  <div class="minimal-page-wrap">
+    <h1>Mali studio, <span class="gradient-text">velika pažnja</span></h1>
+  </div>
 </BaseLayout>
+
+<style>
+  .minimal-page-wrap {
+    min-height: calc(100vh - 160px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    text-align: center;
+  }
+  .minimal-page-wrap h1 {
+    font-size: clamp(2.2rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    margin: 0;
+  }
+</style>

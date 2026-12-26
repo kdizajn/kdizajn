@@ -1,30 +1,239 @@
 /* Redizajn po mockupu. Učitava se posle global.css. --accent će kasnije menjati tema. */
-:root, :root[data-theme] {
+:root, :root[data-theme], :root[data-accent-theme="blue"] {
   color-scheme: dark;
   --bg: #02060f; --bg-secondary: #071120; --bg-soft: #0a1628; --surface: #08111f; --surface-strong: #0c182b;
   --text: #f4f7fc; --text-soft: #c5cfde; --text-dim: #8d9bb0;
   --hairline: rgba(140,180,255,.16); --hairline-strong: rgba(140,180,255,.34);
-  --accent: #00b8ff; --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-pill: 99px;
+  --accent: #00b8ff; --accent-glow: rgba(0, 184, 255, 0.45); --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-pill: 99px;
   --font-sans: "Poppins", system-ui, sans-serif; --font-display: var(--font-sans);
+}
+
+:root[data-accent-theme="red"] {
+  --accent: #ff2d3d; --accent-glow: rgba(255, 45, 61, 0.45);
+  --hairline: rgba(255,45,61,.16); --hairline-strong: rgba(255,45,61,.34);
+}
+
+:root[data-accent-theme="green"] {
+  --accent: #22d65f; --accent-glow: rgba(34, 214, 95, 0.45);
+  --hairline: rgba(34,214,95,.16); --hairline-strong: rgba(34,214,95,.34);
 }
 .cursor-ring { display: none; }
 .kd-wrap { width: min(1400px, 100% - 2.5rem); margin-inline: auto; }
-.kd-head { background: linear-gradient(#0b1526, #02060f); border-bottom: 1px solid var(--accent); box-shadow: 0 6px 24px -12px var(--accent); }
+.kd-head {
+  background: linear-gradient(#0b1526, #02060f);
+  border-bottom: 1px solid var(--accent);
+  box-shadow: 0 6px 24px -12px var(--accent);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Gornji i donji odbljesak na header-u */
+.kd-head::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #fff, var(--accent), transparent);
+  animation: lightFlashTop 8s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 5;
+}
+.kd-head::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -100%;
+  width: 50%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #fff, var(--accent), transparent);
+  animation: lightFlash 8s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 5;
+  animation-delay: 2s;
+}
+
+@keyframes lightFlashTop {
+  0% { left: -100%; opacity: 0; }
+  20% { opacity: 1; }
+  50% { left: 150%; opacity: 1; }
+  52% { opacity: 0; }
+  100% { left: 150%; opacity: 0; }
+}
+
+@keyframes lightFlash {
+  0% { left: -100%; opacity: 0; }
+  20% { opacity: 1; }
+  50% { left: 150%; opacity: 1; }
+  52% { opacity: 0; }
+  100% { left: 150%; opacity: 0; }
+}
+
 .kd-top { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: .8rem; }
 .kd-brand { display: flex; align-items: center; gap: .8rem; }
 .kd-logo { width: 80px; height: auto; }
 .kd-name { display: block; font: italic 700 2.1rem/1.1 var(--font-display); }
 .kd-name .brand-dots { margin-left: .35rem; }
 .kd-sub { font-size: .68rem; color: var(--text-soft); }
+
 .kd-main { display: flex; }
-.kd-main a { display: grid; justify-items: center; gap: .5rem; padding: .3rem 1.6rem; border-left: 1px solid var(--hairline); font-weight: 600; font-size: .9rem; }
-.kd-main svg { width: 38px; height: 38px; fill: var(--c); filter: drop-shadow(0 0 8px var(--c)); transition: transform .25s; }
-.kd-main a:hover svg { transform: translateY(-3px); }
+.kd-main a {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: .5rem;
+  padding: .3rem 1.6rem;
+  border-left: 1px solid var(--hairline);
+  font-weight: 600;
+  font-size: .9rem;
+  overflow: hidden;
+}
+/* Separator posle poslednje ikonice */
+.kd-main a:last-child {
+  border-right: 1px solid var(--hairline);
+}
+.kd-main img { width: 38px; height: 38px; max-width: 38px; max-height: 38px; object-fit: contain; filter: drop-shadow(0 0 8px var(--c)); transition: transform .25s; }
+.kd-main a:hover img { transform: translateY(-3px); }
+
+/* Vertikalni separatori sa odbljeskom */
+.kd-main a::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 1px;
+  height: 50%;
+  background: linear-gradient(180deg, transparent, #fff, var(--accent), transparent);
+  animation: verticalFlash 6s ease-in-out infinite;
+  pointer-events: none;
+}
+.kd-main a:last-child::before {
+  content: '';
+  position: absolute;
+  top: -100%;
+  right: 0;
+  width: 1px;
+  height: 50%;
+  background: linear-gradient(180deg, transparent, #fff, var(--accent), transparent);
+  animation: verticalFlash 6s ease-in-out infinite;
+  animation-delay: 4.5s;
+  pointer-events: none;
+}
+.kd-main a:nth-child(1)::after { animation-delay: 0s; }
+.kd-main a:nth-child(2)::after { animation-delay: 1.5s; }
+.kd-main a:nth-child(3)::after { animation-delay: 3s; }
+
+@keyframes verticalFlash {
+  0% { top: -100%; opacity: 0; }
+  20% { opacity: 1; }
+  50% { top: 150%; opacity: 1; }
+  52% { opacity: 0; }
+  100% { top: 150%; opacity: 0; }
+}
+
 .kd-links { font-size: .82rem; }
 .kd-links a { display: flex; align-items: center; gap: .7rem; padding-block: .12rem; }
-.kd-links svg { width: 15px; height: 15px; fill: var(--accent); }
+.kd-links img { width: 15px; height: 15px; max-width: 15px; max-height: 15px; object-fit: contain; }
 .kd-links a:hover, .kd-nav a:hover, .kd-nav a[aria-current] { color: var(--accent); }
-.kd-nav { display: flex; justify-content: center; gap: 2rem; padding: .55rem 1.25rem; border-top: 1px solid var(--hairline); overflow-x: auto; white-space: nowrap; font-size: .85rem; }
+
+/* Drugi red headera: geometrijski centriran meni + RGB kontrole desno */
+.kd-nav-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid var(--hairline);
+  padding-inline: 1.25rem;
+  background: rgba(2, 6, 15, 0.4);
+}
+.kd-nav-row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #fff, var(--accent), transparent);
+  animation: lightFlash 8s ease-in-out infinite;
+  animation-delay: 4s;
+  pointer-events: none;
+}
+.kd-nav {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  padding: .55rem 0;
+  border-top: none;
+  overflow-x: auto;
+  white-space: nowrap;
+  font-size: .85rem;
+}
+.kd-theme-controls {
+  position: absolute;
+  right: 1.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+.rgb-control-btn {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  position: relative;
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+  outline: none;
+}
+.rgb-btn-red { background: #ff2d3d; }
+.rgb-btn-blue { background: #00b8ff; }
+.rgb-btn-green { background: #22d65f; }
+
+.rgb-control-btn:hover {
+  transform: scale(1.15);
+  border-color: #fff;
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+.rgb-control-btn.is-active {
+  border-color: #fff;
+  box-shadow: 0 0 12px var(--accent), 0 0 4px #fff inset;
+  transform: scale(1.1);
+}
+.rgb-control-btn.is-active::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px dashed var(--accent);
+  animation: rgbSpin 6s linear infinite;
+}
+@keyframes rgbSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Dekorativne linije sa svetlosnim odbljeskom */
+.kd-head, .kd-hero, .kd-cards, .kd-foot {
+  position: relative;
+  overflow: hidden;
+}
+.kd-hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -100%;
+  width: 50%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #fff, var(--accent), transparent);
+  animation: lightFlash 8s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 5;
+}
+.kd-hero::after {
+  animation-delay: 4s;
+}
 .kd-hero { min-height: clamp(440px, 46vw, 660px); display: flex; align-items: center; padding-block: 3rem; background: url("/bg.webp") center / cover no-repeat; border-bottom: 1px solid var(--hairline-strong); }
 .kd-hero h1 { font-size: clamp(2.1rem, 4.6vw, 4rem); line-height: 1.12; margin: 0 0 1rem; max-width: 18ch; }
 .kd-hero em { display: block; font-style: normal; color: var(--accent); }
@@ -65,3 +274,9 @@
   .kd-logos { grid-template-columns: repeat(3, 1fr); }
   .kd-hero { background-position: 70% center; }
 }
+
+/* Manrope za ceo sajt i deblji natpis */
+@font-face { font-family: "K Manrope"; src: url("/fonts/manrope-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0000-00FF, U+2013-2026, U+20AC; }
+@font-face { font-family: "K Manrope"; src: url("/fonts/manrope-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0100-024F, U+1E00-1EFF; }
+:root, :root[data-theme] { --font-sans: "K Manrope", system-ui, sans-serif; }
+.kd-name { font-weight: 800; -webkit-text-stroke: 1px currentColor; }

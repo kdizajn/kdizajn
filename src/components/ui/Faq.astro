@@ -1,0 +1,5 @@
+---
+import "./ui2.css";
+interface Props { items: { q: string; a: string }[] }
+---
+<div>{Astro.props.items.map((i) => <details class="k-faq"><summary>{i.q}</summary><p>{i.a}</p></details>)}</div>

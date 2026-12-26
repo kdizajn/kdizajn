@@ -1,0 +1,5 @@
+---
+import "./ui3.css";
+interface Props { items: { title: string; text: string }[] }
+---
+<ol class="k-timeline">{Astro.props.items.map((i) => <li><strong>{i.title}</strong><span>{i.text}</span></li>)}</ol>

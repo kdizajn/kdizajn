@@ -1,0 +1,6 @@
+---
+import "./ui3.css";
+interface Props { items: string[] }
+const { items } = Astro.props;
+---
+<div class="k-marquee"><div>{[false, true].map((copy) => items.map((i) => <span aria-hidden={copy ? "true" : undefined}>{i}</span>))}</div></div>

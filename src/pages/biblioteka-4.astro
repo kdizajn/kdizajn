@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Heading from "../components/ui/Heading.astro";
+import Marker from "../components/ui/Marker.astro";
+import ProjectCard from "../components/ui/ProjectCard.astro";
+import BenefitCard from "../components/ui/BenefitCard.astro";
+import StatCard from "../components/ui/StatCard.astro";
+import Frame from "../components/ui/Frame.astro";
+import shot from "../assets/portfolio/gradizgradnja-desktop.png";
+---
+<BaseLayout title="Biblioteka elemenata 4" noindex={true}>
+  <div class="k k-page">
+    <div><Marker>Izdvojeni rad</Marker><Heading title="Poslednji" accent="projekti" /></div>
+    <ProjectCard title="Gradiz gradnja" tag="Web" text="Prezentacija građevinskih usluga sa galerijom i kontaktom." image={shot} />
+    <div class="k-grid">
+      <BenefitCard title="Po meri" text="Izgled prati vaš brend." />
+      <BenefitCard title="Sve na jednom mestu" text="Web, logo i štampa." />
+    </div>
+    <div class="k-grid">
+      <StatCard value="12" label="logotipa u prikazu" />
+      <StatCard value="6" label="oblasti rada" />
+    </div>
+    <Frame><p>Ugaoni svetleći okvir za izdvojen tekst ili citat.</p></Frame>
+  </div>
+</BaseLayout>

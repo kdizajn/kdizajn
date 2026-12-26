@@ -1,83 +1,28 @@
-﻿---
+---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import PageHero from "../components/PageHero.astro";
-import { site } from "../data/site";
-
-const tel = site.phone.replace(/\s+/g, "");
-
-const steps = [
-  "Pošaljete kratak opis projekta — cilj, publika, rok.",
-  "Javljamo se u roku od dva radna dana sa pitanjima ili predlogom.",
-  "Dogovaramo obim i cenu, pa krećemo sa radom.",
-];
 ---
 
 <BaseLayout
   title="Kontakt"
   description="Kontaktirajte studio Kdizajn — javljamo se u roku od dva radna dana."
 >
-  <PageHero
-    eyebrow="Kontakt"
-    title="Recite nam šta"
-    accent="gradite"
-    lead="Najbolje je da odgovorite na tri pitanja: šta gradite, za koga i do kada. Sve ostalo možemo da popunimo zajedno."
-  />
-
-  <section class="section" aria-label="Kontakt podaci">
-    <div class="container contact">
-      <div class="contact-card" data-reveal>
-        <h2>Direktan kontakt</h2>
-        <ul>
-          <li>
-            <span class="label">Email</span>
-            <a href={`mailto:${site.email}`}>{site.email}</a>
-          </li>
-          <li>
-            <span class="label">Telefon</span>
-            <a href={`tel:${tel}`}>{site.phone}</a>
-          </li>
-          <li>
-            <span class="label">Lokacija</span>
-            <span>{site.location}</span>
-          </li>
-          <li>
-            <span class="label">Radno vreme</span>
-            <span>{site.hours}</span>
-          </li>
-        </ul>
-        <a class="btn btn-primary" href={`mailto:${site.email}`}>
-          Pošalji email <span aria-hidden="true">→</span>
-        </a>
-      </div>
-
-      <div class="next" data-reveal data-reveal-delay="0.08">
-        <p class="eyebrow">Šta dalje</p>
-        <h2>Kako teče razgovor</h2>
-        <ol>
-          {steps.map((step) => <li>{step}</li>)}
-        </ol>
-        <p class="note muted">
-          Ako vam je brži telefonski razgovor, javite se u radno vreme — kratak
-          poziv često reši više od dugačkog mejla.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-label="Slanje upita">
-    <div class="container">
-      <div class="quick-form" data-reveal>
-        <h3>Pošaljite kratak brief</h3>
-        <p class="lead">
-          Dovoljno je nekoliko rečenica: šta gradite, za koga i do kada. Ako
-          imate primer sajta ili logotipa koji vam se sviđa, priložite link.
-        </p>
-        <p class="form-note">
-          Pišite na <a href={`mailto:${site.email}`}>{site.email}</a> ili nas
-          pozovite na <a href={`tel:${tel}`}>{site.phone}</a>. Odgovaramo radnim
-          danima, u roku od dva radna dana.
-        </p>
-      </div>
-    </div>
-  </section>
+  <div class="minimal-page-wrap">
+    <h1>Recite nam šta <span class="gradient-text">gradite</span></h1>
+  </div>
 </BaseLayout>
+
+<style>
+  .minimal-page-wrap {
+    min-height: calc(100vh - 160px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    text-align: center;
+  }
+  .minimal-page-wrap h1 {
+    font-size: clamp(2.2rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    margin: 0;
+  }
+</style>

@@ -1,0 +1,5 @@
+---
+import "./ui3.css";
+interface Props { items: string[] }
+---
+<ul class="k-features">{Astro.props.items.map((i) => <li>{i}</li>)}</ul>

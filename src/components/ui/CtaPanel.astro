@@ -1,0 +1,7 @@
+---
+import "./ui2.css";
+import Button from "./Button.astro";
+interface Props { title: string; text: string; href?: string; action?: string }
+const { title, text, href = "/kontakt", action = "Kontaktirajte nas" } = Astro.props;
+---
+<section class="k-cta"><div><h2>{title}</h2><p>{text}</p></div><Button href={href}>{action}</Button></section>

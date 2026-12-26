@@ -1,0 +1,5 @@
+---
+import "./ui.css";
+interface Props { vertical?: boolean }
+---
+<div class={Astro.props.vertical ? "k-vline" : "k-line"} aria-hidden="true"></div>
