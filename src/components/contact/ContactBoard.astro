@@ -1,0 +1,171 @@
+---
+import { site } from "../../data/site";
+import Heading from "../ui/Heading.astro";
+import Button from "../ui/Button.astro";
+import Panel from "../ui/Panel.astro";
+import Divider from "../ui/Divider.astro";
+
+const contact = site.contact;
+
+const validPhone = (value: string) => {
+  const cleaned = value.replace(/[^0-9+]/g, "");
+  return /^\+?[1-9]\d{7,14}$/.test(cleaned) &&
+    cleaned.replace(/\D/g, "").length >= 8;
+};
+
+const validTelegram = (value: string) => {
+  const username = value.trim().replace(/^@/, "");
+  return /^[a-zA-Z0-9_]{5,32}$/.test(username);
+};
+
+const validEmail = (value: string) => {
+  const email = value.trim();
+  const reserved = /(^|\.)(example|test|invalid|localhost)(\.|$)/i;
+
+  return /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(email) &&
+    !reserved.test(email.split("@")[1] || "");
+};
+
+const whatsappNumber = contact.whatsapp.trim();
+const viberNumber = contact.viber.trim();
+const telegramUsername = contact.telegram.trim().replace(/^@/, "");
+const email = site.email.trim();
+
+const channels = [
+  {
+    name: "WhatsApp",
+    description: "Pošaljite poruku direktno putem WhatsApp aplikacije.",
+    icon: "whatsapp",
+    href: validPhone(whatsappNumber)
+      ? `https://wa.me/${whatsappNumber.replace(/\D/g, "")}?text=${encodeURIComponent("Zdravo! Javljam se sa sajta kdizajn.top.")}`
+      : "",
+    variant: "primary" as const,
+  },
+  {
+    name: "Viber",
+    description: "Kontaktirajte me direktno putem Viber aplikacije.",
+    icon: "viber",
+    href: validPhone(viberNumber)
+      ? `viber://chat?number=${encodeURIComponent(viberNumber.replace(/[^\d+]/g, ""))}`
+      : "",
+    variant: "secondary" as const,
+  },
+  {
+    name: "Telegram",
+    description: "Pošaljite poruku putem Telegrama.",
+    icon: "telegram",
+    href: validTelegram(telegramUsername)
+      ? `https://t.me/${telegramUsername}`
+      : "",
+    variant: "outline" as const,
+  },
+];
+
+const emailValid = validEmail(email);
+const emailHref = emailValid
+  ? `mailto:${email}?subject=${encodeURIComponent(contact.emailSubject)}&body=${encodeURIComponent(contact.emailBody)}`
+  : "";
+---
+
+<section aria-labelledby="contact-channels">
+  <Heading
+    level={2}
+    title="Izaberite način kontakta"
+    lead="Najjednostavnije je da mi se javite direktnom porukom. Odgovaram lično, bez posrednika."
+  />
+
+  <div class="k-grid channels-grid">
+    {channels.map((channel) => (
+      <article class="k-card">
+        <img class="contact-icon" src={`/icons/contact/${channel.icon}.webp`} alt="" aria-hidden="true" width="80" height="80" />
+        <h3>{channel.name}</h3>
+        <p>{channel.description}</p>
+
+        <div class="card-cta">
+          {channel.href ? (
+            <Button href={channel.href} variant={channel.variant}>
+              Otvori {channel.name}
+            </Button>
+          ) : (
+            <Button disabled>
+              Trenutno nije dostupno
+            </Button>
+          )}
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <div style="margin: 2rem 0">
+    <Divider />
+  </div>
+
+  <div style="margin-top: 2rem">
+    <Panel>
+    <div class="k-row">
+      <div>
+        <img class="contact-icon email-icon" src="/icons/contact/email.webp" alt="" aria-hidden="true" width="80" height="80" />
+        <h3>E-pošta</h3>
+        <p>
+          Ako više volite e-poštu, možete mi poslati upit iz svog
+          mejl programa. Predmet i početni tekst poruke biće unapred popunjeni.
+        </p>
+        {emailValid ? (
+          <a class="k-link" href={`mailto:${email}`}>{email}</a>
+        ) : (
+          <p class="kt-copy">Adresa za kopiranje: {email}</p>
+        )}
+      </div>
+
+      {emailHref ? (
+        <Button href={emailHref} variant="secondary">
+          Pošaljite e-poštu
+        </Button>
+      ) : (
+        <Button disabled>
+          E-pošta trenutno nije dostupna
+        </Button>
+      )}
+    </div>
+    </Panel>
+  </div>
+</section>
+
+<style>
+  .channels-grid {
+    margin-top: 2.5rem;
+  }
+
+
+  .contact-icon {
+    display: block;
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    align-self: center;
+    border-radius: 0;
+    filter:
+      drop-shadow(0 0 6px var(--k-a))
+      drop-shadow(0 0 16px var(--k-a));
+  }
+
+  .email-icon {
+    align-self: flex-start;
+    margin-bottom: .7rem;
+  }
+
+  .card-cta {
+    margin-top: auto;
+  }
+
+  .kt-copy {
+    user-select: all;
+    font-size: .85rem;
+    color: var(--k-soft);
+  }
+
+  :global(.k-btn[aria-disabled="true"])::after,
+  :global(.k-btn:disabled)::after {
+    content: none;
+  }
+</style>

@@ -615,13 +615,14 @@ html.js [data-reveal]:not([data-tilt]) {
 }
 
 html.js .line-inner {
-  transform: translateY(110%);
+  transform: translateY(130%);
 }
 
 .line-mask {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.06em;
+  padding-bottom: 0.3em;   /* prostor za descendere (g, j, y...) */
+  margin-bottom: -0.3em;   /* kompenzacija: raspored ostaje isti */
 }
 
 .line-inner {

@@ -61,6 +61,13 @@ export interface SiteConfig {
   location: string;
   status: string;
   hours: string;
+  contact: {
+    whatsapp: string;
+    viber: string;
+    telegram: string;
+    emailSubject: string;
+    emailBody: string;
+  };
   social: SocialLink[];
   seo: {
     siteName: string;
@@ -92,6 +99,25 @@ export const site: SiteConfig = {
   location: "Beograd, Srbija",
   status: "Dostupni za nove projekte",
   hours: "Pon–Pet · 09:00–18:00",
+  contact: {
+    // Uneti stvarni broj u međunarodnom formatu, npr. +3816XXXXXXXX.
+    // WhatsApp i Viber mogu koristiti isti broj.
+    whatsapp: "",
+    viber: "",
+    // Uneti Telegram korisničko ime sa ili bez znaka @.
+    telegram: "",
+    emailSubject: "Upit za KDIZAJN — novi projekat",
+    emailBody: `Pozdrav,
+
+Javljam se sa sajta kdizajn.top povodom novog projekta.
+
+Ukratko o projektu:
+- Tip projekta:
+- Rok:
+- Dodatne informacije:
+
+Hvala!`,
+  },
   social: [
     { label: "Facebook", href: "https://www.facebook.com/", icon: "facebook" },
     { label: "Twitter", href: "https://twitter.com/", icon: "twitter" },
@@ -269,15 +295,22 @@ export const site: SiteConfig = {
         h3: ["Paket jednom off", "Paket obnove", "Odvojene stavke"],
       },
       "/kontakt": {
-        title: "Kontakt — Kdizajn kreativni studio | Beograd",
+        title: "Kontakt — Razgovarajmo o vašem projektu | Kdizajn",
         description:
-          "Kontaktirajte kreativni studio Kdizajn za web dizajn, logo, štampu i SEO. Pošaljite opis ideje i dobijte predlog obima, roka i cene.",
-        ogTitle: "Kontakt — Kdizajn",
-        ogDescription: "Imate projekat u glavi? Hajde da ga realizujemo.",
-        keywords: ["kontakt", "kdizajn kontakt", "kreativni studio kontakt", "beograd dizajn"],
-        h1: "Pošaljite kratak opis vaše ideje",
-        h2: ["Nađite nas", "Pošaljite poruku"],
-        h3: ["Lokacija", "Radno vreme", "Status"],
+          "Kontaktirajte KDIZAJN direktno. Izrada sajtova, logotipa i priprema za štampu — dogovor bez posrednika.",
+        ogTitle: "Kontakt — KDIZAJN",
+        ogDescription:
+          "Pošaljite poruku direktno i razgovarajmo o vašem sledećem projektu.",
+        keywords: [
+          "kontakt",
+          "kdizajn kontakt",
+          "izrada sajtova",
+          "logo dizajn",
+          "priprema za štampu",
+        ],
+        h1: "Razgovarajmo o vašem sledećem projektu",
+        h2: ["Izaberite način kontakta", "Kako izgleda dogovor"],
+        h3: ["WhatsApp", "Viber", "Telegram", "E-pošta"],
       },
       "/usluge/mreze-vpn": {
         title: "Mreže i VPN — LAN infrastruktura za kancelarije | Kdizajn",

@@ -1,28 +1,107 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ContactBoard from "../components/contact/ContactBoard.astro";
+import Heading from "../components/ui/Heading.astro";
+import Steps from "../components/ui/Steps.astro";
+import Divider from "../components/ui/Divider.astro";
+import { seoFor } from "../data/site";
+
+const seo = seoFor("/kontakt");
+
+const steps = [
+  {
+    title: "Pošaljite opis",
+    text: "Ukratko opišite ideju, potrebe i okvirni rok.",
+  },
+  {
+    title: "Dobijate odgovor",
+    text: "Odgovaram u roku od dva radna dana.",
+  },
+  {
+    title: "Dogovor i početak rada",
+    text: "Usklađujemo obim, rokove i naredne korake.",
+  },
+];
 ---
 
-<BaseLayout
-  title="Kontakt"
-  description="Kontaktirajte studio Kdizajn — javljamo se u roku od dva radna dana."
->
-  <div class="minimal-page-wrap">
-    <h1>Recite nam šta <span class="gradient-text">gradite</span></h1>
-  </div>
+<BaseLayout title={seo.title} description={seo.description}>
+  <main class="k k-page">
+    <section class="contact-hero">
+      <div class="contact-hero-copy">
+        <Heading
+          level={1}
+          title={seo.h1}
+          lead="Svaki projekat počinje razgovorom. Opišite šta vam je potrebno, a ja ću vam se lično javiti."
+        />
+      </div>
+
+      <div class="contact-hero-visual">
+        <img
+          src="/images/contact-hero.webp"
+          alt=""
+          aria-hidden="true"
+          width="640"
+          height="480"
+        />
+      </div>
+    </section>
+
+    <ContactBoard />
+
+    <Divider />
+
+    <section>
+      <Heading
+        level={2}
+        title="Kako izgleda dogovor"
+        lead="Jasno i jednostavno, od prvog upita do početka saradnje."
+      />
+      <Steps items={steps} />
+    </section>
+  </main>
 </BaseLayout>
 
 <style>
-  .minimal-page-wrap {
-    min-height: calc(100vh - 160px);
+  .contact-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 3rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .contact-hero-copy,
+  .contact-hero-visual {
+    min-width: 0;
+  }
+
+  .contact-hero-visual {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 2rem;
-    text-align: center;
   }
-  .minimal-page-wrap h1 {
-    font-size: clamp(2.2rem, 5vw, 4.5rem);
-    line-height: 1.1;
-    margin: 0;
+
+  .contact-hero-visual img {
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    max-height: 360px;
+    object-fit: contain;
+    filter:
+      drop-shadow(0 0 12px var(--k-a))
+      drop-shadow(0 0 30px var(--k-a));
+  }
+
+  @media (max-width: 700px) {
+    .contact-hero {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+    }
+
+    .contact-hero-visual img {
+      max-height: 280px;
+    }
   }
 </style>
+

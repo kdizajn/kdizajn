@@ -280,3 +280,17 @@
 @font-face { font-family: "K Manrope"; src: url("/fonts/manrope-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0100-024F, U+1E00-1EFF; }
 :root, :root[data-theme] { --font-sans: "K Manrope", system-ui, sans-serif; }
 .kd-name { font-weight: 800; -webkit-text-stroke: 1px currentColor; }
+
+/* Mobilni: RGB izbor teme ispod navigacije, bez preklapanja */
+@media (max-width: 700px) {
+  .kd-nav-row {
+    flex-direction: column;
+    gap: .2rem;
+    padding-bottom: .55rem;
+  }
+  .kd-nav { width: 100%; }
+  .kd-theme-controls {
+    position: static;
+    transform: none;
+  }
+}

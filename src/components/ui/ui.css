@@ -4,7 +4,7 @@
 .k-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
 .k-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
 
-.k-title { margin: 0; line-height: 1.15; text-transform: none; font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.4rem);
+.k-title { margin: 0; line-height: 1.15; padding-bottom: .18em; margin-bottom: -.18em; text-transform: none; font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.4rem);
   background: linear-gradient(180deg, #fff 45%, #9fb0c8); -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 2px 0 rgba(0,0,0,.6)); }
 h1.k-title { font-size: clamp(2.2rem, 5vw, 3.8rem); }
