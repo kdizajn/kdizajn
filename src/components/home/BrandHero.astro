@@ -24,6 +24,7 @@ import Button from "../ui/Button.astro";
     <Button href="/kontakt">Želim ovako</Button>
   </div>
   <div class="bh-stage" aria-hidden="true">
+    <div class="bh-ambient"></div>
     <div class="bh-web">
       <div class="bh-bar"><i></i><i></i><i></i><span data-domen>tvojafirma.rs</span></div>
       <div class="bh-site"><nav><strong data-mono>TF</strong><b data-naziv>Tvoja firma</b><i></i><i></i><i></i><i></i><i></i></nav><b data-ime>Tvoja firma</b><em data-slogan></em><u></u><s></s><ol><li></li><li></li><li></li></ol><footer>© 2026 <span data-naziv>Tvoja firma</span></footer></div>
@@ -156,7 +157,35 @@ import Button from "../ui/Button.astro";
   .bh-card b { font-size: calc(3.2cqw * var(--fit, 1)); white-space: nowrap; }
   .bh-card small { font-size: 1.8cqw; color: #b9c5d8; }
   @media (max-width: 860px) { .bh { grid-template-columns: 1fr; } }
-  @media (prefers-reduced-motion: reduce) { .bh-stage > div { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .bh-stage > div { transition: none; } .bh-float { animation: none !important; } .bh-card:hover { rotate: none; } }
+
+  /* ============================================================
+     DODACI — koriste zasebne "translate:" i "rotate:" osobine
+     koje se KOMPORIZIRAJU sa postojećim transform-om,
+     pa ne kvare parallax ni rotacije.
+     ============================================================ */
+
+  /* 1. Lebdenje mockupa (translate osobina, ne dira transform) */
+  @keyframes bh-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+  .bh-stage > div:not(.bh-ambient) { animation: bh-float 6s ease-in-out infinite; }
+  .bh-bag { animation-delay: -1.2s; }
+  .bh-box { animation-delay: -2.8s; }
+  .bh-card { animation-delay: -4.1s; }
+  .bh-phone { animation-delay: -3.3s; }
+  .bh-mug { animation-delay: -.6s; }
+  .bh-pen { animation-delay: -5s; }
+
+  /* 2. 3D nagib vizitke na hover (rotate osobina, ne dira transform) */
+  .bh-card { transition: transform .25s ease-out, rotate .45s ease, box-shadow .45s ease; }
+  .bh-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: linear-gradient(160deg, rgba(255,255,255,.09), transparent 42%); }
+  .bh-card:hover { rotate: y 16deg; box-shadow: 0 4cqw 6cqw -1cqw #000, 0 0 4cqw var(--accent-glow, rgba(255,255,255,.15)); }
+
+  /* 3. Ambient svetlo koje prati kursor */
+  .bh-ambient { position: absolute; inset: 0; z-index: 5; pointer-events: none; animation: none !important;
+    background: radial-gradient(26cqw circle at var(--mx, 50%) var(--my, 40%), rgba(255,255,255,.07), transparent 70%);
+    opacity: 0; transition: opacity .3s; }
+  .bh-stage:hover .bh-ambient { opacity: 1; }
 </style>
 
 <script>
@@ -208,6 +237,9 @@ import Button from "../ui/Button.astro";
         const r = stage.getBoundingClientRect();
         const c = (v: number) => Math.max(-1, Math.min(1, v));
         move(c(((e.clientX - r.left) / r.width) * 2 - 1), c(((e.clientY - r.top) / r.height) * 2 - 1));
+        // ambient svetlo
+        stage.style.setProperty("--mx", (((e.clientX - r.left) / r.width) * 100).toFixed(1) + "%");
+        stage.style.setProperty("--my", (((e.clientY - r.top) / r.height) * 100).toFixed(1) + "%");
       });
       root.addEventListener("pointerleave", () => move(0, 0));
     }
