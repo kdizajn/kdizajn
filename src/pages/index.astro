@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import BrandHero from "../components/home/BrandHero.astro";
 import Desk from "../components/home/Desk.astro";
+import Path from "../components/home/Path.astro";
 import { seoFor } from "../data/site";
 
 const seo = seoFor("/");
@@ -9,4 +10,5 @@ const seo = seoFor("/");
 <BaseLayout title={seo.title} description={seo.description} keywords={seo.keywords}>
   <BrandHero />
   <Desk />
+  <Path />
 </BaseLayout>
