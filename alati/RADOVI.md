@@ -37,9 +37,7 @@ Novi rad ide na **vrh spiska**.
 - Pregled: u drugom terminalu `npm run dev` (osveži stranicu posle izmene).
 - **Objavi na sajt** šalje na GitHub, a Cloudflare sam osveži sajt.
 
-„Objavi” redom radi: `git add` (samo `public/radovi` i `src/data/radovi.json`), `commit`, `pull --rebase --autostash`, `push`.
-
-**Pažnja:** `push` šalje i sve ostale ranije komitovane, a neobjavljene izmene.
+„Objavi” šalje **samo radove** (`public/radovi` i `src/data/radovi.json`). Staje sa porukom ako nisi na grani `main` ili ako čekaju neobjavljene izmene koje nisu radovi. Tada ih prvo objavi ručno (`git push`) kad budeš spreman.
 
 ## 5. Šta se dešava sa slikom
 

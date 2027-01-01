@@ -41,15 +41,45 @@ def prvi_uvoz():
     snimi([{"id": f"{i}", "g": g, "name": n, "opis": "", "svetla": False, "img": sacuvaj_sliku(KOREN / f, g, n)}
            for i, (g, n, f) in enumerate(spisak) if (KOREN / f).exists()])
 
+def git(*c):
+    return subprocess.run(["git", *c], cwd=KOREN, capture_output=True, text=True, timeout=90)
+
+def objavi():
+    """Objavljuje samo radove. Staje ako bi zajedno sa njima otišlo bilo šta drugo."""
+    putanje = [p for p in ("public/radovi", "src/data/radovi.json") if (KOREN / p).exists() or git("ls-files", p).stdout]
+    grana = git("branch", "--show-current").stdout.strip()
+    if grana != "main":
+        return f"Nisi na grani main nego na '{grana}'. Ništa nije objavljeno."
+    if git("fetch").returncode:
+        return "Git greška: ne mogu da se povežem sa GitHub-om."
+    p = git("log", "--format=%H", "@{u}..HEAD")
+    if p.returncode:
+        return "Git greška: grana nema vezu sa GitHub-om (upstream). Ništa nije objavljeno."
+    cekaju = p.stdout.split()
+    for k in cekaju:
+        fajlovi = git("show", "--name-only", "--format=", k).stdout.split("\n")
+        if any(x and not (x.startswith("public/radovi/") or x.strip('"').startswith("public/radovi/") or x == "src/data/radovi.json") for x in fajlovi):
+            return "Imaš ranije neobjavljene izmene koje nisu radovi. Ništa nije objavljeno. Proveri: git log @{u}..HEAD --stat"
+    p = git("add", "-A", "--", *putanje)
+    if p.returncode:
+        return "Git greška: " + p.stderr[-300:]
+    if git("diff", "--cached", "--quiet", "--", *putanje).returncode:
+        p = git("commit", "-m", "Radovi: izmena", "--", *putanje)
+        if p.returncode:
+            return "Git greška: " + (p.stderr or p.stdout)[-300:]
+    elif not cekaju:
+        return "Nema novih izmena za objavu."
+    for c in (["pull", "--rebase", "--autostash"], ["push"]):
+        p = git(*c)
+        if p.returncode:
+            return "Git greška: " + p.stderr[-300:]
+    return "Objavljeno."
+
 def obradi(d):
     r = ucitaj()
     x = next((i for i in r if i["id"] == d.get("id")), None)
     if d["akcija"] == "objavi":
-        for c in (["add", "public/radovi", "src/data/radovi.json"], ["commit", "-m", "Radovi: izmena"], ["pull", "--rebase", "--autostash"], ["push"]):
-            p = subprocess.run(["git", *c], cwd=KOREN, capture_output=True, text=True)
-            if p.returncode and c[0] != "commit":
-                return "Git greška: " + p.stderr[-300:]
-        return "Objavljeno."
+        return objavi()
     if d["akcija"] == "obrisi" and x:
         (KOREN / "public" / x["img"].lstrip("/")).unlink(missing_ok=True)
         r.remove(x)

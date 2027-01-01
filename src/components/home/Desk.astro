@@ -1,54 +1,41 @@
 ---
-import { getImage } from "astro:assets";
-import type { ImageMetadata } from "astro";
-const shots = import.meta.glob<{ default: ImageMetadata }>("../../assets/portfolio/*-desktop.png", { eager: true });
-const logos = import.meta.glob<{ default: ImageMetadata }>("../../assets/images/portfolio-*.png", { eager: true });
-const shot = async (n: string) => (await getImage({ src: shots[`../../assets/portfolio/${n}-desktop.png`].default, width: 1000 })).src;
-const logo = async (n: string) => (await getImage({ src: logos[`../../assets/images/portfolio-${n}.png`].default, width: 440 })).src;
-const k = "/img/logo-kdizajn.webp";
-// x, y, širina (%), nagib; m = položaj na telefonu (bez m predmet se tamo ne prikazuje)
-const items = [
-  { g: "web", t: "laptop", img: await shot("vantehnic"), name: "Vantehnic", p: [3, 6, 34, -5], m: [3, 3, 66, -4] },
-  { g: "web", t: "laptop", img: await shot("stamparija-majkic"), name: "Štamparija Majkić", p: [61, 52, 33, 4], m: [30, 64, 66, 3] },
-  { g: "web", t: "tablet", img: await shot("pedijatar-zemun"), name: "Pedijatar Zemun", p: [66, 4, 25, 6], m: [44, 24, 52, 6] },
-  { g: "web", t: "tablet", img: await shot("figurice-torte"), name: "Figurice za torte", p: [4, 62, 23, 3] },
-  { g: "logo", t: "sticker", img: await logo("bella"), name: "Frizerski salon Bella", p: [41, 3, 13, -12], m: [72, 6, 25, -10] },
-  { g: "logo", t: "sticker", img: await logo("majkic"), name: "Štamparija Majkić", p: [52, 22, 12, 9], m: [3, 29, 27, 8] },
-  { g: "logo", t: "sticker", img: await logo("genius-loci"), name: "Genius Loci", p: [27, 71, 13, -7], m: [3, 79, 26, -7] },
-  { g: "logo", t: "sticker", img: await logo("grafo-trade"), name: "Grafo Trade", p: [85, 34, 12, 11], m: [70, 49, 27, 9] },
-  { g: "logo", t: "sticker", img: await logo("krtolica"), name: "Ordinacija Krtolica Stojančić", p: [2, 41, 11, 14] },
-  { g: "stampa", t: "card", img: k, name: "Vizit karta", p: [33, 33, 24, -9], m: [8, 43, 56, -7] },
-  { g: "stampa", t: "proof", img: k, name: "Probni otisak", p: [43, 55, 18, 6], m: [34, 82, 34, 8] },
-  { g: "stampa", t: "fan", img: "", name: "Ton karta boja", p: [56, 6, 9, 16] },
-];
+type Rad = { id: string; g: string; name: string; opis: string; svetla: boolean; img: string };
+const baza = import.meta.glob<{ default: Rad[] }>("../../data/radovi.json", { eager: true });
+const radovi = Object.values(baza)[0]?.default ?? [];
+// veličina zavisi samo od vrste rada, a mesto od redosleda
+const sirina: Record<string, [number, number]> = { laptop: [25, 46], tablet: [16, 32], sticker: [13, 28], foto: [23, 44] };
+const mesta = [[2,5,-4],[27,3,3],[51,6,-3],[75,4,5],[3,37,4],[26,35,-6],[52,38,3],[76,36,-4],[2,70,-3],[27,68,5],[51,71,-5],[75,69,3]];
+const mobilna = [[3,3,-4],[52,5,5],[4,28,4],[51,29,-5],[3,53,-3],[52,54,4],[4,77,5],[51,78,-4]];
+let webBr = 0;
+const items = radovi.map((r, n) => {
+  const t = r.g === "logo" ? "sticker" : r.g === "priprema" ? "foto" : webBr++ % 3 === 2 ? "tablet" : "laptop";
+  const [w, mw] = sirina[t], a = mesta[n], b = mobilna[n];
+  return { ...r, t, p: a && [a[0], a[1], w, a[2]], m: b && [b[0], b[1], mw, b[2]] };
+});
 const info: Record<string, [string, string, string]> = {
   web: ["Web sajt", "/usluge/web-dizajn", "O web dizajnu"],
   logo: ["Logotip", "/usluge/logo-dizajn", "O logo dizajnu"],
-  stampa: ["Priprema za štampu", "/usluge/print", "O štampi"],
+  priprema: ["Priprema za štampu", "/usluge/print", "O štampi"],
 };
 ---
 <section class="dk" aria-labelledby="dk-h">
   <h2 id="dk-h">Sa našeg <em>radnog stola</em></h2>
   <p>Pomeri, razbacaj, dodirni da pogledaš izbliza.</p>
   <div class="dk-tabs" role="group" aria-label="Prikaz radova">
-    {[["sve", "Sve"], ["web", "Web"], ["logo", "Logo"], ["stampa", "Štampa"]].map(([v, l], i) => <button type="button" data-f={v} aria-pressed={i === 0 ? "true" : "false"}>{l}</button>)}
+    {[["sve", "Sve"], ["web", "Web"], ["logo", "Logo"], ["priprema", "Štampa"]].map(([v, l], i) => <button type="button" data-f={v} aria-pressed={i === 0 ? "true" : "false"}>{l}</button>)}
   </div>
   <div class="dk-table">
     {items.map((i) => (
-      <button type="button" class:list={["it", i.t, { nom: !i.m }]} data-g={i.g} data-name={i.name} data-kind={info[i.g][0]} data-href={info[i.g][1]} data-cta={info[i.g][2]} aria-label={`${info[i.g][0]}: ${i.name}`}
-        style={`--x:${i.p[0]};--y:${i.p[1]};--w:${i.p[2]};--r:${i.p[3]}deg;` + (i.m ? `--mx:${i.m[0]};--my:${i.m[1]};--mw:${i.m[2]};--mr:${i.m[3]}deg` : "")}>
-        <span class="obj">
-          {i.t === "fan" ? [1, 2, 3, 4, 5].map((n) => <i style={`--n:${n}`}></i>) : <img src={i.img} alt="" draggable="false" loading="lazy" />}
-          {i.t === "laptop" && <u></u>}
-          {i.t === "proof" && <s></s>}
-        </span>
+      <button type="button" class:list={["it", i.t, { nom: !i.m, extra: !i.p, svetla: i.svetla }]} data-g={i.g} data-name={i.name} data-opis={i.opis} data-kind={info[i.g][0]} data-href={info[i.g][1]} data-cta={info[i.g][2]} aria-label={`${info[i.g][0]}: ${i.name}`}
+        style={(i.p ? `--x:${i.p[0]};--y:${i.p[1]};--w:${i.p[2]};--r:${i.p[3]}deg;` : "") + (i.m ? `--mx:${i.m[0]};--my:${i.m[1]};--mw:${i.m[2]};--mr:${i.m[3]}deg` : "")}>
+        <span class="obj"><img src={i.img} alt="" draggable="false" loading="lazy" />{i.t === "laptop" && <u></u>}</span>
       </button>
     ))}
   </div>
   <dialog class="dk-zoom" aria-labelledby="dk-name">
     <button type="button" class="x" aria-label="Zatvori">×</button>
     <div class="view"></div>
-    <small></small><h3 id="dk-name"></h3><a href="/usluge"></a>
+    <small></small><h3 id="dk-name"></h3><p></p><a href="/usluge"></a>
   </dialog>
 </section>
 
@@ -81,8 +68,11 @@ const info: Record<string, [string, string, string]> = {
   .proof .obj::before { content: ""; position: absolute; inset: 6cqw; border: 1px dashed #d4368f; }
   .proof img { padding: 6cqw 3cqw; background: #101a30; }
   .proof s { position: absolute; left: 14%; right: 14%; bottom: 10cqw; height: 7cqw; background: linear-gradient(90deg, #00aeef 25%, #ec008c 0 50%, #fff200 0 75%, #111 0); }
-  .fan .obj { aspect-ratio: 1 / 3; }
-  .fan i { position: absolute; inset: 0; border-radius: 6cqw; transform-origin: 50% 92%; transform: rotate(calc((var(--n) - 3) * 11deg)); background: linear-gradient(hsl(calc(var(--n) * 62) 80% 52%) 72%, #f4f2ec 0); box-shadow: 0 0 6px rgba(0,0,0,.4); }
+  .foto .obj { padding: 4cqw; background: #f7f5ee; }
+  .dk .sticker.svetla .obj { background: #fff; }
+  .dk .extra { display: none; }
+  .deko { position: absolute; left: 56%; top: 6%; width: 9%; aspect-ratio: 1 / 3; container-type: inline-size; transform: rotate(16deg); pointer-events: none; filter: drop-shadow(6px 10px 8px rgba(0,0,0,.5)); }
+  .deko i { position: absolute; inset: 0; border-radius: 6cqw; transform-origin: 50% 92%; transform: rotate(calc((var(--n) - 3) * 11deg)); background: linear-gradient(hsl(calc(var(--n) * 62) 80% 52%) 72%, #f4f2ec 0); box-shadow: 0 0 6px rgba(0,0,0,.4); }
   .dk-zoom { width: min(760px, 92vw); padding: 1.5rem; border: 1px solid var(--accent); border-radius: 18px; background: #081120; color: #fff; text-align: center; }
   .dk-zoom::backdrop { background: rgba(2,6,15,.82); }
   .dk-zoom .view { width: min(100%, 560px); margin: 0 auto 1rem; padding: 1rem 2rem; }
@@ -94,7 +84,7 @@ const info: Record<string, [string, string, string]> = {
   @media (max-width: 700px) {
     .dk-table { aspect-ratio: 9 / 15; }
     .dk .it { left: calc(var(--mx) * 1%); top: calc(var(--my) * 1%); width: calc(var(--mw) * 1%); transform: rotate(var(--mr)); }
-    .dk-table .nom { display: none; }
+    .dk-table .nom, .deko { display: none; }
     .dk-tabs button { padding: .5rem .85rem; }
   }
   @media (prefers-reduced-motion: reduce) { .dk * { transition: none !important; } }
@@ -112,6 +102,7 @@ const info: Record<string, [string, string, string]> = {
       zoom.querySelector(".view")!.replaceChildren(copy);
       zoom.querySelector("small")!.textContent = el.dataset.kind!;
       zoom.querySelector("h3")!.textContent = el.dataset.name!;
+      zoom.querySelector("p")!.textContent = el.dataset.opis ?? "";
       const a = zoom.querySelector("a")!; a.href = el.dataset.href!; a.textContent = `${el.dataset.cta} →`;
       zoom.showModal();
     };
@@ -135,20 +126,23 @@ const info: Record<string, [string, string, string]> = {
       el.addEventListener("click", () => { if (!moved) open(el); moved = false; });
     });
     const tabs = [...document.querySelectorAll<HTMLButtonElement>(".dk-tabs button")];
-    const reset = (el: HTMLElement) => { el.style.left = el.style.top = el.style.transform = el.style.zIndex = ""; el.classList.remove("dim"); };
+    const reset = (el: HTMLElement) => { el.style.display = el.style.width = el.style.left = el.style.top = el.style.transform = el.style.zIndex = ""; el.classList.remove("dim"); };
     tabs.forEach((t) => t.addEventListener("click", () => {
       tabs.forEach((x) => x.setAttribute("aria-pressed", String(x === t)));
       items.forEach(reset);
       const f = t.dataset.f!;
       if (f === "sve") return;
+      const mine = items.filter((i) => i.dataset.g === f);
+      mine.forEach((i) => (i.style.display = "block"));
       const shown = items.filter((i) => i.offsetParent);
-      const mine = shown.filter((i) => i.dataset.g === f);
-      const cols = innerWidth <= 700 ? (f === "logo" ? 2 : 1) : (f === "logo" ? 3 : 2);
-      const rows = Math.ceil(mine.length / cols), W = table.clientWidth, H = table.clientHeight;
+      const W = table.clientWidth, H = table.clientHeight;
+      const cols = Math.max(1, Math.ceil(Math.sqrt((mine.length * W) / H)));
+      const rows = Math.ceil(mine.length / cols), cw = (W * .86) / cols, ch = (H * .92) / Math.max(1, rows);
       mine.forEach((el, n) => {
-        const cw = (W * .8) / cols, ch = (H * .9) / rows;
-        const x = W * .1 + (n % cols) * cw + (cw - el.offsetWidth) / 2;
-        const y = H * .05 + Math.floor(n / cols) * ch + (ch - el.offsetHeight) / 2;
+        el.style.width = `${Math.min(cw * .85, W * .4)}px`;
+        if (el.offsetHeight > ch * .9) el.style.width = `${(el.offsetWidth * ch * .9) / el.offsetHeight}px`;
+        const x = W * .07 + (n % cols) * cw + (cw - el.offsetWidth) / 2;
+        const y = H * .04 + Math.floor(n / cols) * ch + (ch - el.offsetHeight) / 2;
         el.style.left = `${(x / W) * 100}%`; el.style.top = `${(Math.max(0, y) / H) * 100}%`;
         el.style.transform = `rotate(${n % 2 ? 2 : -2}deg)`; el.style.zIndex = String(++top);
       });

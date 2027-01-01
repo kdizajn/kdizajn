@@ -24,3 +24,7 @@ pnpm-debug.log*
 .idea/
 
 /portfolio-priprema/.venv/
+
+# lokalne prečice
+radovi.sh
+Radovi.desktop
