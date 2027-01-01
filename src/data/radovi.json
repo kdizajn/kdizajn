@@ -1,0 +1,90 @@
+[
+ {
+  "id": "1798836500601583350",
+  "g": "priprema",
+  "name": "Priprema flajera kDizajn -test-",
+  "opis": "Opis pripreme flajera za štampu.",
+  "svetla": false,
+  "img": "/radovi/priprema/priprema-flajera-kdizajn-test-1798836500150.webp"
+ },
+ {
+  "id": "0",
+  "g": "web",
+  "name": "Vantehnic",
+  "opis": "",
+  "svetla": false,
+  "img": "/radovi/web/vantehnic-1798835929457.webp"
+ },
+ {
+  "id": "1",
+  "g": "logo",
+  "name": "Frizerski salon Bella",
+  "opis": "",
+  "svetla": false,
+  "img": "/radovi/logo/frizerski-salon-bella-1798835930351.webp"
+ },
+ {
+  "id": "2",
+  "g": "priprema",
+  "name": "Vizit karta",
+  "opis": "",
+  "svetla": false,
+  "img": "/radovi/priprema/vizit-karta-1798835930371.webp"
+ },
+ {
+  "id": "3",
+  "g": "web",
+  "name": "Štamparija Majkić",
+  "opis": "",
+  "svetla": false,
+  "img": "/radovi/web/stamparija-majkic-1798835930668.webp"
+ },
+ {
+  "id": "4",
+  "g": "logo",
+  "name": "Štamparija Majkić",
+  "opis": "",
+  "svetla": false,
+  "img": "/radovi/logo/stamparija-majkic-1798835930959.webp"
+ },
+ {
+  "id": "5",
+  "g": "web",
+  "name": "Pedijatar Zemun",
+  "opis": "",
+  "svetla": false,
+  "img": "/radovi/web/pedijatar-zemun-1798835931154.webp"
+ },
+ {
+  "id": "6",
+  "g": "logo",
+  "name": "Genius Loci",
+  "opis": "",
+  "svetla": false,
+  "img": "/radovi/logo/genius-loci-1798835931384.webp"
+ },
+ {
+  "id": "7",
+  "g": "logo",
+  "name": "Grafo Trade",
+  "opis": "",
+  "svetla": false,
+  "img": "/radovi/logo/grafo-trade-1798835931393.webp"
+ },
+ {
+  "id": "8",
+  "g": "web",
+  "name": "Figurice za torte",
+  "opis": "",
+  "svetla": false,
+  "img": "/radovi/web/figurice-za-torte-1798835931571.webp"
+ },
+ {
+  "id": "9",
+  "g": "logo",
+  "name": "Ordinacija Krtolica Stojančić",
+  "opis": "",
+  "svetla": false,
+  "img": "/radovi/logo/ordinacija-krtolica-stojancic-1798835931809.webp"
+ }
+]
