@@ -1,34 +1,12 @@
 ---
-import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import BrandHero from "../components/home/BrandHero.astro";
+import Desk from "../components/home/Desk.astro";
 import { seoFor } from "../data/site";
 
 const seo = seoFor("/");
 ---
-
-<BaseLayout
-  title={seo.title}
-  description={seo.description}
-  keywords={seo.keywords}
-  preloader={true}
->
-  <div class="minimal-page-wrap">
-    <h1>Dizajn koji se <span class="gradient-text">vidi.</span></h1>
-  </div>
+<BaseLayout title={seo.title} description={seo.description} keywords={seo.keywords}>
+  <BrandHero />
+  <Desk />
 </BaseLayout>
-
-<style>
-  .minimal-page-wrap {
-    min-height: calc(100vh - 160px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 2rem;
-    text-align: center;
-  }
-  .minimal-page-wrap h1 {
-    font-size: clamp(2.2rem, 5vw, 4.5rem);
-    line-height: 1.1;
-    margin: 0;
-  }
-</style>

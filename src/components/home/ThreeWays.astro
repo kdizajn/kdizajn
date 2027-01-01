@@ -1,0 +1,132 @@
+---
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+const shots = import.meta.glob<{ default: ImageMetadata }>("../../assets/portfolio/*-desktop.png", { eager: true });
+const logos = import.meta.glob<{ default: ImageMetadata }>("../../assets/images/portfolio-*.png", { eager: true });
+const web = await Promise.all(["vantehnic", "stamparija-majkic", "pedijatar-zemun", "figurice-torte"].map(async (n) =>
+  ({ d: (await getImage({ src: shots[`../../assets/portfolio/${n}-desktop.png`].default, width: 1200 })).src, s: `/sketch/${n}.webp` })));
+const logo = await Promise.all(Object.entries(logos).slice(0, 6).map(async ([p, l]) => ({ d: (await getImage({ src: l.default, width: 440 })).src, s: `/sketch/${p.split("/").pop()!.replace(".png", "")}.webp` })));
+const ways = [
+  { id: "web", ime: "Web", c: "#1d8bff", items: web, text: "Sajt koji lepo izgleda i radi na svakom uređaju.", href: "/usluge/web-dizajn", cta: "O web dizajnu" },
+  { id: "logo", ime: "Logo", c: "#ff2d3d", items: logo, text: "Znak po kome te prepoznaju, na kartici i na izlogu.", href: "/usluge/logo-dizajn", cta: "O logo dizajnu" },
+  { id: "stampa", ime: "Štampa", c: "#22d65f", items: [{ d: "/img/logo-kdizajn.webp", s: "/sketch/logo-kdizajn.webp" }], text: "Od ispravnog fajla do otiska: boje, rez i napust.", href: "/usluge/print", cta: "O pripremi za štampu" },
+];
+---
+<section class="tw" aria-labelledby="tw-h" data-ways={JSON.stringify(ways)} style={`--c:${ways[0].c}`} data-mode="web">
+  <h2 id="tw-h">Od skice <em>do gotovog</em></h2>
+  <p class="tw-sub">Izaberi put i povuci liniju.</p>
+  <div class="tw-tabs" role="group" aria-label="Izbor usluge">
+    {ways.map((w, i) => <button type="button" data-i={i} aria-pressed={i === 0 ? "true" : "false"} style={`--c:${w.c}`}><img src={`/icons/${w.id}.webp`} alt="" width="40" height="40" />{w.ime}</button>)}
+  </div>
+  <svg width="0" height="0" aria-hidden="true"><filter id="tw-hand" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="3" /><feDisplacementMap in="SourceGraphic" scale="4" /></filter></svg>
+  <div class="tw-stage">
+    {["done", "draft"].map((layer) => (
+      <div class={`tw-layer ${layer}`} aria-hidden={layer === "draft" ? "true" : undefined}>
+        <div class="tw-art"><img src={layer === "done" ? web[0].d : web[0].s} alt={layer === "done" ? "Primer rada" : ""} /></div>
+      </div>
+    ))}
+    <span class="tw-tag l">Skica</span><span class="tw-tag r">Gotovo</span>
+    <div class="tw-line" aria-hidden="true"><b>‹ ›</b></div>
+    <input type="range" min="0" max="100" value="50" aria-label="Prevuci od gotovog ka nacrtu" />
+  </div>
+  <div class="tw-thumbs"></div>
+  <div class="tw-foot"><p data-text>{ways[0].text}</p><a href={ways[0].href}>{ways[0].cta} →</a></div>
+</section>
+
+<style>
+  .tw { width: min(1000px, 100% - 2rem); margin-inline: auto; padding-block: clamp(2.5rem, 6vw, 5rem); text-align: center; }
+  h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; text-transform: none; }
+  h2 em { font-style: normal; color: var(--c); }
+  .tw-sub { color: #c5cfde; }
+  .tw-tabs { display: inline-flex; gap: .4rem; padding: .4rem; border-radius: 99px; background: rgba(7,15,30,.85); border: 1px solid rgba(150,185,255,.18); }
+  .tw-tabs button { display: flex; align-items: center; gap: .6rem; padding: .5rem 1.4rem; border: 1px solid transparent; border-radius: 99px; background: none; color: #fff; font-family: inherit; font-weight: 800; cursor: pointer; }
+  .tw-tabs button[aria-pressed="true"] { border-color: var(--c); background: color-mix(in srgb, var(--c) 26%, transparent); box-shadow: 0 0 20px -5px var(--c); }
+  .tw-stage { --p: 50%; position: relative; aspect-ratio: 16 / 9; margin-top: 1.5rem; overflow: hidden; border-radius: 18px; border: 1px solid var(--c); box-shadow: 0 0 50px -18px var(--c); }
+  .tw-layer, .tw-art { position: absolute; inset: 0; }
+  .tw-art { display: grid; place-items: center; }
+  .tw-art img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .done { background: #081120; }
+  .draft { clip-path: inset(0 calc(100% - var(--p)) 0 0); background: #0b2342; }
+  .draft::after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(140,190,255,.2) 1px, transparent 1px), linear-gradient(90deg, rgba(140,190,255,.2) 1px, transparent 1px); background-size: 32px 32px; }
+  [data-mode="web"] .draft img { filter: grayscale(1) invert(1) contrast(1.5); mix-blend-mode: screen; opacity: .6; }
+  [data-mode="logo"] .done { background: radial-gradient(circle, color-mix(in srgb, var(--c) 75%, #000), #12060a); }
+  [data-mode="logo"] .tw-art img { width: 44%; height: 70%; object-fit: contain; object-position: center; }
+  [data-mode="logo"] .draft img { opacity: .45; }
+  [data-mode="logo"] .draft .tw-art::before { content: ""; position: absolute; height: 78%; aspect-ratio: 1; border: 1px dashed #9cc4ff; border-radius: 50%; box-shadow: 0 0 0 40px transparent, inset 0 0 0 1px rgba(156,196,255,.3); outline: 1px solid rgba(156,196,255,.35); outline-offset: -18%; }
+  [data-mode="stampa"] .tw-art img { position: relative; z-index: 1; width: 40%; height: auto; object-fit: contain; }
+  [data-mode="stampa"] .tw-art::after { content: ""; position: absolute; width: 56%; aspect-ratio: 9 / 5; border-radius: 10px; background: linear-gradient(140deg, #182c4e, #050b16); box-shadow: 0 30px 40px -18px #000; }
+  [data-mode="stampa"] .done { background: radial-gradient(circle at 50% 30%, #17402a, #06100c); }
+  [data-mode="stampa"] .draft .tw-art::after { background: transparent; border: 2px dashed #ff6bd6; box-shadow: 0 0 0 14px rgba(255,255,255,.06), 0 0 0 15px #9cc4ff; border-radius: 0; }
+  [data-mode="stampa"] .draft .tw-art img { opacity: .55; filter: grayscale(1); }
+  [data-mode="stampa"] .draft .tw-art::before { content: ""; position: absolute; bottom: 7%; width: 40%; height: 14px; background: linear-gradient(90deg, #00aeef 25%, #ec008c 0 50%, #fff200 0 75%, #111 0); }
+  /* skica: papir i grafit, linije ručno "beže" */
+  .tw .draft { background: #f3efe4 !important; }
+  .tw .draft::after { opacity: .25; filter: invert(1); }
+  .tw .draft img { filter: none !important; mix-blend-mode: normal !important; opacity: 1 !important; }
+  .tw .draft .tw-art::before, .tw .draft .tw-art::after { filter: url(#tw-hand); }
+  .tw[data-mode="logo"] .draft .tw-art::before { border-color: #8a8894; outline-color: #b7b5bf; }
+  .tw[data-mode="stampa"] .draft .tw-art::after { border: 2px solid #3b3944; box-shadow: 0 0 0 14px transparent, 0 0 0 15px #8a8894; }
+  .tw-layer { isolation: isolate; }
+  .tw-line, .tw-tag { z-index: 3; }
+  input { z-index: 4; }
+  .tw-tag { position: absolute; top: 12px; padding: .2rem .8rem; border-radius: 99px; background: rgba(2,6,15,.8); font-size: .75rem; font-weight: 800; pointer-events: none; }
+  .l { left: 12px; } .r { right: 12px; }
+  .tw-line { position: absolute; top: 0; bottom: 0; left: var(--p); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 14px 2px var(--c); pointer-events: none; }
+  .tw-line b { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 46px; height: 46px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--c); border: 2px solid #fff; white-space: nowrap; }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+  .tw-stage:has(input:focus-visible) { outline: 2px solid #fff; outline-offset: 3px; }
+  .tw-thumbs { display: flex; justify-content: center; flex-wrap: wrap; gap: .6rem; min-height: 56px; margin-top: 1rem; }
+  .tw-thumbs :global(button) { width: 84px; height: 52px; padding: 3px; border-radius: 10px; border: 1px solid rgba(150,185,255,.25); background: #111f38; cursor: pointer; }
+  .tw-thumbs :global(button[aria-pressed="true"]) { border-color: var(--c); box-shadow: 0 0 14px -3px var(--c); }
+  .tw-thumbs :global(img) { width: 100%; height: 100%; object-fit: contain; }
+  .tw-foot p { margin: 1rem 0 .5rem; color: #c5cfde; }
+  .tw-foot a { color: var(--c); font-weight: 800; }
+  @media (max-width: 640px) { .tw-stage { aspect-ratio: 4 / 5; } [data-mode="web"] .tw-art img { object-position: left top; } [data-mode="logo"] .tw-art img { width: 70%; } [data-mode="stampa"] .tw-art::after { width: 86%; } [data-mode="stampa"] .tw-art img { width: 66%; } .tw-tabs button { padding: .5rem .8rem; } .tw-tabs img { width: 28px; height: 28px; } }
+</style>
+
+<script>
+  const s = document.querySelector<HTMLElement>(".tw");
+  if (s) {
+    const ways: { id: string; c: string; items: { d: string; s: string }[]; text: string; href: string; cta: string }[] = JSON.parse(s.dataset.ways!);
+    const stage = s.querySelector<HTMLElement>(".tw-stage")!, range = s.querySelector<HTMLInputElement>("input")!;
+    const thumbs = s.querySelector<HTMLElement>(".tw-thumbs")!, imgs = s.querySelectorAll<HTMLImageElement>(".tw-art img");
+    const tabs = [...s.querySelectorAll<HTMLButtonElement>(".tw-tabs button")];
+    const pos = (v: number) => { range.value = String(v); stage.style.setProperty("--p", `${v}%`); };
+    let touched = false, run = 0;
+    // kratak prelaz sam od sebe pokaže da se linija povlači
+    const sweep = () => {
+      if (touched || matchMedia("(prefers-reduced-motion: reduce)").matches) return pos(50);
+      const id = ++run, t0 = performance.now();
+      const step = (t: number) => {
+        if (id !== run || touched) return;
+        const k = Math.min(1, (t - t0) / 1600);
+        pos(85 - 35 * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    const pick = (src: string) => {
+      const par = ways.flatMap((w) => w.items).find((i) => i.d === src)!;
+      imgs.forEach((i, n) => (i.src = n === 0 ? par.d : par.s));
+      thumbs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.src === src)));
+    };
+    const show = (n: number) => {
+      const w = ways[n];
+      s.dataset.mode = w.id; s.style.setProperty("--c", w.c);
+      tabs.forEach((t, i) => t.setAttribute("aria-pressed", String(i === n)));
+      thumbs.replaceChildren(...(w.items.length > 1 ? w.items : []).map(({ d: src }, i) => {
+        const b = document.createElement("button"), im = document.createElement("img");
+        b.type = "button"; b.dataset.src = src; b.setAttribute("aria-label", `Primer ${i + 1}`);
+        im.src = src; im.alt = ""; b.append(im); b.addEventListener("click", () => { pick(src); sweep(); });
+        return b;
+      }));
+      pick(w.items[0].d);
+      s.querySelector("[data-text]")!.textContent = w.text;
+      const a = s.querySelector<HTMLAnchorElement>(".tw-foot a")!; a.href = w.href; a.textContent = `${w.cta} →`;
+      touched = false; sweep();
+    };
+    tabs.forEach((t, i) => t.addEventListener("click", () => show(i)));
+    range.addEventListener("input", () => { touched = true; pos(Number(range.value)); });
+    show(0);
+  }
+</script>

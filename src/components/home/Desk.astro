@@ -1,0 +1,161 @@
+---
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+const shots = import.meta.glob<{ default: ImageMetadata }>("../../assets/portfolio/*-desktop.png", { eager: true });
+const logos = import.meta.glob<{ default: ImageMetadata }>("../../assets/images/portfolio-*.png", { eager: true });
+const shot = async (n: string) => (await getImage({ src: shots[`../../assets/portfolio/${n}-desktop.png`].default, width: 1000 })).src;
+const logo = async (n: string) => (await getImage({ src: logos[`../../assets/images/portfolio-${n}.png`].default, width: 440 })).src;
+const k = "/img/logo-kdizajn.webp";
+// x, y, širina (%), nagib; m = položaj na telefonu (bez m predmet se tamo ne prikazuje)
+const items = [
+  { g: "web", t: "laptop", img: await shot("vantehnic"), name: "Vantehnic", p: [3, 6, 34, -5], m: [3, 3, 66, -4] },
+  { g: "web", t: "laptop", img: await shot("stamparija-majkic"), name: "Štamparija Majkić", p: [61, 52, 33, 4], m: [30, 64, 66, 3] },
+  { g: "web", t: "tablet", img: await shot("pedijatar-zemun"), name: "Pedijatar Zemun", p: [66, 4, 25, 6], m: [44, 24, 52, 6] },
+  { g: "web", t: "tablet", img: await shot("figurice-torte"), name: "Figurice za torte", p: [4, 62, 23, 3] },
+  { g: "logo", t: "sticker", img: await logo("bella"), name: "Frizerski salon Bella", p: [41, 3, 13, -12], m: [72, 6, 25, -10] },
+  { g: "logo", t: "sticker", img: await logo("majkic"), name: "Štamparija Majkić", p: [52, 22, 12, 9], m: [3, 29, 27, 8] },
+  { g: "logo", t: "sticker", img: await logo("genius-loci"), name: "Genius Loci", p: [27, 71, 13, -7], m: [3, 79, 26, -7] },
+  { g: "logo", t: "sticker", img: await logo("grafo-trade"), name: "Grafo Trade", p: [85, 34, 12, 11], m: [70, 49, 27, 9] },
+  { g: "logo", t: "sticker", img: await logo("krtolica"), name: "Ordinacija Krtolica Stojančić", p: [2, 41, 11, 14] },
+  { g: "stampa", t: "card", img: k, name: "Vizit karta", p: [33, 33, 24, -9], m: [8, 43, 56, -7] },
+  { g: "stampa", t: "proof", img: k, name: "Probni otisak", p: [43, 55, 18, 6], m: [34, 82, 34, 8] },
+  { g: "stampa", t: "fan", img: "", name: "Ton karta boja", p: [56, 6, 9, 16] },
+];
+const info: Record<string, [string, string, string]> = {
+  web: ["Web sajt", "/usluge/web-dizajn", "O web dizajnu"],
+  logo: ["Logotip", "/usluge/logo-dizajn", "O logo dizajnu"],
+  stampa: ["Priprema za štampu", "/usluge/print", "O štampi"],
+};
+---
+<section class="dk" aria-labelledby="dk-h">
+  <h2 id="dk-h">Sa našeg <em>radnog stola</em></h2>
+  <p>Pomeri, razbacaj, dodirni da pogledaš izbliza.</p>
+  <div class="dk-tabs" role="group" aria-label="Prikaz radova">
+    {[["sve", "Sve"], ["web", "Web"], ["logo", "Logo"], ["stampa", "Štampa"]].map(([v, l], i) => <button type="button" data-f={v} aria-pressed={i === 0 ? "true" : "false"}>{l}</button>)}
+  </div>
+  <div class="dk-table">
+    {items.map((i) => (
+      <button type="button" class:list={["it", i.t, { nom: !i.m }]} data-g={i.g} data-name={i.name} data-kind={info[i.g][0]} data-href={info[i.g][1]} data-cta={info[i.g][2]} aria-label={`${info[i.g][0]}: ${i.name}`}
+        style={`--x:${i.p[0]};--y:${i.p[1]};--w:${i.p[2]};--r:${i.p[3]}deg;` + (i.m ? `--mx:${i.m[0]};--my:${i.m[1]};--mw:${i.m[2]};--mr:${i.m[3]}deg` : "")}>
+        <span class="obj">
+          {i.t === "fan" ? [1, 2, 3, 4, 5].map((n) => <i style={`--n:${n}`}></i>) : <img src={i.img} alt="" draggable="false" loading="lazy" />}
+          {i.t === "laptop" && <u></u>}
+          {i.t === "proof" && <s></s>}
+        </span>
+      </button>
+    ))}
+  </div>
+  <dialog class="dk-zoom" aria-labelledby="dk-name">
+    <button type="button" class="x" aria-label="Zatvori">×</button>
+    <div class="view"></div>
+    <small></small><h3 id="dk-name"></h3><a href="/usluge"></a>
+  </dialog>
+</section>
+
+<style is:global>
+  .dk { width: min(1200px, 100% - 1.5rem); margin-inline: auto; padding-block: clamp(2.5rem, 6vw, 5rem); text-align: center; }
+  .dk h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; text-transform: none; }
+  .dk h2 em { font-style: normal; color: var(--accent); }
+  .dk > p { color: #c5cfde; }
+  .dk-tabs { display: inline-flex; gap: .3rem; padding: .35rem; border-radius: 99px; background: rgba(7,15,30,.85); border: 1px solid rgba(150,185,255,.2); }
+  .dk-tabs button { padding: .5rem 1.2rem; border: 1px solid transparent; border-radius: 99px; background: none; color: #fff; font-family: inherit; font-weight: 800; cursor: pointer; }
+  .dk-tabs button[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 18px -5px var(--accent); }
+  .dk-table { position: relative; aspect-ratio: 16 / 11; margin-top: 1.2rem; overflow: hidden; border-radius: 18px; background: #2a1a10 url("/img/sto.webp") center / cover; box-shadow: inset 0 0 90px rgba(0,0,0,.7), 0 30px 50px -25px #000; }
+  .dk .it { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--w) * 1%); padding: 0; border: 0; background: none; cursor: grab; touch-action: none; container-type: inline-size; transform: rotate(var(--r)); transition: left .6s cubic-bezier(.2,.8,.2,1), top .6s cubic-bezier(.2,.8,.2,1), transform .5s, opacity .4s; }
+  .dk .it.drag { cursor: grabbing; transition: none; }
+  .dk .it.dim { opacity: .35; }
+  .obj { display: block; position: relative; filter: drop-shadow(3px 5px 3px rgba(0,0,0,.55)) drop-shadow(10px 18px 16px rgba(0,0,0,.35)); transition: transform .25s, filter .25s; }
+  .it:hover .obj, .it.drag .obj { transform: translateY(-6px) scale(1.04); filter: drop-shadow(6px 10px 6px rgba(0,0,0,.45)) drop-shadow(18px 30px 22px rgba(0,0,0,.35)); }
+  .obj img { display: block; width: 100%; user-select: none; }
+  .laptop .obj img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: solid #0b0c10; border-width: 3cqw 2.4cqw; border-radius: 3cqw 3cqw 0 0; box-shadow: 0 0 0 .5cqw #9aa0ab; }
+  .laptop u { display: block; height: 4.5cqw; margin: 0 -5cqw; border-radius: 0 0 4cqw 4cqw; background: linear-gradient(#e8ebf0, #a9afba 45%, #5d636f); position: relative; }
+  .laptop u::after { content: ""; position: absolute; left: 42%; right: 42%; top: 0; height: 1.6cqw; border-radius: 0 0 2cqw 2cqw; background: #848a96; }
+  .tablet .obj { padding: 4cqw; border-radius: 7cqw; background: linear-gradient(135deg, #3a3d45, #0c0d11 40%); box-shadow: inset 0 0 0 .7cqw #8d939f; }
+  .tablet .obj img { aspect-ratio: 3 / 4; object-fit: cover; object-position: top; border-radius: 3cqw; }
+  .sticker .obj { aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; border: 5cqw solid #f4f2ec; background: radial-gradient(circle at 30% 25%, #2b3a5c, #0b1222 70%); }
+  .sticker img { width: 74%; }
+  .sticker .obj::after, .laptop .obj::after, .tablet .obj::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(125deg, rgba(255,255,255,.22), transparent 42%); }
+  .card .obj { aspect-ratio: 9 / 5; display: grid; place-items: center; border-radius: 2cqw; background: linear-gradient(140deg, #1a2e52, #050b16); border-bottom: 3cqw solid var(--accent); }
+  .card img { width: 78%; }
+  .proof .obj { aspect-ratio: 3 / 4; display: grid; place-items: center; padding: 10cqw; background: #f7f5ee; }
+  .proof .obj::before { content: ""; position: absolute; inset: 6cqw; border: 1px dashed #d4368f; }
+  .proof img { padding: 6cqw 3cqw; background: #101a30; }
+  .proof s { position: absolute; left: 14%; right: 14%; bottom: 10cqw; height: 7cqw; background: linear-gradient(90deg, #00aeef 25%, #ec008c 0 50%, #fff200 0 75%, #111 0); }
+  .fan .obj { aspect-ratio: 1 / 3; }
+  .fan i { position: absolute; inset: 0; border-radius: 6cqw; transform-origin: 50% 92%; transform: rotate(calc((var(--n) - 3) * 11deg)); background: linear-gradient(hsl(calc(var(--n) * 62) 80% 52%) 72%, #f4f2ec 0); box-shadow: 0 0 6px rgba(0,0,0,.4); }
+  .dk-zoom { width: min(760px, 92vw); padding: 1.5rem; border: 1px solid var(--accent); border-radius: 18px; background: #081120; color: #fff; text-align: center; }
+  .dk-zoom::backdrop { background: rgba(2,6,15,.82); }
+  .dk-zoom .view { width: min(100%, 560px); margin: 0 auto 1rem; padding: 1rem 2rem; }
+  .dk-zoom .view .it { position: static; width: 100%; transform: none; container-type: inline-size; display: block; border: 0; padding: 0; background: none; }
+  .dk-zoom .view .it:not(.laptop, .card) { width: 56%; margin-inline: auto; }
+  .dk-zoom h3 { margin: .2rem 0 .6rem; }
+  .dk-zoom a { color: var(--accent); font-weight: 800; }
+  .dk-zoom .x { position: absolute; top: .5rem; right: .8rem; border: 0; background: none; color: #fff; font-size: 1.8rem; cursor: pointer; }
+  @media (max-width: 700px) {
+    .dk-table { aspect-ratio: 9 / 15; }
+    .dk .it { left: calc(var(--mx) * 1%); top: calc(var(--my) * 1%); width: calc(var(--mw) * 1%); transform: rotate(var(--mr)); }
+    .dk-table .nom { display: none; }
+    .dk-tabs button { padding: .5rem .85rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .dk * { transition: none !important; } }
+</style>
+
+<script>
+  const table = document.querySelector<HTMLElement>(".dk-table");
+  const zoom = document.querySelector<HTMLDialogElement>(".dk-zoom");
+  if (table && zoom) {
+    const items = [...table.querySelectorAll<HTMLElement>(".it")];
+    let top = 1;
+    const open = (el: HTMLElement) => {
+      const copy = el.cloneNode(true) as HTMLElement;
+      copy.removeAttribute("style"); copy.classList.remove("dim", "drag");
+      zoom.querySelector(".view")!.replaceChildren(copy);
+      zoom.querySelector("small")!.textContent = el.dataset.kind!;
+      zoom.querySelector("h3")!.textContent = el.dataset.name!;
+      const a = zoom.querySelector("a")!; a.href = el.dataset.href!; a.textContent = `${el.dataset.cta} →`;
+      zoom.showModal();
+    };
+    zoom.querySelector(".x")!.addEventListener("click", () => zoom.close());
+    zoom.addEventListener("click", (e) => { if (e.target === zoom) zoom.close(); });
+    items.forEach((el) => {
+      let sx = 0, sy = 0, ox = 0, oy = 0, moved = false, down = false;
+      el.addEventListener("pointerdown", (e) => {
+        down = true; moved = false; sx = e.clientX; sy = e.clientY; ox = el.offsetLeft; oy = el.offsetTop;
+        el.setPointerCapture(e.pointerId); el.style.zIndex = String(++top);
+      });
+      el.addEventListener("pointermove", (e) => {
+        if (!down || (!moved && Math.hypot(e.clientX - sx, e.clientY - sy) < 6)) return;
+        moved = true; el.classList.add("drag");
+        const lim = (v: number, max: number) => Math.max(0, Math.min(v, max));
+        el.style.left = `${(lim(ox + e.clientX - sx, table.clientWidth - el.offsetWidth) / table.clientWidth) * 100}%`;
+        el.style.top = `${(lim(oy + e.clientY - sy, table.clientHeight - el.offsetHeight) / table.clientHeight) * 100}%`;
+      });
+      const end = () => { down = false; el.classList.remove("drag"); };
+      el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end);
+      el.addEventListener("click", () => { if (!moved) open(el); moved = false; });
+    });
+    const tabs = [...document.querySelectorAll<HTMLButtonElement>(".dk-tabs button")];
+    const reset = (el: HTMLElement) => { el.style.left = el.style.top = el.style.transform = el.style.zIndex = ""; el.classList.remove("dim"); };
+    tabs.forEach((t) => t.addEventListener("click", () => {
+      tabs.forEach((x) => x.setAttribute("aria-pressed", String(x === t)));
+      items.forEach(reset);
+      const f = t.dataset.f!;
+      if (f === "sve") return;
+      const shown = items.filter((i) => i.offsetParent);
+      const mine = shown.filter((i) => i.dataset.g === f);
+      const cols = innerWidth <= 700 ? (f === "logo" ? 2 : 1) : (f === "logo" ? 3 : 2);
+      const rows = Math.ceil(mine.length / cols), W = table.clientWidth, H = table.clientHeight;
+      mine.forEach((el, n) => {
+        const cw = (W * .8) / cols, ch = (H * .9) / rows;
+        const x = W * .1 + (n % cols) * cw + (cw - el.offsetWidth) / 2;
+        const y = H * .05 + Math.floor(n / cols) * ch + (ch - el.offsetHeight) / 2;
+        el.style.left = `${(x / W) * 100}%`; el.style.top = `${(Math.max(0, y) / H) * 100}%`;
+        el.style.transform = `rotate(${n % 2 ? 2 : -2}deg)`; el.style.zIndex = String(++top);
+      });
+      shown.filter((i) => i.dataset.g !== f).forEach((el, n) => {
+        el.style.left = n % 2 ? "92%" : `${-(el.offsetWidth / W) * 100 + 8}%`;
+        el.classList.add("dim");
+      });
+    }));
+  }
+</script>

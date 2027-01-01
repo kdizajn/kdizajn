@@ -21,13 +21,7 @@ const ico = (n: string) => (icons as any)[n];
 ---
 <header class="kd-head" data-header>
   <div class="kd-wrap kd-top">
-    <a class="kd-brand" href="/">
-      <Image src={logo} alt="" width={160} height={160} class="kd-logo" />
-      <span>
-        <span class="kd-name">kDizajn<span class="brand-dots" aria-hidden="true"><span class="rgb-dot rgb-dot-r"></span><span class="rgb-dot rgb-dot-g"></span><span class="rgb-dot rgb-dot-b"></span></span></span>
-        <span class="kd-sub">Web • Logo • Štampa</span>
-      </span>
-    </a>
+    <a class="kd-brand" href="/"><img src="/img/logo-kdizajn.webp" alt="kDizajn" width="240" height="87" style="width:clamp(170px,17vw,240px);height:auto" /></a>
     <nav class="kd-main" aria-label="Glavne usluge">
       {main.map((m) => (
         <a href={m.href} style={`--c:${m.c}`}>

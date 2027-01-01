@@ -1,0 +1,215 @@
+---
+import Button from "../ui/Button.astro";
+---
+<section class="bh k">
+  <div class="bh-copy">
+    <h1>Ovako može izgledati <em>tvoj brend.</em></h1>
+    <p>Upiši ime firme i pogledaj ga na sajtu, vizit karti i ambalaži.</p>
+    <label for="bh-ime">Ime tvoje firme</label>
+    <input id="bh-ime" type="text" maxlength="24" placeholder="npr. Pekara Đurđa" autocomplete="organization" />
+    <label for="bh-slogan">Slogan <small>(nije obavezno)</small></label>
+    <input id="bh-slogan" type="text" maxlength="34" placeholder="npr. Sveže svakog jutra" />
+    <fieldset><legend>Stil slova</legend>
+      {[["K Montserrat", "Moderan"], ["K Playfair", "Elegantan"], ["K Oswald", "Snažan"], ["K Caveat", "Rukopis"]].map(([f, n], i) => (
+        <label><input type="radio" name="font" value={f} checked={i === 0} /><span style={`font-family:'${f}'`}>{n}</span></label>))}
+    </fieldset>
+    <fieldset><legend>Oblik znaka</legend>
+      {[["krug", "●"], ["kvadrat", "■"], ["sest", "⬢"], ["romb", "◆"]].map(([v, z], i) => (
+        <label><input type="radio" name="oblik" value={v} checked={i === 0} aria-label={v === "sest" ? "šestougao" : v} /><span>{z}</span></label>))}
+    </fieldset>
+    <div class="bh-colors" role="group" aria-label="Boja brenda">
+      <span>Boja:</span>
+      {[["red", "Crvena"], ["blue", "Plava"], ["green", "Zelena"]].map(([c, n]) => <button type="button" data-c={c} aria-label={n}></button>)}
+    </div>
+    <Button href="/kontakt">Želim ovako</Button>
+  </div>
+  <div class="bh-stage" aria-hidden="true">
+    <div class="bh-web">
+      <div class="bh-bar"><i></i><i></i><i></i><span data-domen>tvojafirma.rs</span></div>
+      <div class="bh-site"><nav><strong data-mono>TF</strong><b data-naziv>Tvoja firma</b><i></i><i></i><i></i><i></i><i></i></nav><b data-ime>Tvoja firma</b><em data-slogan></em><u></u><s></s><ol><li></li><li></li><li></li></ol><footer>© 2026 <span data-naziv>Tvoja firma</span></footer></div>
+    </div>
+    <div class="bh-bag"><img src="/img/kesa.webp" alt="" />
+      <div><strong data-mono>TF</strong><b data-ime>Tvoja firma</b><em data-slogan></em></div></div>
+    <div class="bh-box"><img src="/img/kutija.webp" alt="" />
+      <div class="bh-print"><strong data-mono>TF</strong><b data-ime>Tvoja firma</b><em data-slogan></em></div>
+      <div class="bh-fine">Proizvod pripremljen po proverenoj recepturi. Sastav i uputstvo potražite na poleđini. Čuvati na suvom i hladnom mestu. Proizvedeno u Srbiji.<span></span></div>
+    </div>
+    <div class="bh-card">
+      <div class="bh-head"><strong data-mono>TF</strong><div><b data-ime>Tvoja firma</b></div></div>
+      <div class="bh-person"><b>Petar Petrović</b><em>direktor</em>
+        <span><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.4 0 .8-.3 1.1z"/></svg>06X/123-4567</span>
+        <small data-domen>tvojafirma.rs</small></div>
+    </div>
+    <div class="bh-phone"><div><strong data-mono>TF</strong><b data-ime>Tvoja firma</b><em data-slogan></em><s></s><i></i><i></i></div></div>
+    <div class="bh-mug"><img src="/img/solja.webp" alt="" />
+      <div><strong data-mono>TF</strong><b data-ime>Tvoja firma</b></div></div>
+    <div class="bh-pen"><i></i><span><strong data-mono>TF</strong><b data-naziv>Tvoja firma</b></span><u></u></div>
+  </div>
+</section>
+
+<style>
+  .bh { display: grid; grid-template-columns: 5fr 7fr; gap: 2.5rem; align-items: center; width: min(1300px, 100% - 2.5rem); margin-inline: auto; padding-block: clamp(2rem, 5vw, 4.5rem); }
+  h1 { margin: 0 0 1rem; font-size: clamp(2.1rem, 4.4vw, 3.6rem); line-height: 1.1; font-weight: 800; text-transform: none; }
+  h1 em { display: block; font-style: normal; color: var(--accent); }
+  p { color: #c5cfde; font-size: 1.1rem; }
+  label { display: block; margin: 1.5rem 0 .4rem; font-weight: 700; }
+  input[type="text"] { width: 100%; max-width: 420px; padding: .95rem 1.2rem; font: inherit; font-size: 1.15rem; color: #fff; background: rgba(8,17,32,.8); border: 1px solid var(--accent); border-radius: 12px; box-shadow: 0 0 22px -8px var(--accent); }
+  label small { font-weight: 400; color: #8d9bb0; }
+  fieldset { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.1rem 0 0; padding: 0; border: 0; }
+  legend { margin-bottom: .4rem; font-weight: 700; }
+  fieldset label { position: relative; margin: 0; cursor: pointer; }
+  fieldset input { position: absolute; opacity: 0; width: 1px; height: 1px; padding: 0; box-shadow: none; }
+  fieldset span { display: block; min-width: 46px; padding: .45rem .9rem; text-align: center; font-size: 1.1rem; border: 1px solid rgba(255,255,255,.25); border-radius: 10px; background: rgba(8,17,32,.8); }
+  fieldset input:checked + span { border-color: var(--accent); box-shadow: 0 0 14px -3px var(--accent); }
+  fieldset input:focus-visible + span { outline: 2px solid #fff; }
+  .bh-stage b, .bh-stage strong { font-family: var(--bf, "K Montserrat"), sans-serif; }
+  .bh-stage b { white-space: pre !important; line-height: 1.1; }
+  .bh-stage em { font-style: normal; font-size: 1.9cqw; opacity: .75; }
+  .bh-site em { font-size: 2.6cqw; }
+  .bh-card strong { display: grid; place-items: center; align-self: flex-start; width: 9cqw; height: 9cqw; background: var(--accent); color: #fff !important; font-size: 3.6cqw !important; border-radius: 50%; }
+  [data-oblik="kvadrat"] strong { border-radius: 18% !important; }
+  [data-oblik="sest"] strong { border-radius: 0 !important; clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%); }
+  [data-oblik="romb"] strong { border-radius: 0 !important; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+  @font-face { font-family: "K Playfair"; src: url("/fonts/playfair-display-latin-wght-normal.woff2") format("woff2"); font-weight: 400 900; unicode-range: U+0000-00FF; }
+  @font-face { font-family: "K Playfair"; src: url("/fonts/playfair-display-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 400 900; unicode-range: U+0100-024F; }
+  @font-face { font-family: "K Oswald"; src: url("/fonts/oswald-latin-wght-normal.woff2") format("woff2"); font-weight: 200 700; unicode-range: U+0000-00FF; }
+  @font-face { font-family: "K Oswald"; src: url("/fonts/oswald-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 200 700; unicode-range: U+0100-024F; }
+  @font-face { font-family: "K Caveat"; src: url("/fonts/caveat-latin-wght-normal.woff2") format("woff2"); font-weight: 400 700; unicode-range: U+0000-00FF; }
+  @font-face { font-family: "K Caveat"; src: url("/fonts/caveat-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 400 700; unicode-range: U+0100-024F; }
+  @font-face { font-family: "K Montserrat"; src: url("/fonts/montserrat-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; unicode-range: U+0000-00FF; }
+  @font-face { font-family: "K Montserrat"; src: url("/fonts/montserrat-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 200 800; unicode-range: U+0100-024F; }
+  .bh-site nav { display: flex; justify-content: flex-end; gap: 1.2cqw; }
+  .bh-site nav i { width: 9cqw; height: 3cqw; border-radius: 9px; background: var(--accent); box-shadow: inset 0 .5cqw 0 rgba(255,255,255,.35), 0 .4cqw .8cqw rgba(0,0,0,.25); }
+  .bh-site nav i:nth-child(n+2) { background: color-mix(in srgb, var(--accent) 22%, #fff); border: 1px solid var(--accent); box-shadow: none; }
+  .bh-fine { position: absolute; left: 11%; right: 19%; bottom: 6%; font-size: 1.05cqw; line-height: 1.35; text-align: left; color: #222a38; opacity: .75; mix-blend-mode: multiply; }
+  .bh-fine span { display: block; width: 36%; height: 2.8cqw; margin-top: .8cqw; background: repeating-linear-gradient(90deg, #111 0 2px, transparent 2px 4px, #111 4px 5px, transparent 5px 8px); }
+  .bh-card .bh-head { display: flex; align-items: center; gap: 1.4cqw; margin-bottom: auto; }
+  .bh-card .bh-head div, .bh-person { display: flex; flex-direction: column; }
+  .bh-card .bh-head strong { margin: 0; align-self: center; flex: none; width: 7cqw; height: 7cqw; font-size: 2.8cqw !important; }
+  .bh-person { align-items: flex-end; font-size: 1.7cqw; line-height: 1.35; }
+  .bh-person b { font-size: 2.3cqw; }
+  .bh-person em { font-size: 1.6cqw; color: var(--accent); opacity: 1; }
+  .bh-person span { display: flex; align-items: center; gap: .7cqw; }
+  .bh-person svg { width: 1.7cqw; height: 1.7cqw; fill: var(--accent); }
+  .bh-web { top: 7% !important; width: 72% !important; }
+  .bh-site ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4cqw; margin: 0; padding: 0; list-style: none; }
+  .bh-site li { height: 6cqw; border-radius: 1cqw; background: #eef1f6; border-top: .5cqw solid var(--accent); }
+  .bh-site footer { font-size: 1.3cqw; color: #7a8598; }
+  .bh-site { height: auto !important; }
+  .bh-bag { right: 0; top: 0; width: 30%; filter: drop-shadow(0 2cqw 2cqw rgba(0,0,0,.55)); }
+  .bh-bag img, .bh-mug img { display: block; width: 100%; }
+  .bh-bag > div, .bh-mug > div { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #0a1324; mix-blend-mode: multiply; }
+  .bh-bag > div { inset: 38% 8% 20% 14%; gap: .8cqw; }
+  .bh-mug > div { inset: 24% 38% 16% 6%; gap: .6cqw; }
+  .bh-bag strong, .bh-mug strong, .bh-phone strong { display: grid; place-items: center; width: 6cqw; height: 6cqw; border-radius: 50%; background: var(--accent); color: #fff; font-size: 2.4cqw; }
+  .bh-bag b { font-size: calc(2.4cqw * var(--fit, 1)); }
+  .bh-mug b { font-size: calc(1.7cqw * var(--fit, 1)); }
+  .bh-bag em { font-size: 1.1cqw; }
+  .bh-box { right: 2% !important; bottom: 8% !important; width: 34% !important; }
+  .bh-phone { left: 50%; bottom: 8%; width: 17%; aspect-ratio: 9 / 18; padding: .8cqw; border-radius: 2.8cqw; background: #0b0f18; border: 1px solid #56627a; box-shadow: 0 3cqw 5cqw -2cqw #000; }
+  .bh-phone > div { display: flex; flex-direction: column; align-items: center; gap: 1cqw; height: 100%; padding: 2.4cqw 1cqw 1cqw; border-radius: 2.1cqw; background: #fff; color: #0a1324; text-align: center; overflow: hidden; }
+  .bh-phone b { font-size: calc(1.8cqw * var(--fit, 1)); }
+  .bh-phone em { font-size: 1cqw; }
+  .bh-phone s { width: 100%; flex: 1; border-radius: 1cqw; background: linear-gradient(150deg, var(--accent), #0a1324); }
+  .bh-phone i { width: 100%; height: 2.6cqw; flex: none; border-radius: 9px; background: var(--accent); }
+  .bh-phone i:last-child { background: color-mix(in srgb, var(--accent) 22%, #fff); }
+  .bh-card { left: 2% !important; bottom: 8% !important; width: 38% !important; }
+  .bh-mug { left: 34%; bottom: 0; width: 20%; filter: drop-shadow(0 1.5cqw 1.5cqw rgba(0,0,0,.6)); }
+  .bh-pen { right: 1%; bottom: 1.5%; width: 45%; height: 3.4cqw; display: flex; transform: rotate(-7deg); filter: drop-shadow(0 1cqw .8cqw rgba(0,0,0,.6)); }
+  .bh-pen i { width: 4cqw; background: linear-gradient(#eee, #8b94a5); clip-path: polygon(0 50%, 100% 0, 100% 100%); }
+  .bh-pen span { flex: 1; display: flex; align-items: center; justify-content: center; gap: .8cqw; white-space: nowrap; color: #0a1324; background: linear-gradient(#fff, #e6e9ef 55%, #aab2c0); }
+  .bh-pen strong { display: grid; place-items: center; width: 2.6cqw; height: 2.6cqw; border-radius: 50%; background: var(--accent); color: #fff; font-size: 1.1cqw; }
+  .bh-pen b { font-size: calc(1.8cqw * var(--fit1, 1)); }
+  .bh-pen u { width: 9cqw; border-radius: 0 9px 9px 0; background: var(--accent); box-shadow: inset 0 .8cqw 0 rgba(255,255,255,.35), inset 0 -1cqw 0 rgba(0,0,0,.25); }
+  @media (max-width: 560px) { .bh-pen, .bh-mug { display: none !important; } }
+  .bh-site nav { align-items: center; justify-content: flex-start; gap: 1cqw; margin: -3cqw -4cqw 0; padding: 1.8cqw 3cqw; background: var(--accent); color: #fff; }
+  .bh-site nav strong { display: grid; place-items: center; flex: none; width: 5cqw; height: 5cqw; border-radius: 50%; background: #fff; color: var(--accent); font-size: 2cqw; }
+  .bh-site nav b { margin-right: auto; font-size: calc(2.2cqw * var(--fit1, 1)); text-shadow: 0 1px 3px rgba(0,0,0,.45); }
+  .bh-site nav i, .bh-site nav i:nth-child(n+2) { flex: none; width: 5.6cqw; height: 2.4cqw; background: #fff; border: 0; box-shadow: 0 .4cqw .8cqw rgba(0,0,0,.25); }
+  /* dublji predmeti se pomeraju manje, bliži više */
+  .bh-bag { transform: translate(calc(var(--x) * -.8cqw), calc(var(--y) * -.8cqw)); }
+  .bh-phone { transform: translate(calc(var(--x) * 2cqw), calc(var(--y) * 1.6cqw)); }
+  .bh-mug { transform: translate(calc(var(--x) * 3cqw), calc(var(--y) * 2.2cqw)); }
+  .bh-pen { transform: rotate(-7deg) translate(calc(var(--x) * 3.6cqw), calc(var(--y) * 2.6cqw)); }
+  .bh-colors { display: flex; align-items: center; gap: .8rem; margin-block: 1.2rem; }
+  .bh-colors button { width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgba(255,255,255,.5); cursor: pointer; }
+  [data-c="red"] { background: #ff2d3d; } [data-c="blue"] { background: #00b8ff; } [data-c="green"] { background: #22d65f; }
+  .bh-stage { position: relative; container-type: inline-size; aspect-ratio: 10 / 9; perspective: 1200px; --x: 0; --y: 0; }
+  .bh-stage > div { position: absolute; transition: transform .25s ease-out; }
+  .bh-web { left: 0; top: 4%; width: 76%; border-radius: 1.6cqw; overflow: hidden; background: #fff; box-shadow: 0 4cqw 7cqw -3cqw #000, 0 0 5cqw -2cqw var(--accent);
+    transform: rotateY(calc(var(--x) * 5deg)) rotateX(calc(var(--y) * -4deg)); }
+  .bh-bar { display: flex; gap: 1cqw; align-items: center; padding: 1.3cqw 1.6cqw; background: #dfe4ec; color: #334; font-size: 1.7cqw; }
+  .bh-bar i { width: 1.3cqw; height: 1.3cqw; border-radius: 50%; background: #9aa4b5; }
+  .bh-bar span { margin-left: 2cqw; }
+  .bh-site { display: grid; gap: 1.6cqw; padding: 3cqw 4cqw; height: 46cqw; align-content: start; color: #0a1324; }
+  .bh-site b { font-size: calc(5.4cqw * var(--fit, 1)); white-space: nowrap; }
+  .bh-site u { height: 1.4cqw; width: 58%; background: #d4dae4; border-radius: 9px; }
+  .bh-site s { height: 13cqw; border-radius: 1.4cqw; background: linear-gradient(120deg, var(--accent), #0a1324); }
+  .bh-box { right: 0; bottom: 0; width: 42%; filter: drop-shadow(0 3cqw 3cqw rgba(0,0,0,.6)); transform: translate(calc(var(--x) * -1.6cqw), calc(var(--y) * -1.6cqw)); }
+  .bh-box img { display: block; width: 100%; }
+  .bh-print { position: absolute; inset: 8% 17% 30% 10%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.6cqw; text-align: center; color: #0a1324; mix-blend-mode: multiply; }
+  .bh-print strong { display: grid; place-items: center; width: 13cqw; height: 13cqw; border-radius: 50%; background: var(--accent); color: #fff; font-size: 5cqw; }
+  .bh-print b { font-size: calc(3.6cqw * var(--fit, 1)); white-space: nowrap; }
+  .bh-card { left: 7%; bottom: 3%; width: 40%; aspect-ratio: 9 / 5; display: flex; flex-direction: column; justify-content: flex-end; padding: 2.6cqw; border-radius: 1.4cqw; color: #fff;
+    background: linear-gradient(140deg, #16284a, #050b16); border-bottom: .9cqw solid var(--accent); box-shadow: 0 3cqw 5cqw -2cqw #000; transform: rotate(-6deg) translate(calc(var(--x) * 2.4cqw), calc(var(--y) * 2.4cqw)); }
+  .bh-card strong { margin-bottom: auto; color: var(--accent); font-size: 5cqw; }
+  .bh-card b { font-size: calc(3.2cqw * var(--fit, 1)); white-space: nowrap; }
+  .bh-card small { font-size: 1.8cqw; color: #b9c5d8; }
+  @media (max-width: 860px) { .bh { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .bh-stage > div { transition: none; } }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>(".bh");
+  if (root) {
+    const input = root.querySelector<HTMLInputElement>("#bh-ime")!;
+    const slogan = root.querySelector<HTMLInputElement>("#bh-slogan")!;
+    const stage = root.querySelector<HTMLElement>(".bh-stage")!;
+    const link = root.querySelector<HTMLAnchorElement>("a.k-btn");
+    const set = (sel: string, v: string) => root.querySelectorAll(sel).forEach((e) => (e.textContent = v));
+    input.addEventListener("input", () => {
+      const ime = input.value.trim();
+      const prikaz = ime || "Tvoja firma";
+      const slug = prikaz.toLowerCase().replace(/đ/g, "dj").normalize("NFD").replace(/[^a-z0-9]/g, "") || "tvojafirma";
+      const reci = prikaz.split(/\s+/);
+      let redovi = [prikaz];
+      for (let i = 1; i < reci.length; i++) {
+        const par = [reci.slice(0, i).join(" "), reci.slice(i).join(" ")];
+        if (redovi.length === 1 || Math.max(par[0].length, par[1].length) < Math.max(redovi[0].length, redovi[1].length)) redovi = par;
+      }
+      set("[data-ime]", redovi.join("\n"));
+      set("[data-mono]", prikaz.split(/\s+/).slice(0, 2).map((r) => r[0]).join("").toUpperCase());
+      set("[data-naziv]", prikaz);
+      stage.style.setProperty("--fit1", String(Math.min(1, 16 / prikaz.length)));
+      set("[data-domen]", `${slug}.rs`);
+      stage.style.setProperty("--fit", String(Math.min(1, 10 / Math.max(...redovi.map((r) => r.length)))));
+      if (link) link.href = ime ? `/kontakt?firma=${encodeURIComponent(ime)}` : "/kontakt";
+    });
+    slogan.addEventListener("input", () => set("[data-slogan]", slogan.value.trim()));
+    root.querySelectorAll<HTMLInputElement>('input[type="radio"]').forEach((r) =>
+      r.addEventListener("change", () => {
+        if (r.name === "font") stage.style.setProperty("--bf", `"${r.value}"`);
+        else stage.dataset.oblik = r.value;
+      }));
+    root.querySelectorAll<HTMLButtonElement>("[data-c]").forEach((b) =>
+      b.addEventListener("click", () => {
+        const h = document.querySelector<HTMLButtonElement>(`.rgb-btn-${b.dataset.c}`);
+        if (h) h.click();
+        else document.documentElement.setAttribute("data-accent-theme", b.dataset.c!);
+      }));
+    // browser posle osvežavanja vrati unos, pa ga odmah primeni na prikaz
+    addEventListener("pageshow", () => setTimeout(() => {
+      [input, slogan].forEach((f) => f.dispatchEvent(new Event("input")));
+      root.querySelectorAll<HTMLInputElement>('input[type="radio"]:checked').forEach((r) => r.dispatchEvent(new Event("change")));
+    }));
+    if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
+      const move = (x: number, y: number) => { stage.style.setProperty("--x", String(x)); stage.style.setProperty("--y", String(y)); };
+      root.addEventListener("pointermove", (e) => {
+        const r = stage.getBoundingClientRect();
+        const c = (v: number) => Math.max(-1, Math.min(1, v));
+        move(c(((e.clientX - r.left) / r.width) * 2 - 1), c(((e.clientY - r.top) / r.height) * 2 - 1));
+      });
+      root.addEventListener("pointerleave", () => move(0, 0));
+    }
+  }
+</script>
